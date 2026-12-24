@@ -114,27 +114,12 @@
                         android:text="@string/remove_winner" />
                 </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/share_result"
+                    style="@style/Widget.DecideIt.Button.Text"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/share_result"
-                        style="@style/Widget.DecideIt.Button.Text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/share" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/edit_wheel"
-                        style="@style/Widget.DecideIt.Button.Text"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/edit_wheel" />
-                </LinearLayout>
+                    android:text="@string/share" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/save_wheel"

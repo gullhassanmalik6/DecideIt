@@ -61,7 +61,6 @@ class SpinFragment : Fragment() {
         binding.dismissResult.setOnClickListener { viewModel.dismissResult() }
         binding.removeWinner.setOnClickListener { viewModel.removeWinner() }
         binding.resetWheel.setOnClickListener { viewModel.resetWheel() }
-        binding.editWheel.setOnClickListener { openEditor() }
         binding.shareResult.setOnClickListener { shareResult() }
         binding.saveWheel.setOnClickListener { viewModel.saveWheel() }
         binding.eliminationSwitch.setOnCheckedChangeListener { _, checked ->

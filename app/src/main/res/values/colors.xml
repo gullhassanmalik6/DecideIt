@@ -29,6 +29,7 @@
     <color name="nav_bar">#FFF4F8</color>
     <color name="scrim">#664A2434</color>
     <color name="icon_pink">#E85A8C</color>
+    <color name="back_icon">#FF000000</color>
     <color name="coin_heads">#F4B942</color>
     <color name="coin_tails">#7EB6E8</color>
     <color name="board_blue">#D7EEFF</color>
