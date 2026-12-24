@@ -22,6 +22,7 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
     @Inject lateinit var preferencesRepository: PreferencesRepository
+    private var bannerRequested = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
@@ -34,13 +35,33 @@ class MainActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
-        // Banner ad above the bottom navigation (test ad unit, see AdConfig).
-        binding.bannerAd.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
+        // Ads: in the EEA/UK, Google requires user consent (UMP) before ads
+        // can be requested. Gather consent first, then load the banner.
         binding.bannerAd.adListener = object : com.google.android.gms.ads.AdListener() {
             override fun onAdLoaded() {
                 binding.bannerAd.isVisible = true
             }
         }
+        val consentInformation = com.google.android.ump.UserMessagingPlatform.getConsentInformation(this)
+        fun loadBannerIfAllowed() {
+            if (consentInformation.canRequestAds() && !bannerRequested) {
+                bannerRequested = true
+                com.google.android.gms.ads.MobileAds.initialize(this) {}
+                binding.bannerAd.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
+            }
+        }
+        val consentParams = com.google.android.ump.ConsentRequestParameters.Builder().build()
+        consentInformation.requestConsentInfoUpdate(
+            this,
+            consentParams,
+            {
+                com.google.android.ump.UserMessagingPlatform.loadAndShowConsentFormIfRequired(this) {
+                    loadBannerIfAllowed()
+                }
+            },
+            { loadBannerIfAllowed() },
+        )
+        loadBannerIfAllowed()
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
         val topLevel = setOf(
