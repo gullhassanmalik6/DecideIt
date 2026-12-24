@@ -34,6 +34,13 @@ class MainActivity : AppCompatActivity() {
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
         }
+        // Banner ad above the bottom navigation (test ad unit, see AdConfig).
+        binding.bannerAd.loadAd(com.google.android.gms.ads.AdRequest.Builder().build())
+        binding.bannerAd.adListener = object : com.google.android.gms.ads.AdListener() {
+            override fun onAdLoaded() {
+                binding.bannerAd.isVisible = true
+            }
+        }
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
         val navController = navHost.navController
         val topLevel = setOf(
