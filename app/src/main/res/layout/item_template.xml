@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:minHeight="80dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/spacing_md"
+    android:paddingTop="@dimen/spacing_sm"
+    android:paddingEnd="@dimen/spacing_xs"
+    android:paddingBottom="@dimen/spacing_sm"
+    tools:theme="@style/Theme.DecideIt">
+
+    <com.decideit.app.feature.wheel.WheelView
+        android:id="@+id/wheel_preview"
+        android:layout_width="@dimen/wheel_template_size"
+        android:layout_height="@dimen/wheel_template_size"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_marginEnd="@dimen/spacing_xs"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/template_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:hyphenationFrequency="none"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.DecideIt.Section"
+            tools:text="What should I eat?" />
+
+        <TextView
+            android:id="@+id/template_preview"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_xxs"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.DecideIt.Caption"
+            tools:text="Pizza · Burgers · Sushi" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/spin_template"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_spin_action"
+        android:src="@drawable/ic_spin"
+        app:tint="?attr/colorPrimary" />
+
+    <ImageButton
+        android:id="@+id/customize"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/customize"
+        android:src="@drawable/ic_customize"
+        app:tint="@color/icon_pink" />
+</LinearLayout>

@@ -1,0 +1,194 @@
+package com.decideit.app.feature.tools
+
+import android.animation.ValueAnimator
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.core.view.isVisible
+import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
+import androidx.navigation.fragment.findNavController
+import com.decideit.app.R
+import com.decideit.app.core.ui.GameFx
+import com.decideit.app.databinding.FragmentNamesBinding
+import com.decideit.app.domain.random.BunnyRaceRules
+import com.decideit.app.domain.random.ToolRandom
+import com.decideit.app.domain.repository.HistoryRepository
+import com.decideit.app.domain.repository.PreferencesRepository
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+
+@AndroidEntryPoint
+class BunnyRaceFragment : Fragment() {
+    @Inject lateinit var random: ToolRandom
+    @Inject lateinit var history: HistoryRepository
+    @Inject lateinit var preferences: PreferencesRepository
+    private var binding: FragmentNamesBinding? = null
+    private var bunnies = mutableListOf<BunnyBoardView.Bunny>()
+    private var turn = 0
+    private var pendingDice: Int? = null
+    private var busy = false
+    private var diceAnimator: ValueAnimator? = null
+    private val colors = intArrayOf(
+        0xFFFF8FB8.toInt(),
+        0xFF8EC8F0.toInt(),
+        0xFFF4B942.toInt(),
+        0xFF7BC67E.toInt(),
+        0xFFB388FF.toInt(),
+        0xFFFF8A65.toInt(),
+        0xFF80CBC4.toInt(),
+        0xFFFFAB91.toInt(),
+        0xFF90CAF9.toInt(),
+        0xFFF48FB1.toInt(),
+    )
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        val viewBinding = FragmentNamesBinding.inflate(inflater, container, false)
+        binding = viewBinding
+        return viewBinding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        val binding = binding ?: return
+        binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.pickButton.setOnClickListener { startRace() }
+        binding.ludoDice.setOnClickListener { rollDice() }
+        binding.bunnyBoard.onBunnyTapped = { index -> moveBunny(index) }
+        viewLifecycleOwner.lifecycleScope.launch {
+            val saved = preferences.preferences.first().lastNames
+            if (binding.namesInput.text.isNullOrBlank() && saved.isNotBlank()) {
+                binding.namesInput.setText(saved)
+            }
+        }
+    }
+
+    private fun names(): List<String> =
+        binding?.namesInput?.text?.toString().orEmpty()
+            .lines()
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
+            .take(BunnyRaceRules.MAX_PLAYERS)
+
+    private fun startRace() {
+        val binding = binding ?: return
+        val pool = names()
+        if (pool.size < 2) {
+            binding.namesInput.error = getString(R.string.bunny_need_names)
+            return
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            preferences.setLastNames(binding.namesInput.text?.toString().orEmpty())
+        }
+        val order = random.shuffled(pool.size).map { pool[it] }
+        bunnies = order.mapIndexed { index, name ->
+            BunnyBoardView.Bunny(name, 1, colors[index % colors.size])
+        }.toMutableList()
+        turn = 0
+        pendingDice = null
+        busy = false
+        binding.setupGroup.isVisible = false
+        binding.playGroup.isVisible = true
+        binding.bunnyBoard.bunnies = bunnies
+        binding.bunnyBoard.activeIndex = 0
+        binding.ludoDice.face = 1
+        renderTurn(getString(R.string.bunny_order, order.joinToString(" → ")))
+    }
+
+    private fun rollDice() {
+        val binding = binding ?: return
+        if (busy || pendingDice != null || bunnies.isEmpty()) return
+        busy = true
+        viewLifecycleOwner.lifecycleScope.launch {
+            val prefs = preferences.preferences.first()
+            GameFx.dice()
+            val value = random.dice(1, 6).faces.first()
+            if (!prefs.reduceMotion) {
+                binding.ludoDice.rolling = true
+                diceAnimator?.cancel()
+                diceAnimator = ValueAnimator.ofFloat(0f, 24f).apply {
+                    duration = 650L
+                    addUpdateListener {
+                        binding.ludoDice.wobble = it.animatedValue as Float
+                        binding.ludoDice.face = random.dice(1, 6).faces.first()
+                    }
+                    start()
+                }
+                delay(650)
+            }
+            binding.ludoDice.rolling = false
+            binding.ludoDice.wobble = 0f
+            binding.ludoDice.face = value
+            pendingDice = value
+            busy = false
+            renderTurn(getString(R.string.bunny_tap_bunny, bunnies[turn].name, value))
+        }
+    }
+
+    private fun moveBunny(index: Int) {
+        val binding = binding ?: return
+        val dice = pendingDice ?: return
+        if (busy || index != turn) return
+        busy = true
+        viewLifecycleOwner.lifecycleScope.launch {
+            val bunny = bunnies[turn]
+            val move = BunnyRaceRules.move(bunny.cell, dice)
+            val prefs = preferences.preferences.first()
+            if (!prefs.reduceMotion) {
+                var cell = bunny.cell
+                while (cell < move.landed) {
+                    cell += 1
+                    bunny.cell = cell
+                    binding.bunnyBoard.bunnies = bunnies.toList()
+                    delay(160)
+                }
+            } else {
+                bunny.cell = move.landed
+                binding.bunnyBoard.bunnies = bunnies.toList()
+            }
+            if (move.snake) {
+                GameFx.hiss()
+                binding.bunnyBoard.hissHead = move.landed
+                delay(if (prefs.reduceMotion) 200 else 700)
+                bunny.cell = move.to
+                binding.bunnyBoard.bunnies = bunnies.toList()
+                binding.bunnyBoard.hissHead = null
+            }
+            pendingDice = null
+            if (move.won) {
+                renderTurn(getString(R.string.bunny_wins, bunny.name))
+                GameFx.celebrate(binding.bunnyBoard)
+                if (prefs.saveHistory) {
+                    history.record(null, getString(R.string.tool_names), getString(R.string.bunny_wins, bunny.name))
+                }
+                busy = false
+                return@launch
+            }
+            turn = (turn + 1) % bunnies.size
+            binding.bunnyBoard.activeIndex = turn
+            busy = false
+            renderTurn(getString(R.string.bunny_next, bunnies[turn].name))
+        }
+    }
+
+    private fun renderTurn(message: String) {
+        val binding = binding ?: return
+        binding.statusText.text = message
+        binding.turnText.text = if (bunnies.isEmpty()) {
+            ""
+        } else {
+            getString(R.string.bunny_turn_help, bunnies[turn].name)
+        }
+    }
+
+    override fun onDestroyView() {
+        diceAnimator?.cancel()
+        diceAnimator = null
+        binding = null
+        super.onDestroyView()
+    }
+}

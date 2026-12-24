@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".feature.tools.TeamsFragment"
+    tools:theme="@style/Theme.DecideIt">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:navigationIcon="@drawable/ic_back"
+            app:title="@string/tool_teams" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/spacing_lg"
+            android:paddingEnd="@dimen/spacing_lg"
+            android:text="@string/teams_howto"
+            android:textAppearance="@style/TextAppearance.DecideIt.Supporting" />
+
+        <EditText
+            android:id="@+id/names_input"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:layout_margin="@dimen/spacing_lg"
+            android:background="@drawable/bg_search"
+            android:gravity="top"
+            android:hint="@string/names_hint"
+            android:importantForAutofill="no"
+            android:inputType="textMultiLine|textCapWords"
+            android:padding="@dimen/spacing_md" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:hint="@string/teams_task_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/task_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="textCapSentences" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:id="@+id/team_count_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:padding="@dimen/spacing_lg"
+            android:visibility="gone">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/count_down"
+                style="@style/Widget.DecideIt.Button.Tonal"
+                android:layout_width="@dimen/min_touch_target"
+                android:layout_height="@dimen/min_touch_target"
+                android:text="−" />
+
+            <TextView
+                android:id="@+id/count_value"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textAppearance="@style/TextAppearance.DecideIt.Section"
+                tools:text="2 teams" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/count_up"
+                style="@style/Widget.DecideIt.Button.Tonal"
+                android:layout_width="@dimen/min_touch_target"
+                android:layout_height="@dimen/min_touch_target"
+                android:text="+" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:hint="@string/teams_timer_hint">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/timer_input"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="number"
+                android:text="30"
+                android:textAppearance="@style/TextAppearance.DecideIt.Body" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/timer_clock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginTop="@dimen/spacing_md"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:gravity="center"
+            android:textAppearance="@style/TextAppearance.DecideIt.Numeric"
+            tools:text="00:30" />
+
+        <TextView
+            android:id="@+id/teams_result"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_lg"
+            android:textAppearance="@style/TextAppearance.DecideIt.Body" />
+
+        <TextView
+            android:id="@+id/roles_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:textAppearance="@style/TextAppearance.DecideIt.Section" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/generate_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_lg"
+            android:text="@string/teams_generate" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/spin_starter"
+            style="@style/Widget.DecideIt.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:enabled="false"
+            android:text="@string/teams_spin_starter" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/spin_sharer"
+            style="@style/Widget.DecideIt.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/spacing_lg"
+            android:enabled="false"
+            android:text="@string/teams_spin_sharer" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/start_timer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_lg"
+            android:layout_marginEnd="@dimen/spacing_lg"
+            android:layout_marginBottom="@dimen/spacing_lg"
+            android:enabled="false"
+            android:text="@string/teams_start_timer" />
+    </LinearLayout>
+</ScrollView>

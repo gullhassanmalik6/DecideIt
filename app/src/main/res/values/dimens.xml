@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="spacing_xxs">2dp</dimen>
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+    <dimen name="min_touch_target">48dp</dimen>
+    <dimen name="wheel_preview_size">168dp</dimen>
+    <dimen name="wheel_hero_size">280dp</dimen>
+    <dimen name="wheel_spin_size">320dp</dimen>
+    <dimen name="wheel_mini_size">56dp</dimen>
+    <dimen name="wheel_template_size">64dp</dimen>
+    <dimen name="pointer_width">22dp</dimen>
+    <dimen name="pointer_height">28dp</dimen>
+    <dimen name="wheel_divider">2dp</dimen>
+    <dimen name="wheel_label_min">10sp</dimen>
+    <dimen name="wheel_label_max">15sp</dimen>
+    <dimen name="card_width">168dp</dimen>
+    <dimen name="radius_sm">10dp</dimen>
+    <dimen name="radius_md">14dp</dimen>
+    <dimen name="radius_lg">20dp</dimen>
+    <dimen name="radius_xl">28dp</dimen>
+    <dimen name="icon_sm">20dp</dimen>
+    <dimen name="icon_md">24dp</dimen>
+    <dimen name="toolbar_height">56dp</dimen>
+    <dimen name="bottom_nav_height">80dp</dimen>
+    <dimen name="content_max_width">560dp</dimen>
+</resources>

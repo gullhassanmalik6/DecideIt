@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DecideIt</string>
+    <string name="tagline">Let the wheel decide.</string>
+    <string name="welcome">What do you need to decide?</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_wheels">Wheels</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_history">History</string>
+    <string name="home_spin">Spin</string>
+    <string name="home_create">Create wheel</string>
+    <string name="home_tools">Quick tools</string>
+    <string name="onboarding_title">Spin, then decide</string>
+    <string name="onboarding_body">Add options, spin the wheel, and take the result. You can skip this and start now.</string>
+    <string name="onboarding_start">Start deciding</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="search_wheels">Search wheels</string>
+    <string name="search_templates">Search templates</string>
+    <string name="search_history">Search history</string>
+    <string name="favorites">Favorites</string>
+    <string name="all_wheels">All wheels</string>
+    <string name="sort_recent">Recent</string>
+    <string name="sort_name">Name</string>
+    <string name="favorite">Favorite</string>
+    <string name="unfavorite">Remove favorite</string>
+    <string name="elimination_mode">Elimination</string>
+    <string name="elimination_summary">Remove the winner after each spin.</string>
+    <string name="remove_winner">Remove winner</string>
+    <string name="reset_wheel">Reset wheel</string>
+    <string name="accept_result">Accept</string>
+    <string name="weight_label">Weight</string>
+    <string name="cd_weight_down">Decrease weight</string>
+    <string name="cd_weight_up">Increase weight</string>
+    <string name="bulk_add">Paste options</string>
+    <string name="bulk_hint">One option per line</string>
+    <string name="tools_title">Tools</string>
+    <string name="tool_coin">Coin flip</string>
+    <string name="tool_dice">Dice roller</string>
+    <string name="tool_number">Truth or Dare</string>
+    <string name="tool_yesno">Yes or No</string>
+    <string name="tool_names">Bunny race</string>
+    <string name="tool_teams">Team generator</string>
+    <string name="tool_finger">Finger chooser</string>
+    <string name="coin_heads">Heads</string>
+    <string name="coin_tails">Tails</string>
+    <string name="coin_flip">Flip coin</string>
+    <string name="coin_ready">Tap the coin. Heads and Tails are different sides.</string>
+    <string name="dice_roll">Roll</string>
+    <string name="dice_count">Dice</string>
+    <string name="dice_sides">Sides</string>
+    <string name="dice_total">Total</string>
+    <string name="dice_task_hint">Any task</string>
+    <string name="dice_task_any">Do any task %1$d times.</string>
+    <string name="dice_task_named">Do %1$s %2$d times.</string>
+    <string name="number_min">Minimum</string>
+    <string name="number_max">Maximum</string>
+    <string name="number_generate">Generate</string>
+    <string name="number_invalid">Enter a valid range.</string>
+    <string name="truth_howto">Write the hidden number, hide it in the box, then guess. Right means Truth. Wrong means Dare.</string>
+    <string name="truth_ready">Write the hidden number, then hide it.</string>
+    <string name="truth_hide">Hide it in the box</string>
+    <string name="truth_guess">Check my guess</string>
+    <string name="truth_again">Play again</string>
+    <string name="truth_guess_hint">Your guess</string>
+    <string name="truth_secret_hint">Hidden number</string>
+    <string name="truth_need_secret">Write the hidden number first.</string>
+    <string name="truth_hidden">Number hidden in the box</string>
+    <string name="truth_range">Guess a number from %1$d to %2$d.</string>
+    <string name="truth_win">You got %1$d! Truth time.</string>
+    <string name="dare_lose">The number was %1$d. Dare time.</string>
+    <string name="yes_label">Yes</string>
+    <string name="no_label">No</string>
+    <string name="yesno_decide">Ask the orb</string>
+    <string name="yesno_howto">Write your question, then tap the glowing orb. It will say yes or no.</string>
+    <string name="yesno_ready">The orb is listening…</string>
+    <string name="yesno_question_hint">Write your question</string>
+    <string name="yesno_need_question">Write a question first.</string>
+    <string name="yesno_asked">You asked: %1$s</string>
+    <string name="names_hint">Add names, one per line</string>
+    <string name="names_pick">Pick a name</string>
+    <string name="names_norepeat">No repeats</string>
+    <string name="bunny_howto">Add up to 10 names. The race picks who goes first. Tap the dice, then tap your bunny to hop.</string>
+    <string name="bunny_names_hint">Add 2 to 10 names, one per line</string>
+    <string name="bunny_start">Start bunny race</string>
+    <string name="bunny_need_names">Add at least two names.</string>
+    <string name="bunny_order">Race order: %1$s</string>
+    <string name="bunny_tap_bunny">%1$s rolled %2$d. Tap your bunny to hop.</string>
+    <string name="bunny_next">%1$s, tap the dice.</string>
+    <string name="bunny_turn_help">%1$s: tap dice, then tap your bunny.</string>
+    <string name="bunny_wins">%1$s wins the bunny race!</string>
+    <string name="bunny_dice_value">Dice showing %1$d</string>
+    <string name="teams_count">Teams</string>
+    <string name="teams_generate">Make teams</string>
+    <string name="teams_need_people">Add at least two names.</string>
+    <string name="teams_howto">Make two teams, then spin twice. One team starts the task. The other team shares ideas.</string>
+    <string name="teams_timer_hint">Timer seconds</string>
+    <string name="teams_start_timer">Start timer</string>
+    <string name="teams_timer_up">Time is up!</string>
+    <string name="teams_timer_invalid">Enter timer seconds.</string>
+    <string name="teams_task_hint">Task, like painting</string>
+    <string name="teams_default_task">the chosen task</string>
+    <string name="teams_card">Team %1$d\n%2$s</string>
+    <string name="teams_next">Teams are ready. Spin for the starter, then spin for the sharer.</string>
+    <string name="teams_spin_starter">Spin starter team</string>
+    <string name="teams_spin_sharer">Spin sharer team</string>
+    <string name="teams_starter_result">Team %1$d starts. Now spin a different team to share ideas.</string>
+    <string name="teams_roles_result">Team %1$d starts and does %3$s. Team %2$d shares ideas.</string>
+    <string name="finger_instruction">Place one finger for each person</string>
+    <string name="finger_waiting">Keep fingers down</string>
+    <string name="finger_fallback">Pick without multi-touch</string>
+    <string name="finger_tap_instruction">Tap to place a marker for each person</string>
+    <string name="finger_winner">Selected</string>
+    <string name="finger_hint_draw">Place fingers here</string>
+    <string name="finger_first">First winner is X. Tap the glowing finger.</string>
+    <string name="finger_keep_going">Tap the glowing finger.</string>
+    <string name="ttt_start">X is the first winner. O is the last finger. Play tic-tac-toe!</string>
+    <string name="ttt_x_turn">X turn</string>
+    <string name="ttt_o_turn">O turn</string>
+    <string name="ttt_x_wins">X wins!</string>
+    <string name="ttt_o_wins">O wins!</string>
+    <string name="ttt_draw">It is a draw!</string>
+    <string name="ttt_again">Play again</string>
+    <string name="result_from">From %1$s</string>
+    <string name="empty_wheels_title">No wheels yet</string>
+    <string name="empty_wheels_body">Create a wheel or start from a template.</string>
+    <string name="empty_history_title">No decisions yet</string>
+    <string name="empty_history_body">Spins and tool results will appear here.</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_feedback">Feedback</string>
+    <string name="settings_data">Data</string>
+    <string name="cd_favorite">Favorite %1$s</string>
+    <string name="cd_open_tool">Open %1$s</string>
+    <string name="share_tool_body">%1$s\nResult: %2$s</string>
+    <string name="create_wheel">Create new wheel</string>
+    <string name="quick_spin">Quick spin</string>
+    <string name="quick_spin_named">Spin %1$s</string>
+    <string name="recent_wheels">Recent wheels</string>
+    <string name="saved_wheels">Saved wheels</string>
+    <string name="see_all">See all</string>
+    <string name="templates">Templates</string>
+    <string name="saved_empty">Your saved wheels will show up here.</string>
+    <string name="new_wheel">New wheel</string>
+    <string name="edit_wheel">Edit wheel</string>
+    <string name="wheel_title_hint">Wheel title</string>
+    <string name="add_option">Add option</string>
+    <string name="save">Save</string>
+    <string name="save_wheel">Save wheel</string>
+    <string name="wheel_saved">Wheel saved.</string>
+    <string name="palette_label">Color palette</string>
+    <string name="palette_warm">Warm</string>
+    <string name="palette_ocean">Ocean</string>
+    <string name="palette_forest">Forest</string>
+    <string name="palette_berry">Berry</string>
+    <string name="save_and_spin">Save and spin</string>
+    <string name="spin">Spin</string>
+    <string name="spin_again">Spin again</string>
+    <string name="share">Share</string>
+    <string name="back_to_wheel">Back to wheel</string>
+    <string name="customize">Customize</string>
+    <string name="go_home">Go home</string>
+    <string name="cancel">Cancel</string>
+    <string name="settings">Settings</string>
+    <string name="history">History</string>
+    <string name="option_hint_numbered">Option %1$d</string>
+    <string name="option_field_hint">Option</string>
+    <string name="cd_spin_action">Spin</string>
+    <string name="cd_edit_action">Edit</string>
+    <string name="cd_more_action">More actions</string>
+    <string name="error_title_blank">Enter a title.</string>
+    <string name="error_title_long">That title is too long.</string>
+    <string name="error_need_options">Add at least two options.</string>
+    <string name="error_too_many_options">This wheel has too many options.</string>
+    <string name="duplicate_warning">%1$s is listed more than once. That is allowed, and each copy can still be selected.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">Your edits will not be saved.</string>
+    <string name="discard_confirm">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+    <string name="delete_wheel_title">Delete wheel?</string>
+    <string name="delete_wheel_message">Delete “%1$s”? This cannot be undone.</string>
+    <string name="delete_confirm">Delete</string>
+    <string name="rename_wheel">Rename wheel</string>
+    <string name="rename_confirm">Rename</string>
+    <string name="wheel_copy_title">Copy of %1$s</string>
+    <string name="result_label">Result</string>
+    <string name="result_announcement">The wheel chose %1$s</string>
+    <string name="wheel_content_description">%1$s. Options: %2$s</string>
+    <string name="missing_wheel">That wheel is no longer available.</string>
+    <string name="storage_error_message">Something went wrong while saving. Try again.</string>
+    <string name="history_empty">Spins you make will show up here.</string>
+    <string name="history_wheel_deleted">That wheel is no longer available.</string>
+    <string name="history_tool_result">%1$s · %2$s</string>
+    <string name="clear_history">Clear history</string>
+    <string name="clear_history_message">Remove every saved spin? Your wheels stay.</string>
+    <string name="clear_confirm">Clear</string>
+    <string name="history_cleared">History cleared.</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_haptics">Haptics</string>
+    <string name="settings_reduce_motion">Reduce motion</string>
+    <string name="settings_reduce_motion_summary">Show the result without a long spin.</string>
+    <string name="settings_save_history">Save spin history</string>
+    <string name="settings_theme">Theme</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="settings_fairness">Equal weights give every option the same chance. Higher weights make an option more likely. DecideIt is for everyday choices, not betting or high-stakes decisions.</string>
+    <string name="share_body">%1$s\nResult: %2$s\n\nOptions:\n%3$s</string>
+    <string name="share_wheel_body">%1$s\n\nOptions:\n%2$s</string>
+    <string name="share_option_line">• %1$s</string>
+    <string name="share_chooser">Share result</string>
+    <string name="cd_open_wheel">Spin %1$s</string>
+    <string name="cd_spin_wheel">Spin %1$s</string>
+    <string name="cd_edit_wheel">Edit %1$s</string>
+    <string name="cd_more_actions">More actions for %1$s</string>
+    <string name="cd_spin_template">Spin %1$s</string>
+    <string name="cd_customize_template">Customize %1$s</string>
+    <string name="cd_move_up">Move option up</string>
+    <string name="cd_move_down">Move option down</string>
+    <string name="cd_remove_option">Remove option</string>
+    <string name="cd_loading">Loading</string>
+    <string name="action_rename">Rename</string>
+    <string name="action_duplicate">Duplicate</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="template_eat_title">What should I eat?</string>
+    <string name="template_movie_title">Movie night</string>
+    <string name="template_study_title">Study subject</string>
+    <string name="template_weekend_title">Weekend activities</string>
+    <string name="template_tasks_title">Daily tasks</string>
+    <string name="template_chores_title">Chore picker</string>
+    <string name="template_games_title">Random game</string>
+    <string name="template_exercise_title">Exercise ideas</string>
+    <string name="template_travel_title">Travel ideas</string>
+    <string name="template_first_title">Who goes first?</string>
+
+    <string-array name="template_eat_options">
+        <item>Pizza</item>
+        <item>Burgers</item>
+        <item>Sushi</item>
+        <item>Salad</item>
+        <item>Pasta</item>
+        <item>Tacos</item>
+        <item>Soup</item>
+        <item>Sandwiches</item>
+    </string-array>
+    <string-array name="template_movie_options">
+        <item>Comedy</item>
+        <item>Action</item>
+        <item>Animation</item>
+        <item>Documentary</item>
+        <item>Science fiction</item>
+        <item>Family</item>
+        <item>Mystery</item>
+        <item>Adventure</item>
+    </string-array>
+    <string-array name="template_study_options">
+        <item>Math</item>
+        <item>Science</item>
+        <item>History</item>
+        <item>Languages</item>
+        <item>Reading</item>
+        <item>Writing</item>
+        <item>Art</item>
+        <item>Geography</item>
+    </string-array>
+    <string-array name="template_weekend_options">
+        <item>Go for a walk</item>
+        <item>Read a book</item>
+        <item>Cook something new</item>
+        <item>Call a friend</item>
+        <item>Visit a park</item>
+        <item>Watch a movie</item>
+        <item>Tidy one room</item>
+        <item>Play a game</item>
+    </string-array>
+    <string-array name="template_tasks_options">
+        <item>Answer messages</item>
+        <item>Tidy your space</item>
+        <item>Drink water</item>
+        <item>Take a short walk</item>
+        <item>Prepare a meal</item>
+        <item>Review your list</item>
+        <item>Stretch</item>
+        <item>Read for 15 minutes</item>
+    </string-array>
+    <string-array name="template_chores_options">
+        <item>Dishes</item>
+        <item>Laundry</item>
+        <item>Vacuum</item>
+        <item>Take out the trash</item>
+        <item>Wipe the counters</item>
+        <item>Make the beds</item>
+        <item>Water the plants</item>
+        <item>Sweep</item>
+    </string-array>
+    <string-array name="template_games_options">
+        <item>Card game</item>
+        <item>Board game</item>
+        <item>Charades</item>
+        <item>Trivia</item>
+        <item>Drawing game</item>
+        <item>Outdoor game</item>
+        <item>Puzzle</item>
+        <item>Hide and seek</item>
+    </string-array>
+    <string-array name="template_exercise_options">
+        <item>Walk</item>
+        <item>Stretch</item>
+        <item>Dance</item>
+        <item>Jumping jacks</item>
+        <item>Yoga</item>
+        <item>Ride a bike</item>
+        <item>Strength exercises</item>
+        <item>Play outside</item>
+    </string-array>
+    <string-array name="template_travel_options">
+        <item>Museum</item>
+        <item>Beach</item>
+        <item>Mountains</item>
+        <item>Old town</item>
+        <item>Park</item>
+        <item>Local cafe</item>
+        <item>Scenic lookout</item>
+        <item>Library</item>
+    </string-array>
+    <string-array name="template_first_options">
+        <item>Player 1</item>
+        <item>Player 2</item>
+        <item>Player 3</item>
+        <item>Player 4</item>
+    </string-array>
+
+    <plurals name="option_count">
+        <item quantity="one">%d option</item>
+        <item quantity="other">%d options</item>
+    </plurals>
+</resources>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/onboardingFragment"
+        android:name="com.decideit.app.feature.onboarding.OnboardingFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_onboarding" />
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.decideit.app.feature.home.HomeFragment"
+        android:label="@string/app_name"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/editorFragment"
+        android:name="com.decideit.app.feature.editor.EditorFragment"
+        android:label="@string/new_wheel"
+        tools:layout="@layout/fragment_editor">
+        <argument
+            android:name="wheelId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="templateKey"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/spinFragment"
+        android:name="com.decideit.app.feature.wheel.SpinFragment"
+        android:label="@string/spin"
+        tools:layout="@layout/fragment_spin">
+        <argument
+            android:name="wheelId"
+            android:defaultValue="0L"
+            app:argType="long" />
+        <argument
+            android:name="templateKey"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/savedFragment"
+        android:name="com.decideit.app.feature.saved.SavedWheelsFragment"
+        android:label="@string/saved_wheels"
+        tools:layout="@layout/fragment_saved" />
+
+    <fragment
+        android:id="@+id/templatesFragment"
+        android:name="com.decideit.app.feature.templates.TemplatesFragment"
+        android:label="@string/templates"
+        tools:layout="@layout/fragment_templates" />
+
+    <fragment
+        android:id="@+id/toolsFragment"
+        android:name="com.decideit.app.feature.tools.ToolsFragment"
+        android:label="@string/tools_title"
+        tools:layout="@layout/fragment_tools" />
+
+    <fragment
+        android:id="@+id/coinFragment"
+        android:name="com.decideit.app.feature.tools.CoinFragment"
+        android:label="@string/tool_coin"
+        tools:layout="@layout/fragment_coin" />
+
+    <fragment
+        android:id="@+id/diceFragment"
+        android:name="com.decideit.app.feature.tools.DiceFragment"
+        android:label="@string/tool_dice"
+        tools:layout="@layout/fragment_dice" />
+
+    <fragment
+        android:id="@+id/numberFragment"
+        android:name="com.decideit.app.feature.tools.NumberFragment"
+        android:label="@string/tool_number"
+        tools:layout="@layout/fragment_number" />
+
+    <fragment
+        android:id="@+id/yesNoFragment"
+        android:name="com.decideit.app.feature.tools.YesNoFragment"
+        android:label="@string/tool_yesno"
+        tools:layout="@layout/fragment_yes_no" />
+
+    <fragment
+        android:id="@+id/namesFragment"
+        android:name="com.decideit.app.feature.tools.BunnyRaceFragment"
+        android:label="@string/tool_names"
+        tools:layout="@layout/fragment_names" />
+
+    <fragment
+        android:id="@+id/teamsFragment"
+        android:name="com.decideit.app.feature.tools.TeamsFragment"
+        android:label="@string/tool_teams"
+        tools:layout="@layout/fragment_teams" />
+
+    <fragment
+        android:id="@+id/fingerFragment"
+        android:name="com.decideit.app.feature.tools.FingerFragment"
+        android:label="@string/tool_finger"
+        tools:layout="@layout/fragment_finger" />
+
+    <fragment
+        android:id="@+id/historyFragment"
+        android:name="com.decideit.app.feature.history.HistoryFragment"
+        android:label="@string/history"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/settingsFragment"
+        android:name="com.decideit.app.feature.settings.SettingsFragment"
+        android:label="@string/settings"
+        tools:layout="@layout/fragment_settings" />
+</navigation>

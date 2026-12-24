@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="@dimen/card_width"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/spacing_md"
+    android:background="@drawable/bg_tool_tile"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="@dimen/spacing_md"
+    tools:theme="@style/Theme.DecideIt">
+
+    <com.decideit.app.feature.wheel.WheelView
+        android:id="@+id/wheel_preview"
+        android:layout_width="@dimen/wheel_mini_size"
+        android:layout_height="@dimen/wheel_mini_size"
+        android:importantForAccessibility="no" />
+
+    <TextView
+        android:id="@+id/wheel_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_sm"
+        android:gravity="center"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.DecideIt.Section" />
+
+    <TextView
+        android:id="@+id/option_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.DecideIt.Caption" />
+</LinearLayout>

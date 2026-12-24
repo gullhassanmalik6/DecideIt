@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.DecideIt" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/md_theme_primary</item>
+        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
+        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorSecondary">@color/md_theme_secondary</item>
+        <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
+        <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
+        <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
+        <item name="colorTertiary">@color/md_theme_tertiary</item>
+        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="colorSurface">@color/md_theme_surface</item>
+        <item name="colorOnSurface">@color/md_theme_onSurface</item>
+        <item name="colorOnSurfaceVariant">@color/md_theme_onSurfaceVariant</item>
+        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
+        <item name="colorError">@color/md_theme_error</item>
+        <item name="colorOnError">@color/md_theme_onError</item>
+        <item name="android:colorBackground">@color/md_theme_surface</item>
+        <item name="colorSurfaceContainer">@color/md_theme_surfaceContainer</item>
+        <item name="colorSurfaceContainerLow">@color/md_theme_surface</item>
+        <item name="colorSurfaceContainerLowest">@color/md_theme_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
+        <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHigh</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowBackground">@color/md_theme_surface</item>
+        <item name="materialButtonStyle">@style/Widget.DecideIt.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.DecideIt.Button.Outlined</item>
+        <item name="materialButtonTonalStyle">@style/Widget.DecideIt.Button.Tonal</item>
+        <item name="borderlessButtonStyle">@style/Widget.DecideIt.Button.Text</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.DecideIt.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.DecideIt.Title</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.DecideIt.Title</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.DecideIt.Title</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.DecideIt.Section</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.DecideIt.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.DecideIt.Supporting</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.DecideIt.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.DecideIt.Button</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.DecideIt.BottomSheet</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.DecideIt.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.DecideIt.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.DecideIt.Large</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="colorControlNormal">@color/icon_pink</item>
+        <item name="toolbarStyle">@style/Widget.DecideIt.Toolbar</item>
+        <item name="bottomNavigationStyle">@style/Widget.DecideIt.BottomNavigation</item>
+    </style>
+
+    <style name="Theme.DecideIt" parent="Base.Theme.DecideIt" />
+
+    <style name="Theme.DecideIt.Splash" parent="Theme.DecideIt">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
+        <item name="postSplashScreenTheme">@style/Theme.DecideIt</item>
+        <item name="android:windowBackground">@color/splash_background</item>
+    </style>
+
+    <style name="ThemeOverlay.DecideIt.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.DecideIt.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.DecideIt.Small" parent="ShapeAppearance.Material3.SmallComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_sm</item>
+    </style>
+    <style name="ShapeAppearance.DecideIt.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_md</item>
+    </style>
+    <style name="ShapeAppearance.DecideIt.Large" parent="ShapeAppearance.Material3.LargeComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/radius_lg</item>
+    </style>
+
+    <style name="Widget.DecideIt.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+    </style>
+    <style name="Widget.DecideIt.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+    </style>
+    <style name="Widget.DecideIt.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/radius_md</item>
+        <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+    </style>
+    <style name="Widget.DecideIt.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">@dimen/min_touch_target</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+    </style>
+    <style name="Widget.DecideIt.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.DecideIt.Section</item>
+        <item name="android:minHeight">@dimen/toolbar_height</item>
+    </style>
+    <style name="Widget.DecideIt.BottomNavigation" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/nav_bar</item>
+        <item name="itemIconTint">@color/nav_item</item>
+        <item name="itemTextColor">@color/nav_item</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.DecideIt.BottomNavigation.Indicator</item>
+        <item name="labelVisibilityMode">labeled</item>
+    </style>
+    <style name="Widget.DecideIt.BottomNavigation.Indicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/md_theme_primaryContainer</item>
+    </style>
+    <style name="Widget.DecideIt.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="shapeAppearance">@style/ShapeAppearance.DecideIt.Large</item>
+        <item name="backgroundTint">@color/md_theme_surfaceContainer</item>
+    </style>
+    <style name="Widget.DecideIt.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipMinHeight">40dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.DecideIt.Caption</item>
+    </style>
+</resources>

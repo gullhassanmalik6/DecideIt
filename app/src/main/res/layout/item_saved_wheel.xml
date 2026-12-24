@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="72dp"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/screen_padding"
+    android:paddingEnd="@dimen/spacing_sm"
+    android:paddingTop="@dimen/spacing_sm"
+    android:paddingBottom="@dimen/spacing_sm"
+    tools:theme="@style/Theme.DecideIt">
+
+    <com.decideit.app.feature.wheel.WheelView
+        android:id="@+id/wheel_preview"
+        android:layout_width="@dimen/wheel_mini_size"
+        android:layout_height="@dimen/wheel_mini_size"
+        android:importantForAccessibility="no" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/spacing_md"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/wheel_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.DecideIt.Section" />
+
+        <TextView
+            android:id="@+id/option_count"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DecideIt.Caption" />
+
+        <TextView
+            android:id="@+id/updated_at"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            tools:visibility="gone" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/favorite_wheel"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/favorite"
+        android:src="@drawable/ic_star"
+        app:tint="@color/icon_pink" />
+
+    <ImageButton
+        android:id="@+id/spin_wheel"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_spin_action"
+        android:src="@drawable/ic_spin"
+        app:tint="?attr/colorPrimary" />
+
+    <ImageButton
+        android:id="@+id/edit_wheel"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_edit_action"
+        android:src="@drawable/ic_edit"
+        android:visibility="gone"
+        app:tint="@color/icon_pink" />
+
+    <ImageButton
+        android:id="@+id/more_actions"
+        android:layout_width="@dimen/min_touch_target"
+        android:layout_height="@dimen/min_touch_target"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/cd_more_action"
+        android:src="@drawable/ic_more"
+        app:tint="@color/icon_pink" />
+</LinearLayout>

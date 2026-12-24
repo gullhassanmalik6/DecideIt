@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="TextAppearance.DecideIt.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">34sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">24sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Body" parent="TextAppearance.Material3.BodyLarge">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Supporting" parent="TextAppearance.Material3.BodyMedium">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Caption" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.01</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Button" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Result" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">36sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Numeric" parent="TextAppearance.Material3.DisplayMedium">
+        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/fredoka_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">56sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.DecideIt.Tagline" parent="TextAppearance.DecideIt.Supporting" />
+    <style name="TextAppearance.DecideIt.Brand" parent="TextAppearance.DecideIt.Title">
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>
