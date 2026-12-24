@@ -27,7 +27,9 @@ jobs:
           "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" || true
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
