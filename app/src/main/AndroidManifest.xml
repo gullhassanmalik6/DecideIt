@@ -30,11 +30,10 @@
             </intent-filter>
         </activity>
 
-        <!-- AdMob app ID. TODO: replace the Google TEST id with the real
-             AdMob app ID once the AdMob account/app is created. -->
+        <!-- AdMob app ID (real, Bvonix account under gullhassanmalik6@gmail.com). -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="ca-app-pub-6612257288873185~5863207204" />
     </application>
 
 </manifest>
