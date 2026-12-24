@@ -12,8 +12,8 @@ package com.decideit.app.ads
  */
 object AdConfig {
     // Test App Open ad unit.
-    const val APP_OPEN_AD_UNIT_ID = "ca-app-pub-3940256099942544/9257395921"
+    const val APP_OPEN_AD_UNIT_ID = "ca-app-pub-6612257288873185/2617087600"
 
     // Test Banner ad unit.
-    const val BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"
+    const val BANNER_AD_UNIT_ID = "ca-app-pub-6612257288873185/8337006501"
 }
