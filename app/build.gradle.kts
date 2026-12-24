@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.decideit.app"
+        applicationId = "com.bvonix.decideit"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -67,6 +67,8 @@ dependencies {
     implementation(libs.hilt.android)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.material)
+    implementation(libs.play.services.ads)
+    implementation(libs.ump)
     ksp(libs.androidx.room.compiler)
     ksp(libs.hilt.compiler)
 
