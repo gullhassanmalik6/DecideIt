@@ -333,4 +333,11 @@
         <item quantity="one">%d option</item>
         <item quantity="other">%d options</item>
     </plurals>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_page2_emoji">🎲</string>
+    <string name="onboarding_page2_title">More than a wheel</string>
+    <string name="onboarding_page2_body">Coin flip, dice and Ludo dice, random numbers, name picker, team maker, finger chooser, bunny race and more — every quick decision tool in one place.</string>
+    <string name="onboarding_page3_emoji">💾</string>
+    <string name="onboarding_page3_title">Yours, saved on your phone</string>
+    <string name="onboarding_page3_body">Your wheels, templates and history stay on your device. No account, no sign-up — and the core tools work fully offline.</string>
 </resources>
