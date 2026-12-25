@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 class OnboardingFragment : Fragment() {
     @Inject lateinit var preferences: PreferencesRepository
     private var binding: FragmentOnboardingBinding? = null
+    private var page = 0
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         val viewBinding = FragmentOnboardingBinding.inflate(inflater, container, false)
@@ -33,11 +35,33 @@ class OnboardingFragment : Fragment() {
             listOf(0, 1, 2, 3),
         )
         binding.demoWheel.applySquareWheelSize()
-        binding.startButton.setOnClickListener { finishOnboarding() }
-        binding.skipButton.setOnClickListener { finishOnboarding() }
         binding.demoWheel.setOnClickListener {
             binding.demoWheel.animate().rotationBy(360f).setDuration(900L).start()
         }
+        binding.nextButton.setOnClickListener {
+            if (page < LAST_PAGE) {
+                showPage(page + 1)
+            } else {
+                finishOnboarding()
+            }
+        }
+        binding.skipButton.setOnClickListener { finishOnboarding() }
+        showPage(0)
+    }
+
+    private fun showPage(index: Int) {
+        val binding = binding ?: return
+        page = index
+        binding.page1.isVisible = index == 0
+        binding.page2.isVisible = index == 1
+        binding.page3.isVisible = index == 2
+        binding.dot1.alpha = if (index == 0) 1f else 0.3f
+        binding.dot2.alpha = if (index == 1) 1f else 0.3f
+        binding.dot3.alpha = if (index == 2) 1f else 0.3f
+        binding.nextButton.setText(
+            if (index == LAST_PAGE) R.string.onboarding_start else R.string.onboarding_next,
+        )
+        binding.skipButton.isVisible = index != LAST_PAGE
     }
 
     private fun finishOnboarding() {
@@ -50,5 +74,9 @@ class OnboardingFragment : Fragment() {
     override fun onDestroyView() {
         binding = null
         super.onDestroyView()
+    }
+
+    private companion object {
+        const val LAST_PAGE = 2
     }
 }
