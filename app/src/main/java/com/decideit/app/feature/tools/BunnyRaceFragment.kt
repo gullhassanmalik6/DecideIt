@@ -126,6 +126,13 @@ class BunnyRaceFragment : Fragment() {
             pendingDice = value
             busy = false
             renderTurn(getString(R.string.bunny_tap_bunny, bunnies[turn].name, value))
+            // Auto-move: the bunny must always move exactly the rolled number.
+            // Tapping the bunny also works, but the move no longer depends on
+            // hitting the small bunny target on the board.
+            delay(600)
+            if (pendingDice == value && !busy) {
+                moveBunny(turn)
+            }
         }
     }
 
