@@ -54,7 +54,7 @@
 
     <style name="Theme.DecideIt" parent="Base.Theme.DecideIt" />
 
-    <style name="Theme.DecideIt.Splash" parent="Theme.SplashScreen.DayNight">
+    <style name="Theme.DecideIt.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_mark</item>
         <item name="windowSplashScreenIconBackgroundColor">@android:color/white</item>
