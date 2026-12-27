@@ -62,13 +62,8 @@ Date obtained for all assets below: 23 December 2026.
 - **License:** Original project artwork
 - **Purpose:** Wheel pointer
 - **Modifications made:** Pointer recolored for the creamy pink system
-- **Bunny tool icon:** original VectorDrawable `ic_tool_bunny`
 
 ### App logo
-- **Asset name:** `app_logo`, launcher icons, splash mark
-- **Original source URL:** Provided by the project owner
-- **Creator:** Provided for DecideIt
-- **License:** Used as the project app icon at the owner's request
-- **Local file path:** `app/src/main/res/drawable-nodpi/app_logo.png`
-- **Purpose:** Launcher icon and splash mark
-- **Modifications made:** Resized for launcher densities and inset for adaptive icons
+The violet wheel and gold pointer were designed for DecideIt with AI assistance.
+Android vector resources in res/drawable provide the in-app and splash marks.
+Adaptive launcher layers include an Android 13 monochrome variant. The original owner-supplied artwork remains unused.

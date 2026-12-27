@@ -18,7 +18,6 @@ Screens are not marked complete until they are implemented and visually verified
 | Dice | Creamy pink | Implemented | Pending | Faces stay visible, then roll |
 | Truth or Dare | Creamy pink | Implemented | Pending | Hidden number, Truth on hit, Dare on miss |
 | Yes or No | Creamy pink | Implemented | Pending | Glowing orb and playful answers |
-| Bunny race | Creamy pink | Implemented | Pending | Up to 10 names, 100-cell board, 4 snakes, tap to move |
 | Teams | Creamy pink | Implemented | Pending | Make teams, starter spin, different sharer spin |
 | Fingers | Creamy pink | Implemented | Pending | First winner and last finger play tic-tac-toe |
 | History | Creamy pink | Implemented | Pending | Search; tool results stay readable |
@@ -29,7 +28,7 @@ Screens are not marked complete until they are implemented and visually verified
 - Design tokens: creamy pink in `values/` and `values-night/`
 - Bottom navigation: 4 destinations, pink icons
 - WheelView: custom Canvas wheel with pink rim and hub
-- CoinView, DiceBoardView, FingerChooserView, BunnyBoardView, LudoDiceView, TicTacToeView, MagicOrbView
+- CoinView, DiceBoardView, FingerChooserView, TicTacToeView, MagicOrbView
 - Fredoka: bundled variable font
 - Original drop, cheer, and hiss sounds
 
@@ -42,6 +41,6 @@ Screens are not marked complete until they are implemented and visually verified
 ## Testing status
 
 - `:app:assembleDebug` succeeded.
-- `:app:testDebugUnitTest` succeeded, including new bunny, team, tic-tac-toe, and coin checks.
+- `:app:testDebugUnitTest` succeeded, including new team, tic-tac-toe, and coin checks.
 - Device screenshots captured for Home, Tools, and Coin flip.
 - Remaining game screens were installed on the phone, then the device left DecideIt before those screens could be walked through.

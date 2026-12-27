@@ -8,23 +8,6 @@ import org.junit.Test
 
 class GameRulesTest {
     @Test
-    fun bunnyMovesAndSnakesOnlyWhenLanding() {
-        val pass = BunnyRaceRules.move(12, 3)
-        assertEquals(15, pass.to)
-        assertFalse(pass.snake)
-
-        val snake = BunnyRaceRules.move(10, 4)
-        assertEquals(14, snake.landed)
-        assertEquals(4, snake.to)
-        assertTrue(snake.snake)
-
-        val finish = BunnyRaceRules.move(97, 6)
-        assertEquals(100, finish.to)
-        assertTrue(finish.won)
-        assertEquals(4, BunnyRaceRules.snakes.size)
-    }
-
-    @Test
     fun sharerIsNeverTheStarter() {
         repeat(8) { starter ->
             val sharer = TeamRoles.sharerIndex(4, starter % 4, starter)

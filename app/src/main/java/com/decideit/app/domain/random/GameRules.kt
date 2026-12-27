@@ -1,39 +1,5 @@
 package com.decideit.app.domain.random
 
-data class BunnyMove(
-    val from: Int,
-    val landed: Int,
-    val to: Int,
-    val snake: Boolean,
-    val won: Boolean,
-)
-
-object BunnyRaceRules {
-    const val FINISH = 100
-    const val MAX_PLAYERS = 10
-
-    val snakes: Map<Int, Int> = mapOf(
-        14 to 4,
-        28 to 12,
-        55 to 35,
-        76 to 54,
-    )
-
-    fun move(from: Int, dice: Int): BunnyMove {
-        val safeDice = dice.coerceIn(1, 6)
-        val landed = (from + safeDice).coerceAtMost(FINISH)
-        val tail = snakes[landed]
-        val to = tail ?: landed
-        return BunnyMove(
-            from = from,
-            landed = landed,
-            to = to,
-            snake = tail != null,
-            won = to >= FINISH,
-        )
-    }
-}
-
 object TeamRoles {
     fun sharerIndex(teamCount: Int, starterIndex: Int, pick: Int): Int {
         if (teamCount <= 1) return 0
