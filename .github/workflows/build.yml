@@ -2,7 +2,7 @@ name: Build APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'fix/**']
   workflow_dispatch:
 
 jobs:
@@ -30,6 +30,9 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
+
+      - name: Run unit tests, lint and build optimized bundle
+        run: ./gradlew testDebugUnitTest lintDebug bundleRelease --continue --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
