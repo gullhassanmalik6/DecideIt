@@ -27,6 +27,7 @@ class PickerFragment : Fragment(R.layout.fragment_picker) {
         val numbers = arguments?.getBoolean("numbers") == true
         val title = getString(if (numbers) R.string.pick_number else R.string.pick_names)
         ui.toolbar.title = title
+        ui.pickerArt.text = if (numbers) "🔢" else "👥"
         ui.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         ui.result.setFreezesText(true)
         ui.names.isVisible = !numbers

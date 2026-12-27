@@ -1,32 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_tool_tile"
-    android:clickable="true"
-    android:focusable="true"
-    android:gravity="center"
-    android:minHeight="88dp"
     android:orientation="vertical"
-    android:padding="@dimen/spacing_sm"
-    tools:theme="@style/Theme.DecideIt">
-
-    <ImageView
-        android:id="@+id/tool_icon"
-        android:layout_width="@dimen/icon_md"
-        android:layout_height="@dimen/icon_md"
-        android:importantForAccessibility="no"
-        app:tint="@color/icon_pink"
-        tools:src="@drawable/ic_tool_coin" />
-
+    android:gravity="center_horizontal">
     <TextView
-        android:id="@+id/tool_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_xs"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:textSize="32sp"
         android:gravity="center"
-        android:textAppearance="@style/TextAppearance.DecideIt.Caption"
-        tools:text="Coin" />
+        android:importantForAccessibility="no"
+        android:id="@+id/tool_icon"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textSize="12sp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/plusjakartasans_bold"
+        android:textColor="?attr/colorOnSurface"
+        android:id="@+id/tool_label"/>
 </LinearLayout>

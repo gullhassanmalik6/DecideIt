@@ -6,9 +6,9 @@
     <string name="nav_wheels">Wheels</string>
     <string name="nav_tools">Tools</string>
     <string name="nav_history">History</string>
-    <string name="home_spin">Spin</string>
+    <string name="home_spin">Spin now</string>
     <string name="home_create">Create wheel</string>
-    <string name="home_tools">Quick tools</string>
+    <string name="home_tools">Quick picks</string>
     <string name="onboarding_title">Spin, then decide</string>
     <string name="onboarding_body">Add options, spin the wheel, and take the result. You can skip this and start now.</string>
     <string name="onboarding_start">Start deciding</string>
@@ -17,7 +17,7 @@
     <string name="search_templates">Search templates</string>
     <string name="search_history">Search history</string>
     <string name="favorites">Favorites</string>
-    <string name="all_wheels">All wheels</string>
+    <string name="all_wheels">All</string>
     <string name="sort_recent">Recent</string>
     <string name="sort_name">Name</string>
     <string name="favorite">Favorite</string>
@@ -36,7 +36,7 @@
     <string name="tool_number">Truth or Dare</string>
     <string name="tool_yesno">Yes or No</string>
     <string name="tool_names">Bunny race</string>
-    <string name="tool_teams">Team generator</string>
+    <string name="tool_teams">Team maker</string>
     <string name="tool_finger">Finger chooser</string>
     <string name="coin_heads">Heads</string>
     <string name="coin_tails">Tails</string>
@@ -121,7 +121,7 @@
     <string name="cd_open_tool">Open %1$s</string>
     <string name="share_tool_body">%1$s\nResult: %2$s</string>
     <string name="recent_wheels">Recent wheels</string>
-    <string name="saved_wheels">Saved wheels</string>
+    <string name="saved_wheels">My wheels</string>
     <string name="see_all">See all</string>
     <string name="templates">Templates</string>
     <string name="saved_empty">Your saved wheels will show up here.</string>
@@ -133,7 +133,7 @@
     <string name="save_wheel">Save wheel</string>
     <string name="wheel_saved">Wheel saved.</string>
     <string name="palette_label">Color palette</string>
-    <string name="palette_warm">Warm</string>
+    <string name="palette_warm">Prism</string>
     <string name="palette_ocean">Ocean</string>
     <string name="palette_forest">Forest</string>
     <string name="palette_berry">Berry</string>
@@ -166,7 +166,7 @@
     <string name="rename_wheel">Rename wheel</string>
     <string name="rename_confirm">Rename</string>
     <string name="wheel_copy_title">Copy of %1$s</string>
-    <string name="result_label">Result</string>
+    <string name="result_label">The wheel picked</string>
     <string name="result_announcement">The wheel chose %1$s</string>
     <string name="wheel_content_description">%1$s. Options: %2$s</string>
     <string name="missing_wheel">That wheel is no longer available.</string>
@@ -201,7 +201,7 @@
     <string name="action_duplicate">Duplicate</string>
     <string name="action_delete">Delete</string>
 
-    <string name="template_eat_title">What should I eat?</string>
+    <string name="template_eat_title">What to eat?</string>
     <string name="template_movie_title">Movie night</string>
     <string name="template_study_title">Study subject</string>
     <string name="template_weekend_title">Weekend activities</string>
@@ -214,13 +214,11 @@
 
     <string-array name="template_eat_options">
         <item>Pizza</item>
-        <item>Burgers</item>
         <item>Sushi</item>
-        <item>Salad</item>
-        <item>Pasta</item>
         <item>Tacos</item>
-        <item>Soup</item>
-        <item>Sandwiches</item>
+        <item>Pasta</item>
+        <item>Burger</item>
+        <item>Salad</item>
     </string-array>
     <string-array name="template_movie_options">
         <item>Comedy</item>
@@ -362,4 +360,19 @@
     <string name="dice_once_named">Do %1$s once.</string>
     <string name="hop_now">Move the current bunny</string>
     <string name="select_marker">Confirm the highlighted marker</string>
+    <string name="di_edit">Edit %1$d options</string>
+    <string name="di_today">Today</string>
+    <string name="di_yesterday">Yesterday</string>
+    <string name="di_dice">Dice</string>
+    <string name="di_names">Names</string>
+    <string name="di_yes">Yes / No</string>
+    <string name="di_coin_hint">Heads or tails</string>
+    <string name="di_dice_hint">Roll the dice</string>
+    <string name="di_range_hint">Set a range</string>
+    <string name="di_yes_hint">Get an answer</string>
+    <string name="di_people_hint">Pick one person</string>
+    <string name="di_team_hint">Split into teams</string>
+    <string name="di_touch_hint">Touch to choose</string>
+    <string name="di_truth_hint">Get a challenge</string>
+    <string name="di_race_hint">Race your friends</string>
 </resources>

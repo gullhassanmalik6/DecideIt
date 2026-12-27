@@ -44,8 +44,8 @@
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.DecideIt.Small</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.DecideIt.Medium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.DecideIt.Large</item>
-        <item name="android:fontFamily">@font/fredoka_family</item>
-        <item name="fontFamily">@font/fredoka_family</item>
+        <item name="android:fontFamily">@font/plus_jakarta_sans</item>
+        <item name="fontFamily">@font/plus_jakarta_sans</item>
         <item name="android:textStyle">bold</item>
         <item name="colorControlNormal">@color/icon_pink</item>
         <item name="toolbarStyle">@style/Widget.DecideIt.Toolbar</item>

@@ -41,6 +41,7 @@ class SavedWheelsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
+        binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
         binding.wheelList.layoutManager = LinearLayoutManager(requireContext())
         binding.wheelList.adapter = adapter
         binding.createWheel.setOnClickListener { findNavController().navigate(R.id.editorFragment) }
@@ -78,6 +79,10 @@ class SavedWheelsFragment : Fragment() {
             menuInflater.inflate(R.menu.menu_wheel, menu)
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
+                    R.id.di_edit_saved -> {
+                        findNavController().navigate(R.id.editorFragment, NavArgs.of(wheelId = wheel.id))
+                        true
+                    }
                     R.id.action_rename -> {
                         showRename(wheel)
                         true

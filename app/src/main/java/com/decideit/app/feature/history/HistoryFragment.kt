@@ -49,6 +49,7 @@ class HistoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
+        binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
         binding.clearHistory.setOnClickListener { confirmClear() }
         binding.searchInput.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
         binding.historyList.layoutManager = LinearLayoutManager(requireContext())

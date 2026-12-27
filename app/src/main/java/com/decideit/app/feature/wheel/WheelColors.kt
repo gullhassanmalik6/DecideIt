@@ -13,12 +13,12 @@ object WheelColors {
         Palette(
             R.string.palette_warm,
             intArrayOf(
-                0xFFE85D4C.toInt(),
-                0xFFF4A261.toInt(),
-                0xFFE9C46A.toInt(),
-                0xFF2A9D8F.toInt(),
-                0xFF457B9D.toInt(),
-                0xFF6D597A.toInt(),
+                0xFFCA88FF.toInt(),
+                0xFF79CAFF.toInt(),
+                0xFF7DEFBF.toInt(),
+                0xFFFFDA70.toInt(),
+                0xFFFF928E.toInt(),
+                0xFFFBA6D8.toInt(),
                 0xFFB56576.toInt(),
                 0xFF4C956C.toInt(),
                 0xFF3D5A80.toInt(),

@@ -52,6 +52,21 @@ class ReleaseSmokeTest {
             scenario.awaitView(R.id.page_2)
             scenario.onActivity { it.control<View>(R.id.skip_button).performClick() }
             scenario.awaitView(R.id.quick_spin)
+            val destinations = listOf(
+                R.id.savedFragment to R.id.create_wheel,
+                R.id.toolsFragment to R.id.tool_list,
+                R.id.historyFragment to R.id.search_input,
+                R.id.homeFragment to R.id.edit_options,
+            )
+            for ((destination, controlId) in destinations) {
+                scenario.onActivity { host ->
+                    host.control<com.google.android.material.bottomnavigation.BottomNavigationView>(
+                        R.id.bottom_nav,
+                    ).selectedItemId = destination
+                }
+                scenario.awaitView(controlId)
+                scenario.onActivity { assertEquals(destination, it.navigation().currentDestination?.id) }
+            }
             scenario.onActivity { it.control<View>(R.id.quick_spin).performClick() }
             scenario.awaitView(R.id.result_text)
             var winner = ""

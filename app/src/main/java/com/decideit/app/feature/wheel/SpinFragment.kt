@@ -119,6 +119,9 @@ class SpinFragment : Fragment() {
         if (showResult) {
             binding.resultText.text = if (final) getString(R.string.last_remaining, state.options.first())
                 else state.options[state.winnerIndex]
+            binding.winnerArt.text = com.decideit.app.core.ui.resultIcon(
+                binding.resultText.text.toString(), binding.toolbar.title.toString(),
+            )
             revealResult(state)
         }
         if (state.phase != SpinPhase.Spinning) {
