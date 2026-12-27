@@ -25,6 +25,13 @@
         android:text="@string/finger_instruction"
         android:textAppearance="@style/TextAppearance.DecideIt.Section" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/pick_by_name"
+        style="@style/Widget.DecideIt.Button.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/pick_by_name" />
+
     <com.decideit.app.feature.tools.FingerChooserView
         android:id="@+id/finger_area"
         android:layout_width="match_parent"
@@ -36,8 +43,8 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:minHeight="280dp"
-        android:padding="@dimen/spacing_lg"
+        android:minHeight="144dp"
+        android:padding="@dimen/spacing_sm"
         android:visibility="gone" />
 
     <com.google.android.material.button.MaterialButton

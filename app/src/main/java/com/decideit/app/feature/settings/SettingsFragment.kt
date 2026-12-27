@@ -9,13 +9,11 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.decideit.app.R
 import com.decideit.app.core.ui.launchOnStarted
-import com.decideit.app.core.ui.toNightMode
 import com.decideit.app.databinding.FragmentSettingsBinding
 import com.decideit.app.domain.model.ThemeMode
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
-import androidx.appcompat.app.AppCompatDelegate
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
@@ -67,7 +65,7 @@ class SettingsFragment : Fragment() {
                 else -> ThemeMode.SYSTEM
             }
             viewModel.setTheme(mode)
-            AppCompatDelegate.setDefaultNightMode(mode.toNightMode())
+            // MainActivity applies the theme when DataStore confirms the write.
         }
         binding.clearHistory.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())

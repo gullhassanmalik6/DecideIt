@@ -194,9 +194,7 @@ class SpinFragment : Fragment() {
             }
             binding.spinButton.performHapticFeedback(feedback)
         }
-        if (event.sound) {
-            GameFx.celebrate(binding.resultText)
-        }
+        GameFx.celebrate(binding.resultText)
     }
 
     private fun animatorScale(): Float = try {
@@ -232,6 +230,8 @@ class SpinFragment : Fragment() {
     override fun onDestroyView() {
         animator?.cancel()
         animator = null
+        runningToken = -1L
+        revealedToken = -1L
         tone?.release()
         tone = null
         binding = null

@@ -364,4 +364,8 @@
     <string name="picker_invalid">Enter at least two distinct names, one per line.</string>
     <string name="delete_record">Delete result</string>
     <string name="confirm_delete_record">Delete this result from history?</string>
+    <string name="cell_description">Row %1$d, column %2$d, %3$s</string>
+    <string name="cell_empty">empty</string>
+    <string name="pick_by_name">Choose by name instead</string>
+    <string name="again_or_match">Choose again or play</string>
 </resources>

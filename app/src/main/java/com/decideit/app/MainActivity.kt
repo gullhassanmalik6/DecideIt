@@ -25,7 +25,6 @@ import com.decideit.app.databinding.ActivityMainBinding
 import com.decideit.app.domain.repository.PreferencesRepository
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
@@ -88,9 +87,9 @@ class MainActivity : AppCompatActivity() {
             preferencesRepository.preferences.collect { prefs ->
                 GameFx.soundEnabled = prefs.soundEnabled
                 GameFx.reduceMotion = prefs.reduceMotion
+                androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(prefs.themeMode.toNightMode())
                 if (!prefsReady) {
                     prefsReady = true
-                    androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(prefs.themeMode.toNightMode())
                     if (!prefs.onboardingComplete && navController.currentDestination?.id == R.id.homeFragment) {
                         navController.navigate(R.id.onboardingFragment)
                     }

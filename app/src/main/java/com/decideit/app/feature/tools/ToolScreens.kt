@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.core.view.isVisible
-import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -152,6 +151,7 @@ class DiceFragment : Fragment() {
         binding.sidesDown.setOnClickListener { sides = (sides - 1).coerceAtLeast(2); renderMeta() }
         binding.sidesUp.setOnClickListener { sides = (sides + 1).coerceAtMost(20); renderMeta() }
         binding.rollButton.setOnClickListener { roll() }
+        binding.diceTask.setFreezesText(true)
         binding.diceBoard.setOnClickListener { roll() }
         count = savedInstanceState?.getInt("count", count) ?: count
         sides = savedInstanceState?.getInt("sides", sides) ?: sides
@@ -382,12 +382,20 @@ class YesNoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.resultText.setFreezesText(true)
+        binding.askedText.setFreezesText(true)
+        savedInstanceState?.getString("answer")?.let { binding.magicOrb.label = it }
         binding.decideButton.setOnClickListener { decide() }
         binding.magicOrb.setOnClickListener { decide() }
         binding.questionInput.setOnEditorActionListener { _, _, _ ->
             decide()
             true
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (!deciding) outState.putString("answer", binding?.magicOrb?.label)
     }
 
     private fun decide() {
@@ -536,11 +544,24 @@ class TeamsFragment : Fragment() {
         }
     }
 
+    private fun lockRoleControls(binding: FragmentTeamsBinding) {
+        timerJob?.cancel()
+        deadline = 0L
+        binding.startTimer.isEnabled = false
+        binding.generateButton.isEnabled = false
+        binding.spinStarter.isEnabled = false
+        binding.spinSharer.isEnabled = false
+    }
+
     private fun spinStarter() {
         val binding = binding ?: return
         if (teams.isEmpty()) return
+        lockRoleControls(binding)
         viewLifecycleOwner.lifecycleScope.launch {
             animateSpin(binding.rolesText)
+            binding.generateButton.isEnabled = true
+            binding.spinStarter.isEnabled = true
+            binding.spinSharer.isEnabled = true
             starterIndex = random.pickIndex(teams.size)
             sharerIndex = null
             binding.rolesText.text = getString(R.string.teams_starter_result, starterIndex!! + 1)
@@ -552,8 +573,12 @@ class TeamsFragment : Fragment() {
     private fun spinSharer() {
         val binding = binding ?: return
         val starter = starterIndex ?: return
+        lockRoleControls(binding)
         viewLifecycleOwner.lifecycleScope.launch {
             animateSpin(binding.rolesText)
+            binding.generateButton.isEnabled = true
+            binding.spinStarter.isEnabled = true
+            binding.spinSharer.isEnabled = true
             val pick = random.pickIndex((teams.size - 1).coerceAtLeast(1))
             sharerIndex = TeamRoles.sharerIndex(teams.size, starter, pick)
             val task = binding.taskInput.text?.toString()?.ifBlank { getString(R.string.teams_default_task) }
@@ -648,6 +673,13 @@ class FingerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.statusText.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        binding.pickByName.setOnClickListener { findNavController().navigate(R.id.namePicker) }
+        savedInstanceState?.getIntArray("match")?.let {
+            startTtt(false)
+            binding.ticTacToe.restore(it)
+            binding.statusText.text = savedInstanceState.getString("status")
+        }
         binding.fingerArea.onFingersChanged = { count ->
             if (!roundLocked && binding.ticTacToe.visibility != View.VISIBLE) {
                 binding.statusText.text = when {
@@ -667,6 +699,8 @@ class FingerFragment : Fragment() {
         binding.fallbackButton.setOnClickListener {
             if (binding.ticTacToe.isVisible) {
                 resetGame()
+            } else if (firstWinner != null && !pickingLast) {
+                dismissIndicatedFinger()
             } else if (!roundLocked) {
                 countdownJob?.cancel()
                 selecting = false
@@ -684,6 +718,15 @@ class FingerFragment : Fragment() {
                     if (game.xTurn) R.string.ttt_x_turn else R.string.ttt_o_turn,
                 )
             }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val ui = binding ?: return
+        if (ui.ticTacToe.isVisible) {
+            outState.putIntArray("match", ui.ticTacToe.snapshot())
+            outState.putString("status", ui.statusText.text.toString())
         }
     }
 
@@ -743,6 +786,7 @@ class FingerFragment : Fragment() {
             remainingIds.clear()
             remainingIds.addAll(live.filter { it != winner })
             binding.statusText.setText(R.string.finger_first)
+            binding.fallbackButton.setText(R.string.again_or_match)
             GameFx.bounce(binding.statusText)
         } else if (pickingLast) {
             remainingIds.remove(winner)
@@ -786,17 +830,18 @@ class FingerFragment : Fragment() {
         choose(remainingIds.toList())
     }
 
-    private fun startTtt() {
+    private fun startTtt(celebrate: Boolean = true) {
         val binding = binding ?: return
         pickingLast = false
         roundLocked = true
         binding.fingerArea.isVisible = false
+        binding.pickByName.isVisible = false
         binding.ticTacToe.isVisible = true
         binding.ticTacToe.reset()
         binding.ticTacToe.requestLayout()
         binding.statusText.setText(R.string.ttt_start)
         binding.fallbackButton.setText(R.string.ttt_again)
-        GameFx.celebrate(binding.ticTacToe)
+        if (celebrate) GameFx.celebrate(binding.ticTacToe)
 
     }
 
@@ -821,6 +866,7 @@ class FingerFragment : Fragment() {
         countdownJob = null
         remainingIds.clear()
         binding.ticTacToe.isVisible = false
+        binding.pickByName.isVisible = true
         binding.fingerArea.isVisible = true
         binding.fingerArea.unlock()
         binding.fingerArea.tapMode = false

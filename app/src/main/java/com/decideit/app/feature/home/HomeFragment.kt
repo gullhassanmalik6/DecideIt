@@ -32,7 +32,7 @@ class HomeFragment : Fragment() {
             findNavController().navigate(R.id.editorFragment, NavArgs.of(templateKey = template.key))
         },
         onSpin = { template ->
-            findNavController().navigate(R.id.spinFragment, NavArgs.of(templateKey = template.key))
+            findNavController().navigate(R.id.spinFragment, NavArgs.of(templateKey = template.key, autoSpin = true))
         },
     )
 

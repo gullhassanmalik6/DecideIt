@@ -27,7 +27,7 @@ class SavedWheelsFragment : Fragment() {
     private val viewModel: SavedWheelsViewModel by viewModels()
     private var binding: FragmentSavedBinding? = null
     private val adapter = SavedWheelAdapter(
-        onSpin = { wheel -> findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = wheel.id)) },
+        onSpin = { wheel -> findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = wheel.id, autoSpin = true)) },
         onEdit = { wheel -> findNavController().navigate(R.id.editorFragment, NavArgs.of(wheelId = wheel.id)) },
         onFavorite = { wheel -> viewModel.toggleFavorite(wheel) },
         onMore = { wheel, anchor -> showMenu(wheel, anchor) },

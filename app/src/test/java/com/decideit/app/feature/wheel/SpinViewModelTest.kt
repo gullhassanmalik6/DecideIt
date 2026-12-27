@@ -137,6 +137,19 @@ class SpinViewModelTest {
         assertEquals(3, vm.state.value.options.size)
     }
 
+    @Test
+    fun autoSpinRequestIsConsumedOnce() = runTest {
+        val handle = SavedStateHandle(mapOf(NavArgs.TEMPLATE_KEY to "eat", "autoSpin" to true))
+        fun create() = SpinViewModel(handle, wheels, history, preferences, templates,
+            SpinPlanner(IntRandom { 0 }, WheelLimits()))
+        val vm = create()
+        assertEquals(SpinPhase.Spinning, vm.state.value.phase)
+        vm.onAnimationFinished()
+        vm.dismissResult()
+        assertEquals(SpinPhase.Idle, create().state.value.phase)
+        assertEquals(1, history.snapshot().size)
+    }
+
     private suspend fun spin(
         wheelId: Long = 0L,
         templateKey: String = "",

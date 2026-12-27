@@ -5,6 +5,13 @@ on:
     branches: [main, 'fix/**']
   workflow_dispatch:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: decideit-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,6 +24,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
 
       - name: Prepare Android SDK
         run: |
@@ -31,10 +40,26 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
-      - name: Run unit tests, lint and build optimized bundle
-        run: ./gradlew testDebugUnitTest lintDebug bundleRelease --continue --stacktrace
+      - name: Run unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Lint
+        if: ${{ !cancelled() }}
+        run: ./gradlew lintDebug --stacktrace
+
+      - name: Build optimized release bundle
+        if: ${{ !cancelled() }}
+        run: ./gradlew bundleRelease --stacktrace
+
+      - name: Upload verification reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: DecideIt-reports
+          path: app/build/reports/
 
       - name: Upload APK
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: DecideIt-debug-apk
