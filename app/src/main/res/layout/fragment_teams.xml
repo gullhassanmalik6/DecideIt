@@ -68,7 +68,7 @@
                 style="@style/Widget.DecideIt.Button.Tonal"
                 android:layout_width="@dimen/min_touch_target"
                 android:layout_height="@dimen/min_touch_target"
-                android:text="−" />
+                android:text="@string/default_minus" />
 
             <TextView
                 android:id="@+id/count_value"
@@ -84,7 +84,7 @@
                 style="@style/Widget.DecideIt.Button.Tonal"
                 android:layout_width="@dimen/min_touch_target"
                 android:layout_height="@dimen/min_touch_target"
-                android:text="+" />
+                android:text="@string/default_plus" />
         </LinearLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -99,7 +99,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="number"
-                android:text="30"
+                android:text="@string/default_thirty"
                 android:textAppearance="@style/TextAppearance.DecideIt.Body" />
         </com.google.android.material.textfield.TextInputLayout>
 

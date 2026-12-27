@@ -87,6 +87,13 @@ class BunnyBoardView @JvmOverloads constructor(
         }
     }
 
+    override fun performClick(): Boolean {
+        super.performClick()
+        if (activeIndex !in bunnies.indices) return false
+        onBunnyTapped?.invoke(activeIndex)
+        return true
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.actionMasked != MotionEvent.ACTION_DOWN) return true
         val size = min(width, height).toFloat()
@@ -95,7 +102,7 @@ class BunnyBoardView @JvmOverloads constructor(
             if (bunny.cell <= 0) return@forEachIndexed
             val (cx, cy) = cellCenter(bunny.cell, cell)
             if (hypot(event.x - cx, event.y - cy) <= cell * 0.48f) {
-                onBunnyTapped?.invoke(index)
+                if (index == activeIndex) performClick()
                 return true
             }
         }

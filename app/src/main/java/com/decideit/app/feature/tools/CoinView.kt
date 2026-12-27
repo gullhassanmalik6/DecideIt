@@ -2,9 +2,7 @@ package com.decideit.app.feature.tools
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
-import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import com.decideit.app.R
@@ -54,6 +52,9 @@ class CoinView @JvmOverloads constructor(
         return if (back) !heads else heads
     }
 
+    private val headsGradient = FaceGradient()
+    private val tailsGradient = FaceGradient()
+
     override fun onDraw(canvas: Canvas) {
         val radius = min(width, height) / 2f - resources.getDimension(R.dimen.spacing_sm)
         val cx = width / 2f
@@ -65,7 +66,7 @@ class CoinView @JvmOverloads constructor(
         canvas.scale(squeeze, 1f, cx, cy)
         val top = if (faceHeads) 0xFFFFE08A.toInt() else 0xFFD7EEFF.toInt()
         val bottom = if (faceHeads) context.getColor(R.color.coin_heads) else context.getColor(R.color.coin_tails)
-        facePaint.shader = LinearGradient(cx, cy - radius, cx, cy + radius, top, bottom, Shader.TileMode.CLAMP)
+        facePaint.shader = (if (faceHeads) headsGradient else tailsGradient).get(cx, cy - radius, cx, cy + radius, top, bottom)
         rimPaint.color = if (faceHeads) 0xFFC48A12.toInt() else 0xFF2F6F9A.toInt()
         innerPaint.color = 0xCCFFFFFF.toInt()
         rimPaint.strokeWidth = resources.getDimension(R.dimen.spacing_sm)

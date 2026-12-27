@@ -91,6 +91,13 @@ class FingerChooserView @JvmOverloads constructor(
         invalidate()
     }
 
+    override fun performClick(): Boolean {
+        super.performClick()
+        if (!locked || winnerId == null) return false
+        onIndicatedTapped?.invoke()
+        return true
+    }
+
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (locked) {
             if (event.actionMasked == MotionEvent.ACTION_DOWN) {
@@ -130,7 +137,8 @@ class FingerChooserView @JvmOverloads constructor(
                 }
                 invalidate()
             }
-            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP, MotionEvent.ACTION_CANCEL -> {
+            MotionEvent.ACTION_CANCEL -> unlock()
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> {
                 val id = event.getPointerId(event.actionIndex)
                 fingers.remove(id)
                 if (winnerId == id) winnerId = null
@@ -147,7 +155,7 @@ class FingerChooserView @JvmOverloads constructor(
         val nearest = fingers.values.minByOrNull { hypot(it.x - x, it.y - y) } ?: return
         val distance = hypot(hit.x - x, hit.y - y)
         if (nearest.id == indicated && distance <= 96f) {
-            onIndicatedTapped?.invoke()
+            performClick()
         }
     }
 

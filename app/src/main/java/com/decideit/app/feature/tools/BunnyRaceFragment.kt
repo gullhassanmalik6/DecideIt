@@ -67,6 +67,8 @@ class BunnyRaceFragment : Fragment() {
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.pickButton.setOnClickListener { startRace() }
         binding.ludoDice.setOnClickListener { rollDice() }
+        binding.bunnyBoard.contentDescription = getString(R.string.hop_now)
+        binding.bunnyBoard.isClickable = true
         binding.bunnyBoard.onBunnyTapped = { index -> moveBunny(index) }
         val players = savedInstanceState?.getStringArrayList("players")
         val cells = savedInstanceState?.getIntArray("cells")

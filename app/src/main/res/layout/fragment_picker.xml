@@ -25,6 +25,7 @@
             android:id="@+id/names"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:importantForAutofill="no"
             android:inputType="textMultiLine|textCapWords"
             android:minLines="4"
             android:maxLength="10000"
@@ -34,19 +35,19 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
+            android:importantForAutofill="no"
             android:inputType="numberSigned"
             android:hint="@string/picker_low"
-            android:contentDescription="@string/picker_low"
-            android:text="1" />
+            android:text="@string/default_one" />
         <EditText
             android:id="@+id/high"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:minHeight="@dimen/min_touch_target"
+            android:importantForAutofill="no"
             android:inputType="numberSigned"
             android:hint="@string/picker_high"
-            android:contentDescription="@string/picker_high"
-            android:text="100" />
+            android:text="@string/default_hundred" />
         <com.google.android.material.button.MaterialButton
             android:id="@+id/pick"
             android:layout_width="match_parent"

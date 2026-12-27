@@ -137,7 +137,7 @@ class EditorAdapter(
             }
             binding.moveUp.isEnabled = row.index > 0
             binding.moveDown.isEnabled = row.index < row.count - 1
-            binding.weightValue.text = option.weight.toString()
+            binding.weightValue.text = java.text.NumberFormat.getIntegerInstance().format(option.weight)
             binding.chance.text = if (option.text.isBlank() || row.totalWeight == 0) "" else {
                 java.text.NumberFormat.getPercentInstance().apply {
                     maximumFractionDigits = 2

@@ -159,14 +159,14 @@ class DiceFragment : Fragment() {
         lastRoll = savedInstanceState?.getIntArray("faces")
         lastRoll?.let {
             binding.diceBoard.show(it.toList(), sides)
-            binding.diceTotal.text = getString(R.string.dice_total) + "  " + it.sum()
+            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), it.sum())
         }
     }
 
     private fun renderMeta() {
         val binding = binding ?: return
-        binding.countValue.text = getString(R.string.dice_count) + "  $count"
-        binding.sidesValue.text = "d$sides"
+        binding.countValue.text = getString(R.string.count_with_value, getString(R.string.dice_count), count)
+        binding.sidesValue.text = getString(R.string.die_value, sides)
         if (!rolling) {
             lastRoll = null
             binding.diceTotal.text = ""
@@ -219,9 +219,11 @@ class DiceFragment : Fragment() {
             binding.diceBoard.show(result.faces, result.sides)
             lastRoll = result.faces.toIntArray()
             controls.forEach { it.isEnabled = true }
-            binding.diceTotal.text = getString(R.string.dice_total) + "  ${result.total}"
+            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), result.total)
             val task = binding.taskInput.text?.toString()?.trim().orEmpty()
-            binding.diceTask.text = if (task.isEmpty()) {
+            binding.diceTask.text = if (result.total == 1) {
+                if (task.isEmpty()) getString(R.string.dice_once) else getString(R.string.dice_once_named, task)
+            } else if (task.isEmpty()) {
                 getString(R.string.dice_task_any, result.total)
             } else {
                 getString(R.string.dice_task_named, task, result.total)
@@ -506,7 +508,7 @@ class TeamsFragment : Fragment() {
     }
 
     private fun renderCount() {
-        binding?.countValue?.text = getString(R.string.teams_count) + "  $teamCount"
+        binding?.countValue?.text = getString(R.string.count_with_value, getString(R.string.teams_count), teamCount)
     }
 
     private fun generate() {
@@ -629,7 +631,7 @@ class TeamsFragment : Fragment() {
         val safe = totalSeconds.coerceAtLeast(0)
         val minutes = safe / 60
         val seconds = safe % 60
-        binding?.timerClock?.text = "%02d:%02d".format(minutes, seconds)
+        binding?.timerClock?.text = getString(R.string.clock_time, minutes, seconds)
     }
 
     private suspend fun animateSpin(target: View) {
@@ -695,6 +697,8 @@ class FingerFragment : Fragment() {
                 }
             }
         }
+        binding.fingerArea.contentDescription = getString(R.string.select_marker)
+        binding.fingerArea.isClickable = true
         binding.fingerArea.onIndicatedTapped = { dismissIndicatedFinger() }
         binding.fallbackButton.setOnClickListener {
             if (binding.ticTacToe.isVisible) {
@@ -750,7 +754,7 @@ class FingerFragment : Fragment() {
             roundLocked = true
             binding?.fingerArea?.freeze()
             for (tick in 3 downTo 1) {
-                binding?.statusText?.text = tick.toString()
+                binding?.statusText?.text = java.text.NumberFormat.getIntegerInstance().format(tick)
                 delay(500)
             }
             val ids = binding?.fingerArea?.fingerIds().orEmpty()
