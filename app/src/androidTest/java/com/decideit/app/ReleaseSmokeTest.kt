@@ -39,14 +39,47 @@ class ReleaseSmokeTest {
         awaitView(view)
     }
 
+    private fun verifyResultActions(host: MainActivity) {
+        val screen = host.layoutInflater.inflate(R.layout.fragment_spin, null)
+        val actions = screen.findViewById<View>(R.id.result_actions)
+        val accept = screen.findViewById<TextView>(R.id.dismiss_result)
+        val remove = screen.findViewById<TextView>(R.id.remove_winner)
+        val density = host.resources.displayMetrics.density
+        fun layout(dp: Int) {
+            val width = (dp * density).toInt()
+            actions.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+            actions.layout(0, 0, width, actions.measuredHeight)
+        }
+        for (label in listOf(R.string.remove_winner, R.string.final_pair)) {
+            remove.setText(label)
+            layout(400)
+            assertEquals(accept.height, remove.height)
+            assertEquals(accept.top, remove.top)
+            assertEquals(accept.baseline, remove.baseline)
+            assertEquals(1, remove.lineCount)
+            remove.textSize = 24f
+            layout(240)
+            assertTrue(remove.top > accept.bottom)
+            assertEquals(actions.width, remove.width)
+            assertEquals(accept.height, remove.height)
+            remove.textSize = 15f
+        }
+        remove.visibility = View.GONE
+        layout(300)
+        assertEquals(actions.width, accept.width)
+    }
+
     @Test
     fun navigatePickAndRestore() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
+                verifyResultActions(activity)
                 assertEquals(R.id.homeFragment, activity.navigation().graph.startDestinationId)
             }
             // The verification emulator starts with empty app storage.
             scenario.awaitView(R.id.skip_button)
+            scenario.onActivity { assertTrue(it.control<View>(R.id.nav_host_fragment).isShown) }
             scenario.onActivity { it.control<View>(R.id.next_button).performClick() }
             scenario.recreate()
             scenario.awaitView(R.id.page_2)
