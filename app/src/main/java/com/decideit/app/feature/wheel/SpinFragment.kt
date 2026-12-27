@@ -45,7 +45,7 @@ class SpinFragment : Fragment() {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.toolbar.menu.findItem(R.id.action_edit_wheel)?.icon?.setTint(
-            com.google.android.material.color.MaterialColors.getColor(binding.toolbar, com.google.android.material.R.attr.colorOnSurface),
+            android.graphics.Color.WHITE,
         )
         binding.toolbar.setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_edit_wheel) {

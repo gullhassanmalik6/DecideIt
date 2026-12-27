@@ -34,6 +34,15 @@ class HistoryViewModel @Inject constructor(
     private val _storageFailed = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val storageFailed: SharedFlow<Unit> = _storageFailed.asSharedFlow()
 
+    var dayFilter = 0
+        private set
+
+    fun filterDay(index: Int) {
+        dayFilter = index
+        limit = 50
+        load()
+    }
+
     private var query = ""
     private var limit = 50
     private var subscription: kotlinx.coroutines.Job? = null
@@ -44,7 +53,17 @@ class HistoryViewModel @Inject constructor(
         subscription?.cancel()
         _state.update { it.copy(loading = true, storageError = false) }
         subscription = viewModelScope.launch {
-            history.observeHistory(query, limit + 1)
+            val midnight = java.util.Calendar.getInstance().apply {
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
+                if (dayFilter == 2) add(java.util.Calendar.DATE, -1)
+            }
+            val start = if (dayFilter == 0) Long.MIN_VALUE else midnight.timeInMillis
+            midnight.add(java.util.Calendar.DATE, 1)
+            val end = if (dayFilter == 0) Long.MAX_VALUE else midnight.timeInMillis
+            history.observeHistory(query, limit + 1, start, end)
                 .catch { error ->
                     if (error is CancellationException) throw error
                     _state.update { it.copy(loading = false, storageError = true) }

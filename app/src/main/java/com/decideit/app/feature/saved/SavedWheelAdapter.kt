@@ -10,7 +10,7 @@ import com.decideit.app.databinding.ItemSavedWheelBinding
 import com.decideit.app.domain.model.Wheel
 
 class SavedWheelAdapter(
-    private val onSpin: (Wheel) -> Unit,
+    private val onOpen: (Wheel) -> Unit,
     private val onEdit: (Wheel) -> Unit,
     private val onFavorite: (Wheel) -> Unit,
     private val onMore: (Wheel, android.view.View) -> Unit,
@@ -43,7 +43,7 @@ class SavedWheelAdapter(
             binding.root.setOnLongClickListener { onEdit(wheel); true }
             binding.favoriteWheel.setOnClickListener { onFavorite(wheel) }
             binding.moreActions.setOnClickListener { onMore(wheel, it) }
-            binding.root.setOnClickListener { onSpin(wheel) }
+            binding.root.setOnClickListener { onOpen(wheel) }
         }
     }
 

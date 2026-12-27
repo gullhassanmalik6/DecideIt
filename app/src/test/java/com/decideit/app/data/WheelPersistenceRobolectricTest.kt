@@ -138,6 +138,9 @@ class WheelPersistenceRobolectricTest {
         database.spinHistoryDao().insert(
             SpinResultEntity(wheelId = null, wheelTitleSnapshot = "Eat", selectedOptionText = "Pizza", spunAt = 5),
         )
+        assertTrue(history.observeHistory(until = 5L).first().isEmpty())
+        assertEquals("Pizza", history.observeHistory("Eat", 1, 5L, 6L).first().single().selectedOption)
+        assertTrue(history.observeHistory("Other", 1, 5L, 6L).first().isEmpty())
         assertEquals("Pizza", database.spinHistoryDao().observeHistory().first().first().selectedOptionText)
     }
 }

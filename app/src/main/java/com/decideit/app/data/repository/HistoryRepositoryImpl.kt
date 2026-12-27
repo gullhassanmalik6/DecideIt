@@ -19,7 +19,7 @@ class HistoryRepositoryImpl @Inject constructor(
 ) : HistoryRepository {
     override suspend fun deleteRecord(id: Long) = guard { historyDao.deleteRecord(id) }
 
-    override fun observeHistory(query: String, limit: Int): Flow<List<SpinRecord>> = historyDao.observeHistory(query, limit).map { rows ->
+    override fun observeHistory(query: String, limit: Int, from: Long, until: Long): Flow<List<SpinRecord>> = historyDao.observeHistory(query, limit, from, until).map { rows ->
         rows.map { it.toDomain() }
     }
 

@@ -33,6 +33,10 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
+        val entry = findNavController().getBackStackEntry(R.id.homeFragment)
+        entry.savedStateHandle.getLiveData<Long>("selectedWheel").observe(viewLifecycleOwner) {
+            viewModel.selectWheel(it)
+        }
         binding.heroWheel.applySquareWheelSize()
         binding.heroTitle.setOnClickListener { findNavController().navigate(R.id.savedFragment) }
         binding.editOptions.setOnClickListener {
@@ -63,7 +67,7 @@ class HomeFragment : Fragment() {
                 current.loading.isVisible = state.loading
                 current.storageError.isVisible = state.storageError
                 val hero = state.hero
-                current.heroTitle.text = "${hero.title} ⌄"
+                current.heroTitle.text = getString(R.string.di_choose, hero.title)
                 current.editOptions.text = getString(R.string.di_edit, hero.options.size)
                 current.heroWheel.rotation = -180f * (hero.weights.firstOrNull() ?: 1) / hero.weights.sum().coerceAtLeast(1)
                 current.heroWheel.setSlices(hero.options, hero.colors, hero.paletteIndex, hero.weights)

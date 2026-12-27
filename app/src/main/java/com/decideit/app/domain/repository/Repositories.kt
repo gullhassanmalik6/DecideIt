@@ -21,7 +21,7 @@ interface WheelRepository {
 
 interface HistoryRepository {
     suspend fun deleteRecord(id: Long)
-    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE): Flow<List<SpinRecord>>
+    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE, from: Long = Long.MIN_VALUE, until: Long = Long.MAX_VALUE): Flow<List<SpinRecord>>
     suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long
     suspend fun attachWheel(wheelId: Long, recordId: Long)
     suspend fun clear()

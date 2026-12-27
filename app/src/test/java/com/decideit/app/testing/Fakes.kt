@@ -101,8 +101,8 @@ class FakeHistoryRepository : HistoryRepository {
         records.update { rows -> rows.filterNot { it.id == id } }
     }
 
-    override fun observeHistory(query: String, limit: Int): Flow<List<SpinRecord>> = records.map { rows ->
-        rows.filter { it.wheelTitle.contains(query, true) || it.selectedOption.contains(query, true) }.take(limit)
+    override fun observeHistory(query: String, limit: Int, from: Long, until: Long): Flow<List<SpinRecord>> = records.map { rows ->
+        rows.filter { it.spunAt >= from && it.spunAt < until }.filter { it.wheelTitle.contains(query, true) || it.selectedOption.contains(query, true) }.take(limit)
     }
 
     override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {

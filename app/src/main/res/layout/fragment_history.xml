@@ -54,6 +54,15 @@
             android:textSize="30sp"
             android:fontFamily="@font/plusjakartasans_extrabold"
             android:textColor="#FFFFFF"/>
+        <TextView
+            android:id="@+id/date_filter"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:gravity="center"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:textSize="14sp"
+            android:textColor="#D3BCFF" />
         <ImageButton
             android:id="@+id/clear_history"
             android:layout_width="@dimen/min_touch_target"

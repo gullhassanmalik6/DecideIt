@@ -13,11 +13,11 @@ interface SpinHistoryDao {
 
     @Query("""
         SELECT * FROM spin_results
-        WHERE :query = '' OR instr(lower(wheelTitleSnapshot), lower(:query)) > 0
-            OR instr(lower(selectedOptionText), lower(:query)) > 0
+        WHERE spunAt >= :from AND spunAt < :until AND (:query = '' OR instr(lower(wheelTitleSnapshot), lower(:query)) > 0
+            OR instr(lower(selectedOptionText), lower(:query)) > 0)
         ORDER BY spunAt DESC, id DESC LIMIT :limit
     """)
-    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE): Flow<List<SpinResultEntity>>
+    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE, from: Long = Long.MIN_VALUE, until: Long = Long.MAX_VALUE): Flow<List<SpinResultEntity>>
 
     @Insert
     suspend fun insert(result: SpinResultEntity): Long

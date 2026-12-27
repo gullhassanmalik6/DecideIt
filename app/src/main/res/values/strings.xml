@@ -375,4 +375,8 @@
     <string name="di_touch_hint">Touch to choose</string>
     <string name="di_truth_hint">Get a challenge</string>
     <string name="di_race_hint">Race your friends</string>
+    <string name="di_days">All dates</string>
+    <string name="di_filter">Filter history</string>
+    <string name="di_spin_saved">Spin now</string>
+    <string name="di_choose">%1$s ⌄</string>
 </resources>

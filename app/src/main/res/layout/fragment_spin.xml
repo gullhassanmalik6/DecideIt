@@ -12,7 +12,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:menu="@menu/menu_spin"
-        app:navigationIcon="@drawable/ic_back"/>
+        app:navigationIcon="@drawable/ic_back"
+        android:background="#11112E"
+        app:titleTextColor="#FFFFFF"
+        app:navigationIconTint="#FFFFFF"/>
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <ScrollView
             android:layout_width="match_parent"
@@ -24,11 +27,12 @@
                 android:layout_height="wrap_content"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:padding="@dimen/spacing_md">
+                android:padding="@dimen/spacing_md"
+                android:background="@drawable/di_night">
                 <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/wheel_preview_size"
-                    android:layout_weight="1">
+                    android:layout_height="286dp"
+                    android:layout_weight="0">
                     <com.decideit.app.feature.wheel.WheelView
                         android:id="@+id/wheel"
                         android:layout_width="match_parent"
@@ -47,7 +51,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/min_touch_target"
-                    android:text="@string/elimination_mode"/>
+                    android:text="@string/elimination_mode"
+                    android:textColor="#FFFFFF"/>
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/spin_button"
                     android:layout_width="match_parent"
@@ -138,29 +143,32 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/share_result"
                         style="@style/Widget.DecideIt.Button.Text"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/share"
                         android:textColor="#FFFFFF"
-                        app:backgroundTint="#40386A"/>
+                        app:backgroundTint="#40386A"
+                        android:layout_marginTop="6dp"/>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/save_wheel"
                         style="@style/Widget.DecideIt.Button.Text"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/save_wheel"
                         android:visibility="gone"
                         android:textColor="#FFFFFF"
-                        app:backgroundTint="#40386A"/>
+                        app:backgroundTint="#40386A"
+                        android:layout_marginTop="6dp"/>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/reset_wheel"
                         style="@style/Widget.DecideIt.Button.Text"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/reset_wheel"
                         android:visibility="gone"
                         android:textColor="#FFFFFF"
-                        app:backgroundTint="#40386A"/>
+                        app:backgroundTint="#40386A"
+                        android:layout_marginTop="6dp"/>
                 </LinearLayout>
             </LinearLayout>
         </ScrollView>

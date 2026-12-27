@@ -50,6 +50,20 @@ class HistoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
+        val filters = arrayOf(getString(R.string.di_days), getString(R.string.di_today), getString(R.string.di_yesterday))
+        fun updateDate() {
+            binding.dateFilter.text = getString(R.string.di_choose, filters[viewModel.dayFilter])
+        }
+        updateDate()
+        binding.dateFilter.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.di_filter)
+                .setSingleChoiceItems(filters, viewModel.dayFilter) { dialog, index ->
+                    viewModel.filterDay(index)
+                    updateDate()
+                    dialog.dismiss()
+                }.show()
+        }
         binding.clearHistory.setOnClickListener { confirmClear() }
         binding.searchInput.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
         binding.historyList.layoutManager = LinearLayoutManager(requireContext())
