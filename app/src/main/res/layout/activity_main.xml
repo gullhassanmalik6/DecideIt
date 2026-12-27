@@ -18,13 +18,11 @@
         app:navGraph="@navigation/nav_graph"
         tools:layout="@layout/fragment_home" />
 
-    <com.google.android.gms.ads.AdView
+    <FrameLayout
         android:id="@+id/banner_ad"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:visibility="gone"
-        app:adSize="BANNER"
-        app:adUnitId="ca-app-pub-3940256099942544/6300978111"
         tools:visibility="visible" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView

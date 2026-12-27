@@ -29,7 +29,24 @@ class AppOpenAdManager(private val application: Application) :
     private var loadTime: Long = 0
     private var isShowingAd = false
     private var currentActivity: Activity? = null
-    private var isFirstForeground = true
+    var eligible = false
+    private var allowed = false
+    private var generation = 0
+    private var loading = false
+    private var backgroundedAt = 0L
+    private var lastShown = 0L
+
+    fun setAllowed(value: Boolean) {
+        if (allowed == value) return
+        allowed = value
+        generation++
+        loading = false
+        appOpenAd = null
+        if (allowed) loadAd()
+    }
+
+    private fun permitted() = allowed &&
+        com.google.android.ump.UserMessagingPlatform.getConsentInformation(application).canRequestAds()
 
     init {
         application.registerActivityLifecycleCallbacks(this)
@@ -37,18 +54,25 @@ class AppOpenAdManager(private val application: Application) :
     }
 
     private fun loadAd() {
-        if (isAdAvailable()) return
+        if (!permitted() || loading || isAdAvailable()) return
+        loading = true
+        val request = generation
         AppOpenAd.load(
             application,
             AdConfig.APP_OPEN_AD_UNIT_ID,
             AdRequest.Builder().build(),
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {
+                    if (request != generation) return
+                    loading = false
+                    if (!permitted()) return
                     appOpenAd = ad
                     loadTime = Date().time
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
+                    if (request != generation) return
+                    loading = false
                     appOpenAd = null
                 }
             },
@@ -59,20 +83,25 @@ class AppOpenAdManager(private val application: Application) :
         appOpenAd != null && Date().time - loadTime < MAX_AD_AGE_MS
 
     /** Called when the whole app moves to the foreground. */
+    override fun onStop(owner: LifecycleOwner) {
+        backgroundedAt = android.os.SystemClock.elapsedRealtime()
+    }
+
     override fun onStart(owner: LifecycleOwner) {
-        if (isFirstForeground) {
-            // Skip the first cold start; preload so the next return can show.
-            isFirstForeground = false
-            loadAd()
-            return
-        }
-        showAdIfAvailable()
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (eligible && permitted() && backgroundedAt > 0L && now - backgroundedAt >= 120_000L &&
+            (lastShown == 0L || now - lastShown >= 900_000L)
+        ) showAdIfAvailable()
+        backgroundedAt = 0L
         loadAd()
     }
 
     private fun showAdIfAvailable() {
         val activity = currentActivity ?: return
-        if (isShowingAd || !isAdAvailable()) return
+        if (activity !is com.decideit.app.MainActivity || activity.isFinishing || activity.isDestroyed ||
+            !permitted() || isShowingAd || !isAdAvailable()
+        ) return
+        lastShown = android.os.SystemClock.elapsedRealtime()
         appOpenAd?.fullScreenContentCallback = object : FullScreenContentCallback() {
             override fun onAdDismissedFullScreenContent() {
                 appOpenAd = null

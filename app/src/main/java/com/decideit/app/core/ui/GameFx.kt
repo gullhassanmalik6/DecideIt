@@ -12,6 +12,8 @@ object GameFx {
     @Volatile
     var soundEnabled: Boolean = true
 
+    var reduceMotion = false
+
     private var pool: SoundPool? = null
     private var dropId = 0
     private var cheerId = 0
@@ -54,6 +56,7 @@ object GameFx {
     fun lose() = play(loseId, 0.95f)
 
     fun bounce(view: View) {
+        if (reduceMotion) return
         view.animate().cancel()
         view.scaleX = 0.92f
         view.scaleY = 0.92f
@@ -76,6 +79,7 @@ object GameFx {
     }
 
     private fun burst(host: View) {
+        if (reduceMotion) return
         bounce(host)
         val root = host.rootView as? ViewGroup ?: return
         val existing = root.findViewWithTag<ConfettiView>(CONFETTI_TAG)

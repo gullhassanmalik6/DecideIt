@@ -32,6 +32,21 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        val host = requireActivity() as com.decideit.app.MainActivity
+        binding.versionInfo.text = getString(R.string.version_info, com.decideit.app.BuildConfig.VERSION_NAME)
+        binding.forgetNames.setOnClickListener { viewModel.forgetNames() }
+        binding.privacyPolicy.setOnClickListener {
+            val policy = resources.openRawResource(R.raw.privacy_policy).bufferedReader().use { it.readText() }
+            MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.privacy_policy)
+                .setMessage(policy).setPositiveButton(android.R.string.ok, null).show()
+        }
+        binding.privacyChoices.setOnClickListener { host.showPrivacyChoices() }
+        launchOnStarted {
+            host.privacyRequired.collect { binding.privacyChoices.visibility = if (it) View.VISIBLE else View.GONE }
+        }
+        launchOnStarted {
+            viewModel.messages.collect { Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show() }
+        }
         binding.soundSwitch.setOnCheckedChangeListener { _, checked ->
             if (!rendering) viewModel.setSound(checked)
         }

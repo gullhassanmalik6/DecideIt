@@ -336,11 +336,17 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_page2_emoji">🎲</string>
     <string name="onboarding_page2_title">More than a wheel</string>
-    <string name="onboarding_page2_body">Coin flip, dice and Ludo dice, random numbers, name picker, team maker, finger chooser, bunny race and more — every quick decision tool in one place.</string>
+    <string name="onboarding_page2_body">Flip a coin, roll dice, pick teams, or play Truth or Dare and Bunny Race with friends.</string>
     <string name="onboarding_page3_emoji">💾</string>
     <string name="onboarding_page3_title">Yours, saved on your phone</string>
-    <string name="onboarding_page3_body">Your wheels, templates and history stay on your device. No account, no sign-up — and the core tools work fully offline.</string>
+    <string name="onboarding_page3_body">No account needed. Core tools work offline. Android backup may restore your data. Manage history and privacy in Settings.</string>
     <string name="import_error">Enter one option per line. Limit each to 60 characters and the wheel to 50 options. Nothing was imported.</string>
     <string name="last_remaining">Last remaining: %1$s</string>
     <string name="final_pair">Finish elimination</string>
+    <string name="privacy_policy">Privacy policy</string>
+    <string name="privacy_choices">Advertising privacy choices</string>
+    <string name="privacy_error">Privacy options could not open. Please try again.</string>
+    <string name="forget_names">Forget remembered names</string>
+    <string name="names_cleared">Remembered names cleared.</string>
+    <string name="version_info">DecideIt %1$s · BvoniX Solutions</string>
 </resources>

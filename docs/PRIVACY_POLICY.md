@@ -8,21 +8,18 @@
 ## 1. What DecideIt does
 
 DecideIt is a decision-making tools app (spin wheel, coin flip, dice, random
-picker, team maker and similar tools). Your wheels, options, history and
-settings are created and stored **only on your device**. We do not operate a
-server for this app, we have no user accounts, and we never receive your
-in-app content.
+picker, team maker and similar tools). No account is needed. We do not run a server for your decisions.
 
-## 2. Data stored on your device
+## 2. Storage, backup and deletion
 
-The app stores the following **locally on your device only** (in the app's
-private storage / Room database and preferences):
-
-- Wheels and options you create, templates and saved wheels
-- Spin/result history
-- App settings (theme, sound)
-
-This data is never transmitted to us. Uninstalling the app deletes it.
+DecideIt stores wheels, options, preferences, decision history (when enabled)
+and the last list of names used for teams or races in private app storage.
+Android may back up this data to your backup account or transfer it to
+another device depending on system settings. Uninstalling clears local
+app storage. Backups may remain and restore data on a later installation.
+Use Settings to clear history and forget names separately. Delete saved
+wheels from My Wheels. Manage device backups in Android settings.
+Sharing sends the content you choose to the recipient app.
 
 ## 3. Advertising (Google AdMob)
 
@@ -68,8 +65,7 @@ We do not knowingly collect personal information from children.
 
 ## 7. Data sharing
 
-We do not sell personal data. Apart from the advertising processing by
-Google described above, no data leaves your device from the app.
+We do not sell personal data. Android backup, device transfer and user-initiated sharing are described above.
 
 ## 8. Changes to this policy
 

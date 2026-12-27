@@ -122,6 +122,30 @@
                 android:layout_marginTop="@dimen/spacing_lg"
                 android:text="@string/settings_fairness"
                 android:textAppearance="@style/TextAppearance.DecideIt.Supporting" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/forget_names"
+                style="@style/Widget.DecideIt.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/forget_names" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/privacy_policy"
+                style="@style/Widget.DecideIt.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/privacy_policy" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/privacy_choices"
+                style="@style/Widget.DecideIt.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/privacy_choices" />
+            <TextView
+                android:id="@+id/version_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/spacing_md" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

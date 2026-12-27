@@ -46,7 +46,12 @@ class OnboardingFragment : Fragment() {
             }
         }
         binding.skipButton.setOnClickListener { finishOnboarding() }
-        showPage(0)
+        showPage(savedInstanceState?.getInt("page") ?: page)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("page", page)
     }
 
     private fun showPage(index: Int) {
@@ -66,7 +71,11 @@ class OnboardingFragment : Fragment() {
 
     private fun finishOnboarding() {
         viewLifecycleOwner.lifecycleScope.launch {
-            preferences.setOnboardingComplete(true)
+            try {
+                preferences.setOnboardingComplete(true)
+            } catch (_: java.io.IOException) {
+                android.widget.Toast.makeText(requireContext(), R.string.storage_error_message, android.widget.Toast.LENGTH_LONG).show()
+            }
             findNavController().popBackStack(R.id.homeFragment, false)
         }
     }

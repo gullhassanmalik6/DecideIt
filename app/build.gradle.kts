@@ -4,6 +4,10 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+val productionApp = "ca-app-pub-6612257288873185~5863207204"
+val productionBanner = "ca-app-pub-6612257288873185/8337006501"
+val productionOpen = "ca-app-pub-6612257288873185/2617087600"
+
 android {
     namespace = "com.decideit.app"
     compileSdk {
@@ -21,7 +25,18 @@ android {
     }
 
     buildTypes {
+        debug {
+            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
+            buildConfigField("String", "BANNER_ID", "\"ca-app-pub-3940256099942544/6300978111\"")
+            buildConfigField("String", "OPEN_ID", "\"ca-app-pub-3940256099942544/9257395921\"")
+        }
         release {
+            require(listOf(productionApp, productionBanner, productionOpen).all {
+                it.isNotBlank() && !it.contains("3940256099942544")
+            }) { "Release requires production AdMob identifiers" }
+            manifestPlaceholders["admobAppId"] = productionApp
+            buildConfigField("String", "BANNER_ID", "\"$productionBanner\"")
+            buildConfigField("String", "OPEN_ID", "\"$productionOpen\"")
             optimization {
                 enable = true
             }
@@ -37,6 +52,7 @@ android {
     }
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
     testOptions {
         unitTests.isIncludeAndroidResources = true
