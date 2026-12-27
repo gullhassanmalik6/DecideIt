@@ -1,6 +1,13 @@
 package com.decideit.app
 
 import android.os.Bundle
+import android.view.View
+import android.view.ViewGroup
+import android.widget.ImageView
+import androidx.core.view.WindowCompat
+import androidx.core.view.doOnPreDraw
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.delay
 import com.decideit.app.core.ui.toNightMode
 import com.google.android.gms.ads.AdView
 import com.google.android.gms.ads.AdSize
@@ -47,6 +54,12 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val launchComplete = CompletableDeferred<Unit>()
+        if (savedInstanceState == null) {
+            showLaunchArtwork(launchComplete)
+        } else {
+            launchComplete.complete(Unit)
+        }
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
@@ -95,12 +108,59 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
                 if (prefs.onboardingComplete && !consentStarted) {
+                    launchComplete.await()
                     consentStarted = true
                     consent.requestConsentInfoUpdate(this@MainActivity, ConsentRequestParameters.Builder().build(), {
                         if (!isDestroyed && !isFinishing) {
                             UserMessagingPlatform.loadAndShowConsentFormIfRequired(this@MainActivity) { applyConsent() }
                         }
                     }, { applyConsent() })
+                }
+            }
+        }
+    }
+
+    private fun showLaunchArtwork(complete: CompletableDeferred<Unit>) {
+        val bars = WindowCompat.getInsetsController(window, window.decorView)
+        val lightStatus = bars.isAppearanceLightStatusBars
+        val lightNavigation = bars.isAppearanceLightNavigationBars
+        bars.isAppearanceLightStatusBars = true
+        bars.isAppearanceLightNavigationBars = true
+        val artwork = ImageView(this).apply {
+            setBackgroundColor(getColor(R.color.splash_background))
+            setImageResource(R.drawable.launch_food_wheel)
+            contentDescription = getString(R.string.app_name)
+            // Bound the crop on unusually narrow phones, tablets and landscape windows.
+            addOnLayoutChangeListener { _, l, t, r, b, _, _, _, _ ->
+                val ratio = (r - l).toFloat() / (b - t).coerceAtLeast(1)
+                scaleType = if (ratio in 0.39f..0.65f) ImageView.ScaleType.CENTER_CROP
+                    else ImageView.ScaleType.FIT_CENTER
+            }
+        }
+        binding.root.visibility = View.INVISIBLE
+        addContentView(artwork, ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT,
+        ))
+        fun finishLaunch() {
+            if (complete.isCompleted) return
+            artwork.animate().cancel()
+            binding.root.visibility = View.VISIBLE
+            (artwork.parent as? ViewGroup)?.removeView(artwork)
+            artwork.setImageDrawable(null)
+            bars.isAppearanceLightStatusBars = lightStatus
+            bars.isAppearanceLightNavigationBars = lightNavigation
+            complete.complete(Unit)
+        }
+        artwork.setOnClickListener { finishLaunch() }
+        artwork.doOnPreDraw {
+            lifecycleScope.launch {
+                delay(850)
+                if (complete.isCompleted) return@launch
+                if (GameFx.reduceMotion) {
+                    finishLaunch()
+                } else {
+                    binding.root.visibility = View.VISIBLE
+                    artwork.animate().alpha(0f).setDuration(160).withEndAction { finishLaunch() }.start()
                 }
             }
         }

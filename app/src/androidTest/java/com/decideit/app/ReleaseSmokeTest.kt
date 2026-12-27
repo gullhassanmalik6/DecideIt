@@ -79,6 +79,7 @@ class ReleaseSmokeTest {
             }
             // The verification emulator starts with empty app storage.
             scenario.awaitView(R.id.skip_button)
+            scenario.onActivity { assertTrue(it.control<View>(R.id.nav_host_fragment).isShown) }
             scenario.onActivity { it.control<View>(R.id.next_button).performClick() }
             scenario.recreate()
             scenario.awaitView(R.id.page_2)
