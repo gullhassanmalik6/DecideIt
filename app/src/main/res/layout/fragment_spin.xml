@@ -115,31 +115,46 @@
                         android:textAllCaps="false"
                         android:paddingTop="10dp"
                         android:paddingBottom="10dp"/>
-                    <LinearLayout
+                    <com.decideit.app.feature.wheel.ResultActions
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="@dimen/spacing_sm"
-                        android:orientation="horizontal">
+                        android:id="@+id/result_actions">
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/dismiss_result"
                             style="@style/Widget.DecideIt.Button.Tonal"
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginEnd="@dimen/spacing_sm"
-                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:textSize="15sp"
+                            android:includeFontPadding="false"
                             android:text="@string/accept_result"
                             android:textColor="#FFFFFF"
                             app:backgroundTint="#40386A"/>
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/remove_winner"
-                            style="@style/Widget.DecideIt.Button.Outlined"
-                            android:layout_width="0dp"
+                            style="@style/Widget.DecideIt.Button.Tonal"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
+                            android:gravity="center"
+                            android:textAlignment="center"
+                            android:textAllCaps="false"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:textSize="15sp"
+                            android:includeFontPadding="false"
                             android:text="@string/remove_winner"
                             android:textColor="#FFFFFF"
                             app:backgroundTint="#40386A"/>
-                    </LinearLayout>
+                    </com.decideit.app.feature.wheel.ResultActions>
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/share_result"
                         style="@style/Widget.DecideIt.Button.Text"
