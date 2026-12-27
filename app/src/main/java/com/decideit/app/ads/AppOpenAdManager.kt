@@ -14,11 +14,14 @@ import com.google.android.gms.ads.appopen.AppOpenAd
 import java.util.Date
 
 /**
- * Shows a Google AdMob App Open ad when the app comes to the foreground.
+ * Shows a Google AdMob App Open ad when the app starts and when the user
+ * returns to the app.
  *
  * Behaviour notes:
- * - The very first cold start does not show an ad; the ad appears when the
- *   user returns to the app (the standard, policy-safe pattern).
+ * - On a cold start the ad is loaded right away and shown as soon as it is
+ *   ready, over the splash/loading experience; the user closes it and
+ *   continues into the app.
+ * - Returning to the app shows the ad again (standard app-open pattern).
  * - A loaded ad is kept for at most 4 hours, as recommended by Google.
  * - No ad is shown while another full-screen ad is already on screen.
  */
@@ -29,15 +32,22 @@ class AppOpenAdManager(private val application: Application) :
     private var loadTime: Long = 0
     private var isShowingAd = false
     private var currentActivity: Activity? = null
-    private var isFirstForeground = true
+    private var showWhenLoaded = false
 
     init {
         application.registerActivityLifecycleCallbacks(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
     }
 
-    private fun loadAd() {
-        if (isAdAvailable()) return
+    private fun loadAd(showOnLoad: Boolean = false) {
+        if (showOnLoad) showWhenLoaded = true
+        if (isAdAvailable()) {
+            if (showWhenLoaded) {
+                showWhenLoaded = false
+                showAdIfAvailable()
+            }
+            return
+        }
         AppOpenAd.load(
             application,
             AdConfig.APP_OPEN_AD_UNIT_ID,
@@ -46,10 +56,15 @@ class AppOpenAdManager(private val application: Application) :
                 override fun onAdLoaded(ad: AppOpenAd) {
                     appOpenAd = ad
                     loadTime = Date().time
+                    if (showWhenLoaded) {
+                        showWhenLoaded = false
+                        showAdIfAvailable()
+                    }
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     appOpenAd = null
+                    showWhenLoaded = false
                 }
             },
         )
@@ -58,16 +73,11 @@ class AppOpenAdManager(private val application: Application) :
     private fun isAdAvailable(): Boolean =
         appOpenAd != null && Date().time - loadTime < MAX_AD_AGE_MS
 
-    /** Called when the whole app moves to the foreground. */
+    /** Called when the whole app moves to the foreground (start and returns). */
     override fun onStart(owner: LifecycleOwner) {
-        if (isFirstForeground) {
-            // Skip the first cold start; preload so the next return can show.
-            isFirstForeground = false
-            loadAd()
-            return
-        }
-        showAdIfAvailable()
-        loadAd()
+        // Cold start and every return: show the app open ad (loading it first
+        // if needed, then showing it the moment it is ready).
+        loadAd(showOnLoad = true)
     }
 
     private fun showAdIfAvailable() {
