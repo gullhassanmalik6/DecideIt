@@ -28,6 +28,8 @@ class ToolsFragment : Fragment() {
         val tools = listOf(
             ToolItem(R.string.tool_coin, R.drawable.ic_tool_coin, R.id.coinFragment),
             ToolItem(R.string.tool_dice, R.drawable.ic_tool_dice, R.id.diceFragment),
+            ToolItem(R.string.pick_names, R.drawable.ic_tool_teams, R.id.namePicker),
+            ToolItem(R.string.pick_number, R.drawable.ic_tool_number, R.id.randomNumber),
             ToolItem(R.string.tool_number, R.drawable.ic_tool_number, R.id.numberFragment),
             ToolItem(R.string.tool_yesno, R.drawable.ic_tool_yesno, R.id.yesNoFragment),
             ToolItem(R.string.tool_names, R.drawable.ic_tool_bunny, R.id.namesFragment),

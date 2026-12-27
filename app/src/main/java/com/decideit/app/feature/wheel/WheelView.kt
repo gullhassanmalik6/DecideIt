@@ -45,6 +45,8 @@ class WheelView @JvmOverloads constructor(
     private var colorIndexes: List<Int> = emptyList()
     private var weights: List<Int> = emptyList()
     private var paletteIndex = 0
+    private var sweeps = FloatArray(0)
+    private var starts = FloatArray(0)
     private var prepared: List<PreparedSlice> = emptyList()
     private var radius = 0f
     private var centerX = 0f
@@ -106,12 +108,10 @@ class WheelView @JvmOverloads constructor(
         val count = prepared.size
         if (count == 0 || radius <= 0f) return
         canvas.drawCircle(centerX, centerY + resources.getDimension(R.dimen.spacing_xs), radius, shadowPaint)
-        val sliceWeights = weights.takeIf { it.size == count } ?: List(count) { 1 }
-        val sweeps = WheelGeometry.sweeps(sliceWeights)
         for (index in prepared.indices) {
             val slice = prepared[index]
             slicePaint.color = slice.color
-            val start = WheelGeometry.segmentStart(index, sliceWeights)
+            val start = starts[index]
             canvas.drawArc(oval, start, sweeps[index], true, slicePaint)
             val boundary = Math.toRadians(start.toDouble())
             canvas.drawLine(
@@ -148,7 +148,9 @@ class WheelView @JvmOverloads constructor(
             return
         }
         val sliceWeights = weights.takeIf { it.size == count } ?: List(count) { 1 }
-        val sweeps = WheelGeometry.sweeps(sliceWeights)
+        sweeps = WheelGeometry.sweeps(sliceWeights)
+        var angle = WheelGeometry.POINTER_DEGREES
+        starts = FloatArray(count) { index -> angle.also { angle += sweeps[index] } }
         val minText = resources.getDimension(R.dimen.wheel_label_min)
         val maxText = resources.getDimension(R.dimen.wheel_label_max)
         val available = radius * 0.52f

@@ -68,6 +68,9 @@ class HistoryFragment : Fragment() {
 
     private fun isToolRecord(title: String): Boolean {
         val tools = setOf(
+            getString(R.string.pick_names),
+            getString(R.string.pick_number),
+            getString(R.string.tool_match),
             getString(R.string.tool_coin),
             getString(R.string.tool_dice),
             getString(R.string.tool_number),
