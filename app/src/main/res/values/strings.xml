@@ -362,4 +362,6 @@
     <string name="picker_low">Minimum</string>
     <string name="picker_high">Maximum</string>
     <string name="picker_invalid">Enter at least two distinct names, one per line.</string>
+    <string name="delete_record">Delete result</string>
+    <string name="confirm_delete_record">Delete this result from history?</string>
 </resources>

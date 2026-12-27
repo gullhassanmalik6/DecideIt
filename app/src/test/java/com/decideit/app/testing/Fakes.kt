@@ -97,7 +97,13 @@ class FakeHistoryRepository : HistoryRepository {
     private val records = MutableStateFlow<List<SpinRecord>>(emptyList())
     private var nextId = 1L
 
-    override fun observeHistory(): Flow<List<SpinRecord>> = records
+    override suspend fun deleteRecord(id: Long) {
+        records.update { rows -> rows.filterNot { it.id == id } }
+    }
+
+    override fun observeHistory(query: String, limit: Int): Flow<List<SpinRecord>> = records.map { rows ->
+        rows.filter { it.wheelTitle.contains(query, true) || it.selectedOption.contains(query, true) }.take(limit)
+    }
 
     override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {
         val id = nextId++

@@ -120,7 +120,17 @@ class WheelPersistenceRobolectricTest {
         history.attachWheel(id, target)
         val rows = history.observeHistory().first()
         assertEquals(id, rows.single { it.id == target }.wheelId)
-        assertEquals(null, rows.single { it.id == other }.wheelId)
+        assertNull(rows.single { it.id == other }.wheelId)
+    }
+
+    @Test
+    fun historyFilterLimitAndIndividualDeletion() = runTest {
+        val id = history.record(null, "Class", "Amna")
+        history.record(null, "Dinner", "Pizza")
+        assertEquals(1, history.observeHistory("", 1).first().size)
+        assertEquals(id, history.observeHistory("AMNA").first().single().id)
+        history.deleteRecord(id)
+        assertEquals("Pizza", history.observeHistory().first().single().selectedOption)
     }
 
     @Test

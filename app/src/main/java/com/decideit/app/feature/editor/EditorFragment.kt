@@ -87,6 +87,7 @@ class EditorFragment : Fragment() {
         binding.saveWheel.isEnabled = !state.saving
         binding.spinWheel.isEnabled = !state.saving
         val preview = previewSlices(state)
+        val totalWeight = state.options.filter { it.text.isNotBlank() }.sumOf { it.weight }
         adapter.submitList(
             listOf(
                 EditorRow.Header(
@@ -101,7 +102,7 @@ class EditorFragment : Fragment() {
                     duplicateWarning = state.duplicateExample?.let { getString(R.string.duplicate_warning, it) },
                 ),
             ) + state.options.mapIndexed { index, option ->
-                EditorRow.OptionRow(option, index, state.options.size)
+                EditorRow.OptionRow(option, index, state.options.size, totalWeight)
             },
         )
     }

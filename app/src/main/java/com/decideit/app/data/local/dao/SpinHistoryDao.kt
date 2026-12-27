@@ -8,8 +8,16 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SpinHistoryDao {
-    @Query("SELECT * FROM spin_results ORDER BY spunAt DESC")
-    fun observeHistory(): Flow<List<SpinResultEntity>>
+    @Query("DELETE FROM spin_results WHERE id = :id")
+    suspend fun deleteRecord(id: Long)
+
+    @Query("""
+        SELECT * FROM spin_results
+        WHERE :query = '' OR instr(lower(wheelTitleSnapshot), lower(:query)) > 0
+            OR instr(lower(selectedOptionText), lower(:query)) > 0
+        ORDER BY spunAt DESC, id DESC LIMIT :limit
+    """)
+    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE): Flow<List<SpinResultEntity>>
 
     @Insert
     suspend fun insert(result: SpinResultEntity): Long

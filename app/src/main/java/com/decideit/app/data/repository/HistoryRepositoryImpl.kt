@@ -17,7 +17,9 @@ import kotlinx.coroutines.flow.map
 class HistoryRepositoryImpl @Inject constructor(
     private val historyDao: SpinHistoryDao,
 ) : HistoryRepository {
-    override fun observeHistory(): Flow<List<SpinRecord>> = historyDao.observeHistory().map { rows ->
+    override suspend fun deleteRecord(id: Long) = guard { historyDao.deleteRecord(id) }
+
+    override fun observeHistory(query: String, limit: Int): Flow<List<SpinRecord>> = historyDao.observeHistory(query, limit).map { rows ->
         rows.map { it.toDomain() }
     }
 

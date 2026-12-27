@@ -60,8 +60,8 @@ class EditorAdapter(
             bindPalettes(row.paletteIndex)
             binding.wheelPreview.importantForAccessibility = android.view.View.IMPORTANT_FOR_ACCESSIBILITY_NO
             binding.titleInput.filters = arrayOf(android.text.InputFilter.LengthFilter(row.maxTitleLength))
-            setTextIfChanged(binding.titleInput, row.title)
             watcher?.let { binding.titleInput.removeTextChangedListener(it) }
+            setTextIfChanged(binding.titleInput, row.title)
             watcher = binding.titleInput.doAfterTextChanged { editable ->
                 onTitleChanged(editable?.toString().orEmpty())
             }
@@ -125,8 +125,8 @@ class EditorAdapter(
             val option = row.option
             binding.optionInput.filters = arrayOf(android.text.InputFilter.LengthFilter(maxOptionLength))
             binding.optionInput.hint = binding.root.context.getString(R.string.option_hint_numbered, row.index + 1)
-            setTextIfChanged(binding.optionInput, option.text)
             watcher?.let { binding.optionInput.removeTextChangedListener(it) }
+            setTextIfChanged(binding.optionInput, option.text)
             watcher = binding.optionInput.doAfterTextChanged { editable ->
                 onOptionChanged(option.key, editable?.toString().orEmpty())
             }
@@ -138,6 +138,11 @@ class EditorAdapter(
             binding.moveUp.isEnabled = row.index > 0
             binding.moveDown.isEnabled = row.index < row.count - 1
             binding.weightValue.text = option.weight.toString()
+            binding.chance.text = if (option.text.isBlank() || row.totalWeight == 0) "" else {
+                java.text.NumberFormat.getPercentInstance().apply {
+                    maximumFractionDigits = 2
+                }.format(option.weight.toDouble() / row.totalWeight)
+            }
             binding.weightDown.setOnClickListener { onWeight(option.key, -1) }
             binding.weightUp.setOnClickListener { onWeight(option.key, 1) }
             binding.moveUp.setOnClickListener { onMove(option.key, -1) }
@@ -191,5 +196,6 @@ sealed interface EditorRow {
         val option: EditableOption,
         val index: Int,
         val count: Int,
+        val totalWeight: Int,
     ) : EditorRow
 }

@@ -29,6 +29,12 @@
             android:maxLines="1"
             android:minHeight="@dimen/min_touch_target" />
 
+        <TextView
+            android:id="@+id/chance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.DecideIt.Caption" />
+
         <ImageButton
             android:id="@+id/remove_option"
             android:layout_width="@dimen/min_touch_target"
