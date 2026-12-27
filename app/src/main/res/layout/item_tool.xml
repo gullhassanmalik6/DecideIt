@@ -1,36 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/spacing_sm"
-    android:background="@drawable/bg_tool_tile"
-    android:clickable="true"
-    android:focusable="true"
-    android:gravity="center"
-    android:minHeight="108dp"
     android:orientation="vertical"
-    android:padding="@dimen/spacing_md"
-    tools:theme="@style/Theme.DecideIt">
-
-    <ImageView
-        android:id="@+id/tool_icon"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:importantForAccessibility="no"
-        app:tint="@color/icon_pink"
-        tools:src="@drawable/ic_tool_coin" />
-
+    android:layout_margin="6dp"
+    android:gravity="center"
+    android:minHeight="128dp"
+    android:padding="9dp"
+    android:foreground="?attr/selectableItemBackground">
     <TextView
-        android:id="@+id/tool_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_sm"
-        android:ellipsize="end"
+        android:textSize="40sp"
         android:gravity="center"
-        android:hyphenationFrequency="none"
-        android:maxLines="2"
-        android:textAppearance="@style/TextAppearance.DecideIt.Section"
-        tools:text="Team generator" />
+        android:importantForAccessibility="no"
+        android:id="@+id/tool_icon"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#111233"
+        android:textSize="16sp"
+        android:fontFamily="@font/plusjakartasans_extrabold"
+        android:gravity="center"
+        android:id="@+id/tool_title"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#504966"
+        android:textSize="13sp"
+        android:gravity="center"
+        android:layout_marginTop="3dp"
+        android:id="@+id/tool_hint"/>
 </LinearLayout>

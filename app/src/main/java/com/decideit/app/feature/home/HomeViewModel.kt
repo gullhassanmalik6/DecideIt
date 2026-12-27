@@ -62,8 +62,22 @@ class HomeViewModel @Inject constructor(
     private val _state = MutableStateFlow(HomeUiState(templates = templates.getTemplates()))
     val state: StateFlow<HomeUiState> = _state.asStateFlow()
 
+    private var selectedId: Long? = null
+    private var available = emptyList<Wheel>()
+
     init {
         observe()
+    }
+
+    fun selectWheel(id: Long) {
+        selectedId = id
+        _state.update { it.copy(recent = selectedFirst()) }
+    }
+
+    private fun selectedFirst(): List<Wheel> {
+        val selected = available.firstOrNull { it.id == selectedId }
+        return if (selected == null) available.take(RECENT_LIMIT)
+        else listOf(selected) + available.asSequence().filterNot { it.id == selectedId }.take(RECENT_LIMIT - 1).toList()
     }
 
     private fun observe() {
@@ -74,10 +88,11 @@ class HomeViewModel @Inject constructor(
                     _state.update { it.copy(loading = false, storageError = true) }
                 }
                 .collect { wheels ->
+                    available = wheels
                     _state.update {
                         it.copy(
                             loading = false,
-                            recent = wheels.take(RECENT_LIMIT),
+                            recent = selectedFirst(),
                             storageError = false,
                             templates = templates.getTemplates(),
                         )

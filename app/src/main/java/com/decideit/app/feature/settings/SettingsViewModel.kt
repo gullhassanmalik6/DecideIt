@@ -30,6 +30,13 @@ class SettingsViewModel @Inject constructor(
     private val _historyCleared = MutableSharedFlow<Boolean>(extraBufferCapacity = 1)
     val historyCleared: SharedFlow<Boolean> = _historyCleared.asSharedFlow()
 
+    val messages = MutableSharedFlow<Int>(extraBufferCapacity = 1)
+
+    fun forgetNames() = update {
+        preferences.setLastNames("")
+        messages.tryEmit(com.decideit.app.R.string.names_cleared)
+    }
+
     fun setSound(enabled: Boolean) = update { preferences.setSoundEnabled(enabled) }
 
     fun setHaptics(enabled: Boolean) = update { preferences.setHapticsEnabled(enabled) }
@@ -52,6 +59,12 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun update(block: suspend () -> Unit) {
-        viewModelScope.launch { block() }
+        viewModelScope.launch {
+            try {
+                block()
+            } catch (_: java.io.IOException) {
+                messages.tryEmit(com.decideit.app.R.string.storage_error_message)
+            }
+        }
     }
 }

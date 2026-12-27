@@ -45,7 +45,7 @@ class SpinFragment : Fragment() {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.toolbar.menu.findItem(R.id.action_edit_wheel)?.icon?.setTint(
-            com.google.android.material.color.MaterialColors.getColor(binding.toolbar, com.google.android.material.R.attr.colorOnSurface),
+            android.graphics.Color.WHITE,
         )
         binding.toolbar.setOnMenuItemClickListener { item ->
             if (item.itemId == R.id.action_edit_wheel) {
@@ -105,10 +105,23 @@ class SpinFragment : Fragment() {
         binding.wheel.isEnabled = state.phase == SpinPhase.Idle || state.phase == SpinPhase.Result
         binding.saveWheel.isVisible = showResult && state.wheelId == 0L
         binding.saveWheel.isEnabled = !state.saving
-        binding.removeWinner.isVisible = showResult && state.eliminationMode
+        val final = state.options.size == 1
+        binding.spinAgain.isVisible = !final
+        binding.spinAgain.isEnabled = !state.saving
+        binding.wheel.isEnabled = binding.wheel.isEnabled && !final && !state.saving
+        binding.dismissResult.isVisible = !final
+        binding.dismissResult.isEnabled = !state.saving
+        binding.removeWinner.isVisible = showResult && state.eliminationMode && !final
+        binding.removeWinner.isEnabled = !state.saving
+        binding.removeWinner.setText(if (state.options.size == 2) R.string.final_pair else R.string.remove_winner)
+        binding.resetWheel.isEnabled = !state.saving
         binding.resetWheel.isVisible = state.eliminationMode
         if (showResult) {
-            binding.resultText.text = state.options[state.winnerIndex]
+            binding.resultText.text = if (final) getString(R.string.last_remaining, state.options.first())
+                else state.options[state.winnerIndex]
+            binding.winnerArt.text = com.decideit.app.core.ui.resultIcon(
+                binding.resultText.text.toString(), binding.toolbar.title.toString(),
+            )
             revealResult(state)
         }
         if (state.phase != SpinPhase.Spinning) {
@@ -184,9 +197,7 @@ class SpinFragment : Fragment() {
             }
             binding.spinButton.performHapticFeedback(feedback)
         }
-        if (event.sound) {
-            GameFx.celebrate(binding.resultText)
-        }
+        GameFx.celebrate(binding.resultText)
     }
 
     private fun animatorScale(): Float = try {
@@ -206,8 +217,7 @@ class SpinFragment : Fragment() {
     private fun shareResult() {
         val state = viewModel.state.value
         val winner = state.winnerIndex?.let { state.options.getOrNull(it) } ?: return
-        val options = state.options.joinToString(separator = "\n") { getString(R.string.share_option_line, it) }
-        val text = getString(R.string.share_body, state.title, winner, options)
+        val text = getString(R.string.share_tool_body, state.title, winner)
         val intent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(android.content.Intent.EXTRA_TEXT, text)
@@ -223,6 +233,8 @@ class SpinFragment : Fragment() {
     override fun onDestroyView() {
         animator?.cancel()
         animator = null
+        runningToken = -1L
+        revealedToken = -1L
         tone?.release()
         tone = null
         binding = null

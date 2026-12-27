@@ -32,7 +32,7 @@ class WheelPersistenceTest {
             assertEquals("Lunch", loaded?.wheel?.title)
             assertEquals(2, loaded?.wheel?.paletteIndex)
             assertEquals(listOf("Salad", "Soup"), loaded?.options?.sortedBy { it.orderIndex }?.map { it.text })
-            assertEquals("com.decideit.app", context.packageName)
+            assertEquals("com.bvonix.decideit", context.packageName)
         } finally {
             database.close()
         }

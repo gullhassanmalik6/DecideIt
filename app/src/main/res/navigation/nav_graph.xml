@@ -118,4 +118,14 @@
         android:name="com.decideit.app.feature.settings.SettingsFragment"
         android:label="@string/settings"
         tools:layout="@layout/fragment_settings" />
+    <fragment
+        android:id="@+id/namePicker"
+        android:name="com.decideit.app.feature.tools.PickerFragment"
+        android:label="@string/pick_names" />
+    <fragment
+        android:id="@+id/randomNumber"
+        android:name="com.decideit.app.feature.tools.PickerFragment"
+        android:label="@string/pick_number">
+        <argument android:name="numbers" app:argType="boolean" android:defaultValue="true" />
+    </fragment>
 </navigation>

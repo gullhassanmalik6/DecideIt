@@ -10,7 +10,7 @@ import com.decideit.app.databinding.ItemSavedWheelBinding
 import com.decideit.app.domain.model.Wheel
 
 class SavedWheelAdapter(
-    private val onSpin: (Wheel) -> Unit,
+    private val onOpen: (Wheel) -> Unit,
     private val onEdit: (Wheel) -> Unit,
     private val onFavorite: (Wheel) -> Unit,
     private val onMore: (Wheel, android.view.View) -> Unit,
@@ -36,16 +36,14 @@ class SavedWheelAdapter(
                 wheel.paletteIndex,
                 wheel.options.map { it.weight },
             )
-            binding.spinWheel.contentDescription = binding.root.context.getString(R.string.cd_spin_wheel, wheel.title)
-            binding.editWheel.contentDescription = binding.root.context.getString(R.string.cd_edit_wheel, wheel.title)
             binding.moreActions.contentDescription = binding.root.context.getString(R.string.cd_more_actions, wheel.title)
             binding.favoriteWheel.contentDescription = binding.root.context.getString(R.string.cd_favorite, wheel.title)
-            binding.favoriteWheel.alpha = if (wheel.isFavorite) 1f else 0.45f
-            binding.spinWheel.setOnClickListener { onSpin(wheel) }
-            binding.editWheel.setOnClickListener { onEdit(wheel) }
+            binding.favoriteWheel.setColorFilter(if (wheel.isFavorite) 0xFFFFAD00.toInt() else 0xFF9692AE.toInt())
+            binding.favoriteWheel.isSelected = wheel.isFavorite
+            binding.root.setOnLongClickListener { onEdit(wheel); true }
             binding.favoriteWheel.setOnClickListener { onFavorite(wheel) }
             binding.moreActions.setOnClickListener { onMore(wheel, it) }
-            binding.root.setOnClickListener { onSpin(wheel) }
+            binding.root.setOnClickListener { onOpen(wheel) }
         }
     }
 

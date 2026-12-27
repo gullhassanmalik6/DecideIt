@@ -9,13 +9,11 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import com.decideit.app.R
 import com.decideit.app.core.ui.launchOnStarted
-import com.decideit.app.core.ui.toNightMode
 import com.decideit.app.databinding.FragmentSettingsBinding
 import com.decideit.app.domain.model.ThemeMode
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
-import androidx.appcompat.app.AppCompatDelegate
 
 @AndroidEntryPoint
 class SettingsFragment : Fragment() {
@@ -32,6 +30,21 @@ class SettingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        val host = requireActivity() as com.decideit.app.MainActivity
+        binding.versionInfo.text = getString(R.string.version_info, com.decideit.app.BuildConfig.VERSION_NAME)
+        binding.forgetNames.setOnClickListener { viewModel.forgetNames() }
+        binding.privacyPolicy.setOnClickListener {
+            val policy = resources.openRawResource(R.raw.privacy_policy).bufferedReader().use { it.readText() }
+            MaterialAlertDialogBuilder(requireContext()).setTitle(R.string.privacy_policy)
+                .setMessage(policy).setPositiveButton(android.R.string.ok, null).show()
+        }
+        binding.privacyChoices.setOnClickListener { host.showPrivacyChoices() }
+        launchOnStarted {
+            host.privacyRequired.collect { binding.privacyChoices.visibility = if (it) View.VISIBLE else View.GONE }
+        }
+        launchOnStarted {
+            viewModel.messages.collect { Snackbar.make(binding.root, it, Snackbar.LENGTH_LONG).show() }
+        }
         binding.soundSwitch.setOnCheckedChangeListener { _, checked ->
             if (!rendering) viewModel.setSound(checked)
         }
@@ -52,7 +65,7 @@ class SettingsFragment : Fragment() {
                 else -> ThemeMode.SYSTEM
             }
             viewModel.setTheme(mode)
-            AppCompatDelegate.setDefaultNightMode(mode.toNightMode())
+            // MainActivity applies the theme when DataStore confirms the write.
         }
         binding.clearHistory.setOnClickListener {
             MaterialAlertDialogBuilder(requireContext())

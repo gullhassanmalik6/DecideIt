@@ -115,8 +115,22 @@ class WheelPersistenceRobolectricTest {
             WheelDraft(null, "Movie night", listOf(DraftOption("Comedy", 0), DraftOption("Action", 1))),
         )
         history.record(null, "Movie night", "Comedy")
-        history.attachWheel(id, "Movie night", "Comedy")
-        assertEquals(id, history.observeHistory().first().first().wheelId)
+        val target = history.record(null, "Movie night", "Comedy")
+        val other = history.record(null, "Movie night", "Comedy")
+        history.attachWheel(id, target)
+        val rows = history.observeHistory().first()
+        assertEquals(id, rows.single { it.id == target }.wheelId)
+        assertNull(rows.single { it.id == other }.wheelId)
+    }
+
+    @Test
+    fun historyFilterLimitAndIndividualDeletion() = runTest {
+        val id = history.record(null, "Class", "Amna")
+        history.record(null, "Dinner", "Pizza")
+        assertEquals(1, history.observeHistory("", 1).first().size)
+        assertEquals(id, history.observeHistory("AMNA").first().single().id)
+        history.deleteRecord(id)
+        assertEquals("Pizza", history.observeHistory().first().single().selectedOption)
     }
 
     @Test
@@ -124,6 +138,9 @@ class WheelPersistenceRobolectricTest {
         database.spinHistoryDao().insert(
             SpinResultEntity(wheelId = null, wheelTitleSnapshot = "Eat", selectedOptionText = "Pizza", spunAt = 5),
         )
+        assertTrue(history.observeHistory(until = 5L).first().isEmpty())
+        assertEquals("Pizza", history.observeHistory("Eat", 1, 5L, 6L).first().single().selectedOption)
+        assertTrue(history.observeHistory("Other", 1, 5L, 6L).first().isEmpty())
         assertEquals("Pizza", database.spinHistoryDao().observeHistory().first().first().selectedOptionText)
     }
 }

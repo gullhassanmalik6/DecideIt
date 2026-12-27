@@ -13,6 +13,15 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34], application = Application::class)
 class WheelColorsTest {
     @Test
+    fun allWheelLabelsMeetContrastTarget() {
+        WheelColors.palettes.forEach { palette ->
+            palette.colors.forEach { color ->
+                assertTrue(androidx.core.graphics.ColorUtils.calculateContrast(WheelColors.textOn(color), color) >= 4.5)
+            }
+        }
+    }
+
+    @Test
     fun palettesAreDistinctAndWrapIndexes() {
         assertEquals(4, WheelColors.paletteCount())
         assertNotEquals(WheelColors.color(0, 0), WheelColors.color(1, 0))

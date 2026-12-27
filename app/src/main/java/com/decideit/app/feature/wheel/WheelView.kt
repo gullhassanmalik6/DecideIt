@@ -16,7 +16,7 @@ import kotlin.math.sin
 
 /**
  * Draws a decision wheel. Rotation is applied by the view's rotation property so the spin
- * animator does not rebuild slice geometry on each frame.
+ * animator can reuse the prepared labels and weighted slice geometry.
  */
 class WheelView @JvmOverloads constructor(
     context: Context,
@@ -45,6 +45,8 @@ class WheelView @JvmOverloads constructor(
     private var colorIndexes: List<Int> = emptyList()
     private var weights: List<Int> = emptyList()
     private var paletteIndex = 0
+    private var sweeps = FloatArray(0)
+    private var starts = FloatArray(0)
     private var prepared: List<PreparedSlice> = emptyList()
     private var radius = 0f
     private var centerX = 0f
@@ -91,7 +93,9 @@ class WheelView @JvmOverloads constructor(
     }
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
-        val inset = resources.getDimension(R.dimen.spacing_md)
+        val inset = min(resources.getDimension(R.dimen.spacing_md), min(w, h) * 0.06f)
+        rimPaint.strokeWidth = inset * 0.33f
+        hubRingPaint.strokeWidth = inset * 0.10f
         radius = min(w, h) / 2f - inset
         centerX = w / 2f
         centerY = h / 2f
@@ -102,16 +106,20 @@ class WheelView @JvmOverloads constructor(
         super.onSizeChanged(w, h, oldw, oldh)
     }
 
+    override fun setRotation(rotation: Float) {
+        super.setRotation(rotation)
+        // Counter-rotate short labels without changing the domain angle under the pointer.
+        invalidate()
+    }
+
     override fun onDraw(canvas: Canvas) {
         val count = prepared.size
         if (count == 0 || radius <= 0f) return
         canvas.drawCircle(centerX, centerY + resources.getDimension(R.dimen.spacing_xs), radius, shadowPaint)
-        val sliceWeights = weights.takeIf { it.size == count } ?: List(count) { 1 }
-        val sweeps = WheelGeometry.sweeps(sliceWeights)
         for (index in prepared.indices) {
             val slice = prepared[index]
             slicePaint.color = slice.color
-            val start = WheelGeometry.segmentStart(index, sliceWeights)
+            val start = starts[index]
             canvas.drawArc(oval, start, sweeps[index], true, slicePaint)
             val boundary = Math.toRadians(start.toDouble())
             canvas.drawLine(
@@ -121,23 +129,30 @@ class WheelView @JvmOverloads constructor(
                 centerY + radius * sin(boundary).toFloat(),
                 dividerPaint,
             )
-            if (slice.label.isEmpty()) continue
+            if (slice.label.isEmpty() || radius < 42 * resources.displayMetrics.density) continue
             canvas.save()
-            canvas.rotate(start + sweeps[index] / 2f, centerX, centerY)
+            val mid = start + sweeps[index] / 2f
             textPaint.color = slice.textColor
             textPaint.textSize = slice.textSize
-            canvas.drawText(
-                slice.label,
-                centerX + radius * 0.30f,
-                centerY + slice.textSize * 0.35f,
-                textPaint,
-            )
+            canvas.rotate(mid, centerX, centerY)
+            canvas.translate(centerX + radius * 0.63f, centerY)
+            if (sweeps[index] >= 55f) {
+                canvas.rotate(-mid - rotation)
+            } else if (cos(Math.toRadians((rotation + mid).toDouble())) < 0) {
+                canvas.rotate(180f)
+            }
+            textPaint.textAlign = Paint.Align.CENTER
+            canvas.drawText(slice.label, 0f, -(textPaint.ascent() + textPaint.descent()) / 2f, textPaint)
             canvas.restore()
         }
         canvas.drawCircle(centerX, centerY, radius, rimPaint)
         canvas.drawCircle(centerX, centerY, radius * 0.17f, hubPaint)
         canvas.drawCircle(centerX, centerY, radius * 0.17f, hubRingPaint)
-        canvas.drawCircle(centerX, centerY, radius * 0.055f, hubRingPaint.apply { style = Paint.Style.FILL })
+        hubRingPaint.style = Paint.Style.FILL
+        textPaint.color = hubRingPaint.color
+        textPaint.textSize = radius * 0.21f
+        textPaint.textAlign = Paint.Align.CENTER
+        canvas.drawText("✦", centerX, centerY + radius * 0.073f, textPaint)
         hubRingPaint.style = Paint.Style.STROKE
     }
 
@@ -148,14 +163,16 @@ class WheelView @JvmOverloads constructor(
             return
         }
         val sliceWeights = weights.takeIf { it.size == count } ?: List(count) { 1 }
-        val sweeps = WheelGeometry.sweeps(sliceWeights)
+        sweeps = WheelGeometry.sweeps(sliceWeights)
+        var angle = WheelGeometry.POINTER_DEGREES
+        starts = FloatArray(count) { index -> angle.also { angle += sweeps[index] } }
         val minText = resources.getDimension(R.dimen.wheel_label_min)
         val maxText = resources.getDimension(R.dimen.wheel_label_max)
-        val available = radius * 0.52f
+        val available = radius * 0.54f
         prepared = labels.mapIndexed { index, text ->
             val color = WheelColors.color(paletteIndex, colorIndexes.getOrElse(index) { index })
             val chord = (2.0 * radius * 0.62 * sin(Math.toRadians((sweeps[index] / 2f).toDouble()))).toFloat()
-            val fittedSize = if (chord < minText * 1.4f) 0f else min(maxText, chord * 0.7f)
+            val fittedSize = if (chord < minText * 1.4f) 0f else min(min(maxText, radius * 0.125f), chord * 0.7f)
             val number = (index + 1).toString()
             val useNumber = fittedSize <= 0f || text.isBlank()
             val textSize = if (useNumber) minText else fittedSize

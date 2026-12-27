@@ -27,7 +27,11 @@ class SavedWheelsFragment : Fragment() {
     private val viewModel: SavedWheelsViewModel by viewModels()
     private var binding: FragmentSavedBinding? = null
     private val adapter = SavedWheelAdapter(
-        onSpin = { wheel -> findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = wheel.id)) },
+        onOpen = { wheel ->
+            val nav = findNavController()
+            nav.getBackStackEntry(R.id.homeFragment).savedStateHandle["selectedWheel"] = wheel.id
+            nav.popBackStack(R.id.homeFragment, false)
+        },
         onEdit = { wheel -> findNavController().navigate(R.id.editorFragment, NavArgs.of(wheelId = wheel.id)) },
         onFavorite = { wheel -> viewModel.toggleFavorite(wheel) },
         onMore = { wheel, anchor -> showMenu(wheel, anchor) },
@@ -41,6 +45,7 @@ class SavedWheelsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
+        binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
         binding.wheelList.layoutManager = LinearLayoutManager(requireContext())
         binding.wheelList.adapter = adapter
         binding.createWheel.setOnClickListener { findNavController().navigate(R.id.editorFragment) }
@@ -78,6 +83,14 @@ class SavedWheelsFragment : Fragment() {
             menuInflater.inflate(R.menu.menu_wheel, menu)
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
+                    R.id.di_spin_saved -> {
+                        findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = wheel.id, autoSpin = true))
+                        true
+                    }
+                    R.id.di_edit_saved -> {
+                        findNavController().navigate(R.id.editorFragment, NavArgs.of(wheelId = wheel.id))
+                        true
+                    }
                     R.id.action_rename -> {
                         showRename(wheel)
                         true

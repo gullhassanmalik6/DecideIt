@@ -27,7 +27,7 @@
             style="@style/Widget.DecideIt.Button.Tonal"
             android:layout_width="@dimen/min_touch_target"
             android:layout_height="@dimen/min_touch_target"
-            android:text="−" />
+            android:text="@string/default_minus" />
 
         <TextView
             android:id="@+id/count_value"
@@ -43,7 +43,7 @@
             style="@style/Widget.DecideIt.Button.Tonal"
             android:layout_width="@dimen/min_touch_target"
             android:layout_height="@dimen/min_touch_target"
-            android:text="+" />
+            android:text="@string/default_plus" />
     </LinearLayout>
 
     <LinearLayout
@@ -59,7 +59,7 @@
             style="@style/Widget.DecideIt.Button.Tonal"
             android:layout_width="@dimen/min_touch_target"
             android:layout_height="@dimen/min_touch_target"
-            android:text="−" />
+            android:text="@string/default_minus" />
 
         <TextView
             android:id="@+id/sides_value"
@@ -75,7 +75,7 @@
             style="@style/Widget.DecideIt.Button.Tonal"
             android:layout_width="@dimen/min_touch_target"
             android:layout_height="@dimen/min_touch_target"
-            android:text="+" />
+            android:text="@string/default_plus" />
     </LinearLayout>
 
     <com.decideit.app.feature.tools.DiceBoardView

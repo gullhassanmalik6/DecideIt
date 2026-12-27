@@ -2,10 +2,8 @@ package com.decideit.app.feature.tools
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import com.decideit.app.R
@@ -37,7 +35,7 @@ class DiceBoardView @JvmOverloads constructor(
         }
 
     fun show(faces: List<Int>, sides: Int) {
-        this.faces = faces.ifEmpty { listOf(1) }
+        this.faces = faces.take(gradients.size).ifEmpty { listOf(1) }
         this.sides = sides
         contentDescription = this.faces.joinToString()
         invalidate()
@@ -46,6 +44,8 @@ class DiceBoardView @JvmOverloads constructor(
     fun showIdle(count: Int, sides: Int) {
         show(List(count.coerceIn(1, 6)) { 1 }, sides)
     }
+
+    private val gradients = Array(6) { FaceGradient() }
 
     override fun onDraw(canvas: Canvas) {
         val count = faces.size.coerceAtLeast(1)
@@ -60,8 +60,8 @@ class DiceBoardView @JvmOverloads constructor(
         val totalHeight = rows * cell + (rows - 1) * gap
         val originX = (width - totalWidth) / 2f
         val originY = (height - totalHeight) / 2f
-        pipPaint.color = context.getColor(R.color.md_theme_onSurface)
-        textPaint.color = context.getColor(R.color.md_theme_onSurface)
+        pipPaint.color = android.graphics.Color.BLACK
+        textPaint.color = android.graphics.Color.BLACK
         textPaint.textSize = cell * 0.36f
         faces.forEachIndexed { index, value ->
             val column = index % columns
@@ -77,14 +77,13 @@ class DiceBoardView @JvmOverloads constructor(
             }
             rect.set(left, top, left + cell, top + cell)
             canvas.drawRoundRect(rect.left + 4f, rect.top + 8f, rect.right + 4f, rect.bottom + 8f, cell * 0.18f, cell * 0.18f, shadowPaint)
-            facePaint.shader = LinearGradient(
+            facePaint.shader = gradients[index].get(
                 rect.left,
                 rect.top,
                 rect.right,
                 rect.bottom,
                 0xFFFFFFFF.toInt(),
-                context.getColor(R.color.md_theme_primaryContainer),
-                Shader.TileMode.CLAMP,
+                0xFFFFD6E6.toInt()
             )
             canvas.drawRoundRect(rect, cell * 0.18f, cell * 0.18f, facePaint)
             facePaint.shader = null

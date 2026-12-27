@@ -23,20 +23,22 @@ class HistoryFragment : Fragment() {
     private val viewModel: HistoryViewModel by viewModels()
     private var binding: FragmentHistoryBinding? = null
     private val adapter = HistoryAdapter { record ->
-        val wheelId = record.wheelId
-        if (wheelId != null) {
-            findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = wheelId))
-        } else if (isToolRecord(record.wheelTitle)) {
-            binding?.root?.let {
-                Snackbar.make(
-                    it,
-                    getString(R.string.history_tool_result, record.wheelTitle, record.selectedOption),
-                    Snackbar.LENGTH_LONG,
-                ).show()
+        val dialog = MaterialAlertDialogBuilder(requireContext())
+            .setTitle(record.wheelTitle)
+            .setMessage(record.selectedOption)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(R.string.delete_record) { _, _ ->
+                MaterialAlertDialogBuilder(requireContext())
+                    .setMessage(R.string.confirm_delete_record)
+                    .setPositiveButton(R.string.delete_confirm) { _, _ -> viewModel.delete(record.id) }
+                    .setNegativeButton(android.R.string.cancel, null).show()
             }
-        } else {
-            binding?.root?.let { Snackbar.make(it, R.string.history_wheel_deleted, Snackbar.LENGTH_LONG).show() }
+        record.wheelId?.let { id ->
+            dialog.setPositiveButton(R.string.spin) { _, _ ->
+                findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = id, autoSpin = true))
+            }
         }
+        dialog.show()
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -47,16 +49,37 @@ class HistoryFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
+        binding.openSettings.setOnClickListener { findNavController().navigate(R.id.settingsFragment) }
+        val filters = arrayOf(getString(R.string.di_days), getString(R.string.di_today), getString(R.string.di_yesterday))
+        fun updateDate() {
+            binding.dateFilter.text = getString(R.string.di_choose, filters[viewModel.dayFilter])
+        }
+        updateDate()
+        binding.dateFilter.setOnClickListener {
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.di_filter)
+                .setSingleChoiceItems(filters, viewModel.dayFilter) { dialog, index ->
+                    viewModel.filterDay(index)
+                    updateDate()
+                    dialog.dismiss()
+                }.show()
+        }
         binding.clearHistory.setOnClickListener { confirmClear() }
         binding.searchInput.doAfterTextChanged { viewModel.setQuery(it?.toString().orEmpty()) }
         binding.historyList.layoutManager = LinearLayoutManager(requireContext())
         binding.historyList.adapter = adapter
+        binding.historyList.addOnScrollListener(object : androidx.recyclerview.widget.RecyclerView.OnScrollListener() {
+            override fun onScrolled(list: androidx.recyclerview.widget.RecyclerView, dx: Int, dy: Int) {
+                if (dy > 0 && !list.canScrollVertically(1)) viewModel.loadMore()
+            }
+        })
         launchOnStarted {
             viewModel.state.collect { state ->
                 val current = this@HistoryFragment.binding ?: return@collect
                 current.loading.isVisible = state.loading
-                current.empty.isVisible = !state.loading && state.visible.isEmpty()
-                adapter.submitList(state.visible)
+                current.empty.isVisible = !state.loading && state.records.isEmpty() && !state.storageError
+                current.historyError.isVisible = state.storageError
+                adapter.submitList(state.records)
             }
         }
         launchOnStarted {
@@ -64,19 +87,6 @@ class HistoryFragment : Fragment() {
                 Snackbar.make(binding.root, R.string.storage_error_message, Snackbar.LENGTH_LONG).show()
             }
         }
-    }
-
-    private fun isToolRecord(title: String): Boolean {
-        val tools = setOf(
-            getString(R.string.tool_coin),
-            getString(R.string.tool_dice),
-            getString(R.string.tool_number),
-            getString(R.string.tool_yesno),
-            getString(R.string.tool_names),
-            getString(R.string.tool_teams),
-            getString(R.string.tool_finger),
-        )
-        return title in tools
     }
 
     private fun confirmClear() {

@@ -77,6 +77,7 @@ class SpinViewModel @Inject constructor(
     val state: StateFlow<SpinUiState> = _state.asStateFlow()
     private val _events = MutableSharedFlow<SpinEvent>(extraBufferCapacity = 1)
     val events: SharedFlow<SpinEvent> = _events.asSharedFlow()
+    private var historyWrite: kotlinx.coroutines.Job? = null
     private var sourceOptions: List<String> = emptyList()
     private var sourceColors: List<Int> = emptyList()
     private var sourceWeights: List<Int> = emptyList()
@@ -105,7 +106,7 @@ class SpinViewModel @Inject constructor(
 
     fun spin(currentRotation: Float) {
         val current = _state.value
-        if (current.phase == SpinPhase.Spinning || current.phase == SpinPhase.Loading || current.phase == SpinPhase.Missing) {
+        if (current.saving || current.options.size < 2 || current.phase == SpinPhase.Spinning || current.phase == SpinPhase.Loading || current.phase == SpinPhase.Missing) {
             return
         }
         when (val plan = planner.plan(current.weights.ifEmpty { List(current.options.size) { 1 } }, currentRotation)) {
@@ -113,6 +114,7 @@ class SpinViewModel @Inject constructor(
                 _events.tryEmit(SpinEvent.NotEnoughOptions)
             }
             is SpinPlanResult.Ready -> {
+                savedStateHandle.remove<Long>("resultId")
                 _state.update {
                     it.copy(
                         phase = SpinPhase.Spinning,
@@ -149,15 +151,16 @@ class SpinViewModel @Inject constructor(
                 haptics = current.hapticsEnabled,
             ),
         )
-        viewModelScope.launch {
+        historyWrite = viewModelScope.launch {
             try {
                 if (current.wheelId > 0) wheels.markUsed(current.wheelId)
                 if (preferences.preferences.first().saveHistory) {
-                    history.record(
+                    val resultId = history.record(
                         wheelId = current.wheelId.takeIf { it > 0 },
                         wheelTitle = current.title,
                         selectedOption = option,
                     )
+                    if (_state.value.spinToken == current.spinToken) savedStateHandle["resultId"] = resultId
                 }
             } catch (_: StorageException) {
                 _events.tryEmit(SpinEvent.StorageFailed)
@@ -176,20 +179,18 @@ class SpinViewModel @Inject constructor(
         val current = _state.value
         val winner = current.winnerIndex ?: return
         if (current.phase != SpinPhase.Result) return
-        if (current.options.size <= 2) {
-            _events.tryEmit(SpinEvent.NotEnoughOptions)
-            return
-        }
+        if (current.options.size < 2 || current.saving) return
         val options = current.options.toMutableList().also { it.removeAt(winner) }
         val colors = current.colorIndexes.toMutableList().also { if (winner in it.indices) it.removeAt(winner) }
         val weights = current.weights.toMutableList().also { if (winner in it.indices) it.removeAt(winner) }
         _state.update {
             it.copy(
-                phase = SpinPhase.Idle,
+                phase = if (options.size == 1) SpinPhase.Result else SpinPhase.Idle,
                 options = options,
                 colorIndexes = colors,
                 weights = weights,
-                winnerIndex = null,
+                winnerIndex = if (options.size == 1) 0 else null,
+                targetRotation = 0f,
                 remainingCount = options.size,
                 rotation = 0f,
             )
@@ -215,7 +216,7 @@ class SpinViewModel @Inject constructor(
     fun saveWheel() {
         val current = _state.value
         if (current.phase != SpinPhase.Result || current.wheelId > 0L || current.saving) return
-        val winner = current.winnerIndex?.let { current.options.getOrNull(it) }
+        val pending = historyWrite
         viewModelScope.launch {
             _state.update { it.copy(saving = true) }
             try {
@@ -233,11 +234,10 @@ class SpinViewModel @Inject constructor(
                         paletteIndex = current.paletteIndex,
                     ),
                 )
-                if (winner != null) {
-                    history.attachWheel(id, current.title, winner)
-                }
-                wheels.markUsed(id)
                 savedStateHandle[SAVED_WHEEL_ID] = id
+                _state.update { it.copy(wheelId = id, templateKey = "") }
+                pending?.join()
+                savedStateHandle.get<Long>("resultId")?.let { history.attachWheel(id, it) }
                 _state.update { it.copy(wheelId = id, templateKey = "", saving = false) }
                 _events.tryEmit(SpinEvent.WheelSaved)
             } catch (_: StorageException) {
@@ -278,7 +278,12 @@ class SpinViewModel @Inject constructor(
                 eliminationMode = savedStateHandle.get<Boolean>(ELIMINATION) ?: false,
             )
             restoreSession()
-            refreshPreferences()
+            val prefs = preferences.preferences.first()
+            _state.update { it.copy(soundEnabled = prefs.soundEnabled,
+                hapticsEnabled = prefs.hapticsEnabled, reduceMotion = prefs.reduceMotion) }
+            if (savedStateHandle.remove<Boolean>("autoSpin") == true && _state.value.phase == SpinPhase.Idle) {
+                spin(_state.value.rotation)
+            }
         } catch (_: StorageException) {
             _state.value = SpinUiState(phase = SpinPhase.Missing)
             _events.tryEmit(SpinEvent.StorageFailed)
@@ -291,7 +296,7 @@ class SpinViewModel @Inject constructor(
         val winner = savedStateHandle.get<Int>(WINNER)
         val target = savedStateHandle.get<Float>(TARGET)
         val remaining = savedStateHandle.get<ArrayList<String>>(REMAINING)
-        if (remaining != null && remaining.size >= 2) {
+        if (remaining != null && remaining.isNotEmpty()) {
             val colors = savedStateHandle.get<IntArray>(REMAINING_COLORS)?.toList().orEmpty()
             val weights = savedStateHandle.get<IntArray>(REMAINING_WEIGHTS)?.toList().orEmpty()
             _state.update {

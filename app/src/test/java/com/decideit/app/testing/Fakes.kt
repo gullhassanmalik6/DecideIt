@@ -97,18 +97,24 @@ class FakeHistoryRepository : HistoryRepository {
     private val records = MutableStateFlow<List<SpinRecord>>(emptyList())
     private var nextId = 1L
 
-    override fun observeHistory(): Flow<List<SpinRecord>> = records
-
-    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String) {
-        records.update {
-            it + SpinRecord(nextId++, wheelId, wheelTitle, selectedOption, nextId)
-        }
+    override suspend fun deleteRecord(id: Long) {
+        records.update { rows -> rows.filterNot { it.id == id } }
     }
 
-    override suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String) {
+    override fun observeHistory(query: String, limit: Int, from: Long, until: Long): Flow<List<SpinRecord>> = records.map { rows ->
+        rows.filter { it.spunAt >= from && it.spunAt < until }.filter { it.wheelTitle.contains(query, true) || it.selectedOption.contains(query, true) }.take(limit)
+    }
+
+    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {
+        val id = nextId++
+        records.update { it + SpinRecord(id, wheelId, wheelTitle, selectedOption, nextId) }
+        return id
+    }
+
+    override suspend fun attachWheel(wheelId: Long, recordId: Long) {
         records.update { current ->
             val index = current.indexOfLast {
-                it.wheelId == null && it.wheelTitle == wheelTitle && it.selectedOption == selectedOption
+                it.wheelId == null && it.id == recordId
             }
             if (index < 0) current else current.toMutableList().also { list ->
                 list[index] = list[index].copy(wheelId = wheelId)

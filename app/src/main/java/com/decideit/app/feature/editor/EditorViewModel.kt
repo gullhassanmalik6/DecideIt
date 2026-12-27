@@ -48,6 +48,7 @@ data class EditorUiState(
 )
 
 sealed interface EditorEvent {
+    data object Saved : EditorEvent
     data class OpenSpin(val wheelId: Long) : EditorEvent
     data object StorageFailed : EditorEvent
     data object MissingWheel : EditorEvent
@@ -103,16 +104,17 @@ class EditorViewModel @Inject constructor(
         updateDraft(updated, _state.value.title, _state.value.paletteIndex)
     }
 
-    fun addBulk(raw: String) {
+    // Validate the entire paste before modifying the draft.
+    fun addBulk(raw: String): Boolean {
         val lines = raw.lines().map { it.trim() }.filter { it.isNotEmpty() }
-        if (lines.isEmpty()) return
-        val current = _state.value.options.toMutableList()
-        lines.forEach { line ->
-            if (current.size >= limits.maxOptions) return@forEach
-            val color = (current.maxOfOrNull { it.colorIndex } ?: -1) + 1
-            current += EditableOption(nextKey++, line.take(limits.maxOptionLength), color)
-        }
+        val current = _state.value.options.filter { it.text.isNotBlank() }.toMutableList()
+        if (lines.isEmpty() || lines.size + current.size > limits.maxOptions ||
+            lines.any { it.length > limits.maxOptionLength } || _state.value.saving
+        ) return false
+        var color = (current.maxOfOrNull { it.colorIndex } ?: -1) + 1
+        lines.forEach { current += EditableOption(nextKey++, it, color++) }
         updateDraft(current, _state.value.title, _state.value.paletteIndex)
+        return true
     }
 
     fun addOption() {
@@ -178,7 +180,8 @@ class EditorViewModel @Inject constructor(
                 baselineOptions = kept.map { it.text }
                 baselineWeights = kept.map { it.weight }
                 _state.update { it.copy(saving = false, isNew = false, title = assessment.normalizedTitle) }
-                if (openSpin) _events.tryEmit(EditorEvent.OpenSpin(id))
+                publish(assessment.normalizedTitle, kept, false, false, current.paletteIndex)
+                _events.tryEmit(if (openSpin) EditorEvent.OpenSpin(id) else EditorEvent.Saved)
             } catch (_: WheelNotFoundException) {
                 _state.update { it.copy(saving = false) }
                 _events.tryEmit(EditorEvent.MissingWheel)

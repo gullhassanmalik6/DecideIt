@@ -32,6 +32,16 @@ class BunnyRaceFragment : Fragment() {
     private var turn = 0
     private var pendingDice: Int? = null
     private var busy = false
+    private var committedCells = intArrayOf()
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (bunnies.isEmpty()) return
+        outState.putStringArrayList("players", ArrayList(bunnies.map { it.name }))
+        outState.putIntArray("cells", committedCells)
+        outState.putInt("turn", turn)
+        outState.putInt("roll", pendingDice ?: 0)
+    }
     private var diceAnimator: ValueAnimator? = null
     private val colors = intArrayOf(
         0xFFFF8FB8.toInt(),
@@ -57,7 +67,36 @@ class BunnyRaceFragment : Fragment() {
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.pickButton.setOnClickListener { startRace() }
         binding.ludoDice.setOnClickListener { rollDice() }
+        binding.bunnyBoard.contentDescription = getString(R.string.hop_now)
+        binding.bunnyBoard.isClickable = true
         binding.bunnyBoard.onBunnyTapped = { index -> moveBunny(index) }
+        val players = savedInstanceState?.getStringArrayList("players")
+        val cells = savedInstanceState?.getIntArray("cells")
+        if (players != null && cells != null && players.size == cells.size && players.isNotEmpty()) {
+            committedCells = cells
+            bunnies = players.mapIndexed { i, name ->
+                BunnyBoardView.Bunny(name, cells[i], colors[i % colors.size])
+            }.toMutableList()
+            turn = savedInstanceState.getInt("turn")
+            binding.setupGroup.isVisible = false
+            binding.playGroup.isVisible = true
+            binding.bunnyBoard.bunnies = bunnies
+            binding.bunnyBoard.activeIndex = turn
+            if (cells[turn] >= BunnyRaceRules.FINISH) {
+                renderTurn(getString(R.string.bunny_wins, players[turn]))
+                binding.turnText.text = ""
+                binding.ludoDice.isEnabled = false
+            } else {
+                renderTurn(getString(R.string.bunny_next, players[turn]))
+                val roll = savedInstanceState.getInt("roll")
+                if (roll > 0) {
+                    pendingDice = roll
+                    binding.ludoDice.face = roll
+                    moveBunny(turn)
+                }
+            }
+            return
+        }
         viewLifecycleOwner.lifecycleScope.launch {
             val saved = preferences.preferences.first().lastNames
             if (binding.namesInput.text.isNullOrBlank() && saved.isNotBlank()) {
@@ -71,23 +110,23 @@ class BunnyRaceFragment : Fragment() {
             .lines()
             .map { it.trim() }
             .filter { it.isNotEmpty() }
-            .distinct()
-            .take(BunnyRaceRules.MAX_PLAYERS)
+
 
     private fun startRace() {
         val binding = binding ?: return
         val pool = names()
-        if (pool.size < 2) {
-            binding.namesInput.error = getString(R.string.bunny_need_names)
+        if (pool.size !in 2..BunnyRaceRules.MAX_PLAYERS || pool.distinctBy { it.lowercase() }.size != pool.size) {
+            binding.namesInput.error = getString(R.string.race_limit)
             return
         }
         viewLifecycleOwner.lifecycleScope.launch {
-            preferences.setLastNames(binding.namesInput.text?.toString().orEmpty())
+            rememberNames(preferences, binding.namesInput.text?.toString().orEmpty())
         }
         val order = random.shuffled(pool.size).map { pool[it] }
         bunnies = order.mapIndexed { index, name ->
             BunnyBoardView.Bunny(name, 1, colors[index % colors.size])
         }.toMutableList()
+        committedCells = IntArray(bunnies.size) { 1 }
         turn = 0
         pendingDice = null
         busy = false
@@ -101,7 +140,7 @@ class BunnyRaceFragment : Fragment() {
 
     private fun rollDice() {
         val binding = binding ?: return
-        if (busy || pendingDice != null || bunnies.isEmpty()) return
+        if (busy || pendingDice != null || bunnies.isEmpty() || bunnies.any { it.cell >= BunnyRaceRules.FINISH }) return
         busy = true
         viewLifecycleOwner.lifecycleScope.launch {
             val prefs = preferences.preferences.first()
@@ -120,6 +159,7 @@ class BunnyRaceFragment : Fragment() {
                 }
                 delay(650)
             }
+            diceAnimator?.cancel()
             binding.ludoDice.rolling = false
             binding.ludoDice.wobble = 0f
             binding.ludoDice.face = value
@@ -165,12 +205,15 @@ class BunnyRaceFragment : Fragment() {
                 binding.bunnyBoard.bunnies = bunnies.toList()
                 binding.bunnyBoard.hissHead = null
             }
+            committedCells = bunnies.map { it.cell }.toIntArray()
             pendingDice = null
             if (move.won) {
                 renderTurn(getString(R.string.bunny_wins, bunny.name))
+                binding.turnText.text = ""
+                binding.ludoDice.isEnabled = false
                 GameFx.celebrate(binding.bunnyBoard)
                 if (prefs.saveHistory) {
-                    history.record(null, getString(R.string.tool_names), getString(R.string.bunny_wins, bunny.name))
+                    saveResult(history, getString(R.string.tool_names), getString(R.string.bunny_wins, bunny.name))
                 }
                 busy = false
                 return@launch

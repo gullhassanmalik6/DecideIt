@@ -21,19 +21,9 @@ import kotlinx.coroutines.launch
 data class HistoryUiState(
     val loading: Boolean = true,
     val records: List<SpinRecord> = emptyList(),
-    val query: String = "",
+    val more: Boolean = false,
     val storageError: Boolean = false,
-) {
-    val visible: List<SpinRecord>
-        get() = if (query.isBlank()) {
-            records
-        } else {
-            records.filter {
-                it.selectedOption.contains(query, ignoreCase = true) ||
-                    it.wheelTitle.contains(query, ignoreCase = true)
-            }
-        }
-}
+)
 
 @HiltViewModel
 class HistoryViewModel @Inject constructor(
@@ -44,21 +34,69 @@ class HistoryViewModel @Inject constructor(
     private val _storageFailed = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
     val storageFailed: SharedFlow<Unit> = _storageFailed.asSharedFlow()
 
-    init {
-        viewModelScope.launch {
-            history.observeHistory()
+    var dayFilter = 0
+        private set
+
+    fun filterDay(index: Int) {
+        dayFilter = index
+        limit = 50
+        load()
+    }
+
+    private var query = ""
+    private var limit = 50
+    private var subscription: kotlinx.coroutines.Job? = null
+
+    init { load() }
+
+    private fun load() {
+        subscription?.cancel()
+        _state.update { it.copy(loading = true, storageError = false) }
+        subscription = viewModelScope.launch {
+            val midnight = java.util.Calendar.getInstance().apply {
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
+                if (dayFilter == 2) add(java.util.Calendar.DATE, -1)
+            }
+            val start = if (dayFilter == 0) Long.MIN_VALUE else midnight.timeInMillis
+            midnight.add(java.util.Calendar.DATE, 1)
+            val end = if (dayFilter == 0) Long.MAX_VALUE else midnight.timeInMillis
+            history.observeHistory(query, limit + 1, start, end)
                 .catch { error ->
                     if (error is CancellationException) throw error
                     _state.update { it.copy(loading = false, storageError = true) }
+                    _storageFailed.emit(Unit)
                 }
-                .collect { records ->
-                    _state.update { it.copy(loading = false, records = records, storageError = false) }
+                .collect { rows ->
+                    _state.value = HistoryUiState(false, rows.take(limit), rows.size > limit)
                 }
         }
     }
 
-    fun setQuery(query: String) {
-        _state.update { it.copy(query = query) }
+    fun setQuery(value: String) {
+        if (value.trim() == query) return
+        query = value.trim()
+        limit = 50
+        load()
+    }
+
+    fun loadMore() {
+        if (_state.value.more && !_state.value.loading) {
+            limit += 50
+            load()
+        }
+    }
+
+    fun delete(id: Long) {
+        viewModelScope.launch {
+            try {
+                history.deleteRecord(id)
+            } catch (_: StorageException) {
+                _storageFailed.emit(Unit)
+            }
+        }
     }
 
     fun clear() {

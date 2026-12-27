@@ -111,6 +111,45 @@ class SpinViewModelTest {
         assertEquals(120f, viewModel.state.value.targetRotation)
     }
 
+    @Test
+    fun disabledHistoryDoesNotRelinkAnOlderMatchingResult() = runTest {
+        history.record(null, "What should I eat?", "Pizza")
+        preferences.setSaveHistory(false)
+        val vm = spin(templateKey = "eat", randomIndex = 0)
+        vm.spin(0f)
+        vm.onAnimationFinished()
+        vm.saveWheel()
+        assertTrue(history.snapshot().single().wheelId == null)
+    }
+
+    @Test
+    fun eliminationEndsWithOneAndResetRestoresEveryone() = runTest {
+        val vm = spin(templateKey = "eat", randomIndex = 0)
+        vm.setEliminationMode(true)
+        repeat(2) {
+            vm.spin(0f)
+            vm.onAnimationFinished()
+            vm.removeWinner()
+        }
+        assertEquals(listOf("Salad"), vm.state.value.options)
+        assertEquals(SpinPhase.Result, vm.state.value.phase)
+        vm.resetWheel()
+        assertEquals(3, vm.state.value.options.size)
+    }
+
+    @Test
+    fun autoSpinRequestIsConsumedOnce() = runTest {
+        val handle = SavedStateHandle(mapOf(NavArgs.TEMPLATE_KEY to "eat", "autoSpin" to true))
+        fun create() = SpinViewModel(handle, wheels, history, preferences, templates,
+            SpinPlanner(IntRandom { 0 }, WheelLimits()))
+        val vm = create()
+        assertEquals(SpinPhase.Spinning, vm.state.value.phase)
+        vm.onAnimationFinished()
+        vm.dismissResult()
+        assertEquals(SpinPhase.Idle, create().state.value.phase)
+        assertEquals(1, history.snapshot().size)
+    }
+
     private suspend fun spin(
         wheelId: Long = 0L,
         templateKey: String = "",

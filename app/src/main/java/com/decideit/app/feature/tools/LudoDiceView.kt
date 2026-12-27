@@ -2,10 +2,8 @@ package com.decideit.app.feature.tools
 
 import android.content.Context
 import android.graphics.Canvas
-import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.RectF
-import android.graphics.Shader
 import android.util.AttributeSet
 import android.view.View
 import com.decideit.app.R
@@ -41,6 +39,8 @@ class LudoDiceView @JvmOverloads constructor(
         contentDescription = context.getString(R.string.bunny_dice_value, 1)
     }
 
+    private val gradient = FaceGradient()
+
     override fun onDraw(canvas: Canvas) {
         val size = minOf(width, height).toFloat() * 0.78f
         val left = (width - size) / 2f
@@ -52,10 +52,10 @@ class LudoDiceView @JvmOverloads constructor(
             canvas.scale(1.04f, 0.96f, rect.centerX(), rect.centerY())
         }
         canvas.drawRoundRect(rect.left + 5f, rect.top + 8f, rect.right + 5f, rect.bottom + 8f, size * 0.2f, size * 0.2f, shadowPaint)
-        facePaint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom, 0xFFFFFFFF.toInt(), 0xFFFFD6E6.toInt(), Shader.TileMode.CLAMP)
+        facePaint.shader = gradient.get(rect.left, rect.top, rect.right, rect.bottom, 0xFFFFFFFF.toInt(), 0xFFFFD6E6.toInt())
         canvas.drawRoundRect(rect, size * 0.2f, size * 0.2f, facePaint)
         facePaint.shader = null
-        pipPaint.color = context.getColor(R.color.md_theme_onSurface)
+        pipPaint.color = android.graphics.Color.BLACK
         drawPips(canvas, rect, face)
         canvas.restore()
     }

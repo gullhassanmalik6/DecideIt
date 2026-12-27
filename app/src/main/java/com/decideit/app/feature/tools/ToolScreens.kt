@@ -31,6 +31,22 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+internal suspend fun Fragment.saveResult(history: HistoryRepository, title: String, result: String) {
+    try {
+        history.record(null, title, result)
+    } catch (_: com.decideit.app.domain.repository.StorageException) {
+        view?.let { com.google.android.material.snackbar.Snackbar.make(it, R.string.storage_error_message, 0).show() }
+    }
+}
+
+internal suspend fun Fragment.rememberNames(preferences: PreferencesRepository, names: String) {
+    try {
+        preferences.setLastNames(names)
+    } catch (_: java.io.IOException) {
+        view?.let { com.google.android.material.snackbar.Snackbar.make(it, R.string.storage_error_message, 0).show() }
+    }
+}
+
 @AndroidEntryPoint
 class CoinFragment : Fragment() {
     @Inject lateinit var random: ToolRandom
@@ -51,7 +67,14 @@ class CoinFragment : Fragment() {
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.flipButton.setOnClickListener { flip() }
         binding.coin.setOnClickListener { flip() }
+        binding.resultText.setFreezesText(true)
+        binding.coin.heads = savedInstanceState?.getBoolean("heads") ?: true
         binding.resultText.setText(R.string.coin_ready)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("heads", binding?.coin?.heads ?: true)
     }
 
     private fun flip() {
@@ -90,7 +113,7 @@ class CoinFragment : Fragment() {
     private fun record(title: String, result: String) {
         viewLifecycleOwner.lifecycleScope.launch {
             if (preferences.preferences.first().saveHistory) {
-                history.record(null, title, result)
+                saveResult(history, title, result)
             }
         }
     }
@@ -128,15 +151,37 @@ class DiceFragment : Fragment() {
         binding.sidesDown.setOnClickListener { sides = (sides - 1).coerceAtLeast(2); renderMeta() }
         binding.sidesUp.setOnClickListener { sides = (sides + 1).coerceAtMost(20); renderMeta() }
         binding.rollButton.setOnClickListener { roll() }
+        binding.diceTask.setFreezesText(true)
         binding.diceBoard.setOnClickListener { roll() }
+        count = savedInstanceState?.getInt("count", count) ?: count
+        sides = savedInstanceState?.getInt("sides", sides) ?: sides
         renderMeta()
+        lastRoll = savedInstanceState?.getIntArray("faces")
+        lastRoll?.let {
+            binding.diceBoard.show(it.toList(), sides)
+            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), it.sum())
+        }
     }
 
     private fun renderMeta() {
         val binding = binding ?: return
-        binding.countValue.text = getString(R.string.dice_count) + "  $count"
-        binding.sidesValue.text = "d$sides"
-        if (!rolling) binding.diceBoard.showIdle(count, sides)
+        binding.countValue.text = getString(R.string.count_with_value, getString(R.string.dice_count), count)
+        binding.sidesValue.text = getString(R.string.die_value, sides)
+        if (!rolling) {
+            lastRoll = null
+            binding.diceTotal.text = ""
+            binding.diceTask.text = ""
+            binding.diceBoard.showIdle(count, sides)
+        }
+    }
+
+    private var lastRoll: IntArray? = null
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("count", count)
+        outState.putInt("sides", sides)
+        outState.putIntArray("faces", lastRoll)
     }
 
     private fun roll() {
@@ -144,6 +189,8 @@ class DiceFragment : Fragment() {
         if (rolling) return
         rolling = true
         val result = random.dice(count, sides)
+        val controls = listOf(binding.countDown, binding.countUp, binding.sidesDown, binding.sidesUp)
+        controls.forEach { it.isEnabled = false }
         viewLifecycleOwner.lifecycleScope.launch {
             val prefs = preferences.preferences.first()
             GameFx.dice()
@@ -169,10 +216,14 @@ class DiceFragment : Fragment() {
             }
             binding.diceBoard.rolling = false
             binding.diceBoard.wobble = 0f
-            binding.diceBoard.show(result.faces, sides)
-            binding.diceTotal.text = getString(R.string.dice_total) + "  ${result.total}"
+            binding.diceBoard.show(result.faces, result.sides)
+            lastRoll = result.faces.toIntArray()
+            controls.forEach { it.isEnabled = true }
+            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), result.total)
             val task = binding.taskInput.text?.toString()?.trim().orEmpty()
-            binding.diceTask.text = if (task.isEmpty()) {
+            binding.diceTask.text = if (result.total == 1) {
+                if (task.isEmpty()) getString(R.string.dice_once) else getString(R.string.dice_once_named, task)
+            } else if (task.isEmpty()) {
                 getString(R.string.dice_task_any, result.total)
             } else {
                 getString(R.string.dice_task_named, task, result.total)
@@ -180,7 +231,7 @@ class DiceFragment : Fragment() {
             binding.diceTotal.announceForAccessibility(binding.diceTotal.text)
             GameFx.celebrate(binding.diceTotal)
             if (preferences.preferences.first().saveHistory) {
-                history.record(null, getString(R.string.tool_dice), result.faces.joinToString() + " = ${result.total}")
+                saveResult(history, getString(R.string.tool_dice), result.faces.joinToString() + " = ${result.total}")
             }
             rolling = false
         }
@@ -212,15 +263,28 @@ class NumberFragment : Fragment() {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.generateButton.setOnClickListener { play() }
-        binding.generateButton.setText(R.string.truth_hide)
+        secret = savedInstanceState?.takeIf { it.containsKey("secret") }?.getInt("secret")
+        binding.secretLayout.isVisible = secret == null
+        binding.minInput.isEnabled = secret == null
+        binding.maxInput.isEnabled = secret == null
+        binding.generateButton.setText(if (secret == null) R.string.truth_hide else R.string.truth_guess)
+        binding.resultText.setFreezesText(true)
+        binding.promptText.setFreezesText(true)
+        binding.generateButton.setFreezesText(true)
         binding.giftBox.showClosed()
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        secret?.let { outState.putInt("secret", it) }
     }
 
     private fun play() {
         val binding = binding ?: return
         val min = binding.minInput.text?.toString()?.toIntOrNull()
         val max = binding.maxInput.text?.toString()?.toIntOrNull()
-        if (min == null || max == null) {
+        if (min == null || max == null || min > max) {
+            binding.errorText.setText(R.string.number_invalid)
             binding.errorText.visibility = View.VISIBLE
             return
         }
@@ -232,13 +296,15 @@ class NumberFragment : Fragment() {
                 return
             }
             val typed = binding.secretInput.text?.toString()?.toIntOrNull()
-            if (typed == null) {
-                binding.errorText.setText(R.string.truth_need_secret)
+            if (typed == null || typed !in min..max) {
+                binding.errorText.setText(R.string.invalid_guess)
                 binding.errorText.visibility = View.VISIBLE
                 return
             }
             binding.errorText.setText(R.string.number_invalid)
             secret = typed
+            binding.minInput.isEnabled = false
+            binding.maxInput.isEnabled = false
             binding.secretInput.setText("")
             binding.secretLayout.isVisible = false
             binding.giftBox.showClosed()
@@ -249,7 +315,8 @@ class NumberFragment : Fragment() {
             return
         }
         val guess = binding.guessInput.text?.toString()?.toIntOrNull()
-        if (guess == null) {
+        if (guess == null || guess !in min..max) {
+            binding.errorText.setText(R.string.invalid_guess)
             binding.errorText.visibility = View.VISIBLE
             return
         }
@@ -275,7 +342,7 @@ class NumberFragment : Fragment() {
         binding.generateButton.setText(R.string.truth_again)
         viewLifecycleOwner.lifecycleScope.launch {
             if (preferences.preferences.first().saveHistory) {
-                history.record(null, getString(R.string.tool_number), "$title · $prompt")
+                saveResult(history, getString(R.string.tool_number), "$title · $prompt")
             }
         }
     }
@@ -283,6 +350,8 @@ class NumberFragment : Fragment() {
     private fun resetTruthRound() {
         val binding = binding ?: return
         secret = null
+        binding.minInput.isEnabled = true
+        binding.maxInput.isEnabled = true
         binding.secretLayout.isVisible = true
         binding.secretInput.setText("")
         binding.guessInput.setText("")
@@ -315,6 +384,9 @@ class YesNoFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.resultText.setFreezesText(true)
+        binding.askedText.setFreezesText(true)
+        savedInstanceState?.getString("answer")?.let { binding.magicOrb.label = it }
         binding.decideButton.setOnClickListener { decide() }
         binding.magicOrb.setOnClickListener { decide() }
         binding.questionInput.setOnEditorActionListener { _, _, _ ->
@@ -323,15 +395,15 @@ class YesNoFragment : Fragment() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        if (!deciding) outState.putString("answer", binding?.magicOrb?.label)
+    }
+
     private fun decide() {
         val binding = binding ?: return
         if (deciding) return
         val question = binding.questionInput.text?.toString()?.trim().orEmpty()
-        if (question.isEmpty()) {
-            binding.questionError.visibility = View.VISIBLE
-            binding.questionInput.requestFocus()
-            return
-        }
         binding.questionError.visibility = View.GONE
         binding.questionInput.clearFocus()
         val imm = requireContext().getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
@@ -353,11 +425,11 @@ class YesNoFragment : Fragment() {
             val label = lines[random.pickIndex(lines.size)]
             binding.magicOrb.label = getString(if (yes) R.string.yes_label else R.string.no_label)
             binding.magicOrb.glow = 1f
-            binding.askedText.text = getString(R.string.yesno_asked, question)
+            binding.askedText.text = if (question.isBlank()) "" else getString(R.string.yesno_asked, question)
             binding.resultText.text = label
             GameFx.celebrate(binding.magicOrb)
             if (prefs.saveHistory) {
-                history.record(null, getString(R.string.tool_yesno), "$question · $label")
+                saveResult(history, getString(R.string.tool_yesno), if (question.isBlank()) label else "$question · $label")
             }
             deciding = false
         }
@@ -390,15 +462,29 @@ class TeamsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
-        teamCount = 2
-        binding.countDown.setOnClickListener { teamCount = 2; renderCount() }
-        binding.countUp.setOnClickListener { teamCount = 2; renderCount() }
+        teamCount = savedInstanceState?.getInt("count", 2) ?: teamCount
+        binding.countDown.setOnClickListener { teamCount = (teamCount - 1).coerceAtLeast(2); renderCount() }
+        binding.countUp.setOnClickListener { teamCount = (teamCount + 1).coerceAtMost(50); renderCount() }
         binding.generateButton.setOnClickListener { generate() }
         binding.spinStarter.setOnClickListener { spinStarter() }
         binding.spinSharer.setOnClickListener { spinSharer() }
         binding.startTimer.setOnClickListener { startTimer() }
         renderCount()
-        renderClock(binding.timerInput.text?.toString()?.toIntOrNull() ?: 30)
+        if (savedInstanceState != null) {
+            teams = List(savedInstanceState.getInt("groups")) { index ->
+                savedInstanceState.getStringArrayList("group$index").orEmpty()
+            }
+            starterIndex = savedInstanceState.getInt("starter", -1).takeIf { it in teams.indices }
+            sharerIndex = savedInstanceState.getInt("sharer", -1).takeIf { it in teams.indices }
+            binding.teamsResult.text = savedInstanceState.getString("summary")
+            binding.rolesText.text = savedInstanceState.getString("roles")
+            binding.spinStarter.isEnabled = teams.isNotEmpty()
+            binding.spinSharer.isEnabled = starterIndex != null
+            binding.startTimer.isEnabled = sharerIndex != null
+            val deadline = savedInstanceState.getLong("deadline")
+            if (deadline > 0L) runTimer(deadline)
+        }
+        if (timerJob == null) renderClock(binding.timerInput.text?.toString()?.toIntOrNull() ?: 30)
         viewLifecycleOwner.lifecycleScope.launch {
             val saved = preferences.preferences.first().lastNames
             if (binding.namesInput.text.isNullOrBlank() && saved.isNotBlank()) {
@@ -407,28 +493,42 @@ class TeamsFragment : Fragment() {
         }
     }
 
+    private var deadline = 0L
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt("count", teamCount)
+        outState.putInt("groups", teams.size)
+        teams.forEachIndexed { index, group -> outState.putStringArrayList("group$index", ArrayList(group)) }
+        outState.putInt("starter", starterIndex ?: -1)
+        outState.putInt("sharer", sharerIndex ?: -1)
+        outState.putString("summary", binding?.teamsResult?.text?.toString())
+        outState.putString("roles", binding?.rolesText?.text?.toString())
+        outState.putLong("deadline", deadline)
+    }
+
     private fun renderCount() {
-        binding?.countValue?.text = getString(R.string.teams_count) + "  $teamCount"
+        binding?.countValue?.text = getString(R.string.count_with_value, getString(R.string.teams_count), teamCount)
     }
 
     private fun generate() {
         val binding = binding ?: return
         val names = binding.namesInput.text?.toString().orEmpty().lines().map { it.trim() }.filter { it.isNotEmpty() }
-        if (names.size < 2) {
-            binding.teamsResult.text = getString(R.string.teams_need_people)
+        if (names.size < teamCount) {
+            binding.namesInput.error = getString(R.string.team_limit)
             return
         }
         viewLifecycleOwner.lifecycleScope.launch {
-            preferences.setLastNames(binding.namesInput.text?.toString().orEmpty())
+            rememberNames(preferences, binding.namesInput.text?.toString().orEmpty())
         }
         val order = random.shuffled(names.size).map { names[it] }
         val built = List(teamCount) { mutableListOf<String>() }
         order.forEachIndexed { index, name -> built[index % teamCount].add(name) }
-        teamCount = 2
         teams = built
         starterIndex = null
         sharerIndex = null
         timerJob?.cancel()
+        deadline = 0L
         binding.startTimer.isEnabled = false
         renderClock(binding.timerInput.text?.toString()?.toIntOrNull() ?: 30)
         val summary = teams.mapIndexed { index, members ->
@@ -441,16 +541,29 @@ class TeamsFragment : Fragment() {
         GameFx.bounce(binding.teamsResult)
         viewLifecycleOwner.lifecycleScope.launch {
             if (preferences.preferences.first().saveHistory) {
-                history.record(null, getString(R.string.tool_teams), summary.replace("\n", " · "))
+                saveResult(history, getString(R.string.tool_teams), summary.replace("\n", " · "))
             }
         }
+    }
+
+    private fun lockRoleControls(binding: FragmentTeamsBinding) {
+        timerJob?.cancel()
+        deadline = 0L
+        binding.startTimer.isEnabled = false
+        binding.generateButton.isEnabled = false
+        binding.spinStarter.isEnabled = false
+        binding.spinSharer.isEnabled = false
     }
 
     private fun spinStarter() {
         val binding = binding ?: return
         if (teams.isEmpty()) return
+        lockRoleControls(binding)
         viewLifecycleOwner.lifecycleScope.launch {
             animateSpin(binding.rolesText)
+            binding.generateButton.isEnabled = true
+            binding.spinStarter.isEnabled = true
+            binding.spinSharer.isEnabled = true
             starterIndex = random.pickIndex(teams.size)
             sharerIndex = null
             binding.rolesText.text = getString(R.string.teams_starter_result, starterIndex!! + 1)
@@ -462,8 +575,12 @@ class TeamsFragment : Fragment() {
     private fun spinSharer() {
         val binding = binding ?: return
         val starter = starterIndex ?: return
+        lockRoleControls(binding)
         viewLifecycleOwner.lifecycleScope.launch {
             animateSpin(binding.rolesText)
+            binding.generateButton.isEnabled = true
+            binding.spinStarter.isEnabled = true
+            binding.spinSharer.isEnabled = true
             val pick = random.pickIndex((teams.size - 1).coerceAtLeast(1))
             sharerIndex = TeamRoles.sharerIndex(teams.size, starter, pick)
             val task = binding.taskInput.text?.toString()?.ifBlank { getString(R.string.teams_default_task) }
@@ -477,7 +594,7 @@ class TeamsFragment : Fragment() {
             GameFx.celebrate(binding.rolesText)
             binding.startTimer.isEnabled = true
             if (preferences.preferences.first().saveHistory) {
-                history.record(null, getString(R.string.tool_teams), binding.rolesText.text.toString())
+                saveResult(history, getString(R.string.tool_teams), binding.rolesText.text.toString())
             }
         }
     }
@@ -489,13 +606,22 @@ class TeamsFragment : Fragment() {
             binding.timerClock.text = getString(R.string.teams_timer_invalid)
             return
         }
+        runTimer(android.os.SystemClock.elapsedRealtime() + seconds * 1000L)
+    }
+
+    private fun runTimer(end: Long) {
+        val binding = binding ?: return
+        deadline = end
         timerJob?.cancel()
         timerJob = viewLifecycleOwner.lifecycleScope.launch {
-            for (left in seconds downTo 0) {
+            while (true) {
+                val left = ((end - android.os.SystemClock.elapsedRealtime() + 999) / 1000)
+                    .coerceIn(0L, Int.MAX_VALUE.toLong()).toInt()
                 renderClock(left)
                 if (left == 0) break
                 delay(1000)
             }
+            deadline = 0L
             binding.timerClock.text = getString(R.string.teams_timer_up)
             GameFx.celebrate(binding.timerClock)
         }
@@ -505,7 +631,7 @@ class TeamsFragment : Fragment() {
         val safe = totalSeconds.coerceAtLeast(0)
         val minutes = safe / 60
         val seconds = safe % 60
-        binding?.timerClock?.text = "%02d:%02d".format(minutes, seconds)
+        binding?.timerClock?.text = getString(R.string.clock_time, minutes, seconds)
     }
 
     private suspend fun animateSpin(target: View) {
@@ -549,6 +675,13 @@ class FingerFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         val binding = binding ?: return
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
+        binding.statusText.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+        binding.pickByName.setOnClickListener { findNavController().navigate(R.id.namePicker) }
+        savedInstanceState?.getIntArray("match")?.let {
+            startTtt(false)
+            binding.ticTacToe.restore(it)
+            binding.statusText.text = savedInstanceState.getString("status")
+        }
         binding.fingerArea.onFingersChanged = { count ->
             if (!roundLocked && binding.ticTacToe.visibility != View.VISIBLE) {
                 binding.statusText.text = when {
@@ -564,10 +697,14 @@ class FingerFragment : Fragment() {
                 }
             }
         }
+        binding.fingerArea.contentDescription = getString(R.string.select_marker)
+        binding.fingerArea.isClickable = true
         binding.fingerArea.onIndicatedTapped = { dismissIndicatedFinger() }
         binding.fallbackButton.setOnClickListener {
             if (binding.ticTacToe.isVisible) {
                 resetGame()
+            } else if (firstWinner != null && !pickingLast) {
+                dismissIndicatedFinger()
             } else if (!roundLocked) {
                 countdownJob?.cancel()
                 selecting = false
@@ -585,6 +722,15 @@ class FingerFragment : Fragment() {
                     if (game.xTurn) R.string.ttt_x_turn else R.string.ttt_o_turn,
                 )
             }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        val ui = binding ?: return
+        if (ui.ticTacToe.isVisible) {
+            outState.putIntArray("match", ui.ticTacToe.snapshot())
+            outState.putString("status", ui.statusText.text.toString())
         }
     }
 
@@ -608,7 +754,7 @@ class FingerFragment : Fragment() {
             roundLocked = true
             binding?.fingerArea?.freeze()
             for (tick in 3 downTo 1) {
-                binding?.statusText?.text = tick.toString()
+                binding?.statusText?.text = java.text.NumberFormat.getIntegerInstance().format(tick)
                 delay(500)
             }
             val ids = binding?.fingerArea?.fingerIds().orEmpty()
@@ -644,6 +790,7 @@ class FingerFragment : Fragment() {
             remainingIds.clear()
             remainingIds.addAll(live.filter { it != winner })
             binding.statusText.setText(R.string.finger_first)
+            binding.fallbackButton.setText(R.string.again_or_match)
             GameFx.bounce(binding.statusText)
         } else if (pickingLast) {
             remainingIds.remove(winner)
@@ -661,6 +808,17 @@ class FingerFragment : Fragment() {
         val winner = binding.fingerArea.winnerId ?: return
         dismissing = true
         lastDismissAt = now
+        if (!pickingLast) {
+            dismissing = false
+            com.google.android.material.dialog.MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.finger_winner)
+                .setNegativeButton(R.string.finger_again) { _, _ -> resetGame() }
+                .setPositiveButton(R.string.play_match) { _, _ ->
+                    binding.fingerArea.removeFinger(winner)
+                    continueToLastFinger()
+                }.show()
+            return
+        }
         binding.fingerArea.removeFinger(winner)
         continueToLastFinger()
         dismissing = false
@@ -676,26 +834,26 @@ class FingerFragment : Fragment() {
         choose(remainingIds.toList())
     }
 
-    private fun startTtt() {
+    private fun startTtt(celebrate: Boolean = true) {
         val binding = binding ?: return
         pickingLast = false
         roundLocked = true
         binding.fingerArea.isVisible = false
+        binding.pickByName.isVisible = false
         binding.ticTacToe.isVisible = true
         binding.ticTacToe.reset()
         binding.ticTacToe.requestLayout()
         binding.statusText.setText(R.string.ttt_start)
         binding.fallbackButton.setText(R.string.ttt_again)
-        GameFx.celebrate(binding.ticTacToe)
-        viewLifecycleOwner.lifecycleScope.launch {
-            if (preferences.preferences.first().saveHistory) {
-                history.record(null, getString(R.string.tool_finger), getString(R.string.ttt_start))
-            }
-        }
+        if (celebrate) GameFx.celebrate(binding.ticTacToe)
+
     }
 
     private fun finishTtt(message: String, lose: Boolean = false) {
         val binding = binding ?: return
+        viewLifecycleOwner.lifecycleScope.launch {
+            if (preferences.preferences.first().saveHistory) saveResult(history, getString(R.string.tool_match), message)
+        }
         binding.statusText.text = message
         if (lose) GameFx.commiserate(binding.ticTacToe) else GameFx.celebrate(binding.ticTacToe)
     }
@@ -712,6 +870,7 @@ class FingerFragment : Fragment() {
         countdownJob = null
         remainingIds.clear()
         binding.ticTacToe.isVisible = false
+        binding.pickByName.isVisible = true
         binding.fingerArea.isVisible = true
         binding.fingerArea.unlock()
         binding.fingerArea.tapMode = false

@@ -8,11 +8,19 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface SpinHistoryDao {
-    @Query("SELECT * FROM spin_results ORDER BY spunAt DESC")
-    fun observeHistory(): Flow<List<SpinResultEntity>>
+    @Query("DELETE FROM spin_results WHERE id = :id")
+    suspend fun deleteRecord(id: Long)
+
+    @Query("""
+        SELECT * FROM spin_results
+        WHERE spunAt >= :from AND spunAt < :until AND (:query = '' OR instr(lower(wheelTitleSnapshot), lower(:query)) > 0
+            OR instr(lower(selectedOptionText), lower(:query)) > 0)
+        ORDER BY spunAt DESC, id DESC LIMIT :limit
+    """)
+    fun observeHistory(query: String = "", limit: Int = Int.MAX_VALUE, from: Long = Long.MIN_VALUE, until: Long = Long.MAX_VALUE): Flow<List<SpinResultEntity>>
 
     @Insert
-    suspend fun insert(result: SpinResultEntity)
+    suspend fun insert(result: SpinResultEntity): Long
 
     @Query("DELETE FROM spin_results")
     suspend fun clear()
@@ -20,15 +28,8 @@ interface SpinHistoryDao {
     @Query(
         """
         UPDATE spin_results SET wheelId = :wheelId
-        WHERE id = (
-            SELECT id FROM spin_results
-            WHERE wheelId IS NULL
-              AND wheelTitleSnapshot = :wheelTitle
-              AND selectedOptionText = :selectedOption
-            ORDER BY spunAt DESC
-            LIMIT 1
-        )
+        WHERE id = :recordId AND wheelId IS NULL
         """,
     )
-    suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String)
+    suspend fun attachWheel(wheelId: Long, recordId: Long)
 }

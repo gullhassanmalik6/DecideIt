@@ -17,12 +17,14 @@ import kotlinx.coroutines.flow.map
 class HistoryRepositoryImpl @Inject constructor(
     private val historyDao: SpinHistoryDao,
 ) : HistoryRepository {
-    override fun observeHistory(): Flow<List<SpinRecord>> = historyDao.observeHistory().map { rows ->
+    override suspend fun deleteRecord(id: Long) = guard { historyDao.deleteRecord(id) }
+
+    override fun observeHistory(query: String, limit: Int, from: Long, until: Long): Flow<List<SpinRecord>> = historyDao.observeHistory(query, limit, from, until).map { rows ->
         rows.map { it.toDomain() }
     }
 
-    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String) {
-        guard {
+    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {
+        return guard {
             historyDao.insert(
                 SpinResultEntity(
                     wheelId = wheelId,
@@ -34,8 +36,8 @@ class HistoryRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String) {
-        guard { historyDao.attachWheel(wheelId, wheelTitle, selectedOption) }
+    override suspend fun attachWheel(wheelId: Long, recordId: Long) {
+        guard { historyDao.attachWheel(wheelId, recordId) }
     }
 
     override suspend fun clear() {
