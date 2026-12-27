@@ -90,12 +90,6 @@
         tools:layout="@layout/fragment_yes_no" />
 
     <fragment
-        android:id="@+id/namesFragment"
-        android:name="com.decideit.app.feature.tools.BunnyRaceFragment"
-        android:label="@string/tool_names"
-        tools:layout="@layout/fragment_names" />
-
-    <fragment
         android:id="@+id/teamsFragment"
         android:name="com.decideit.app.feature.tools.TeamsFragment"
         android:label="@string/tool_teams"

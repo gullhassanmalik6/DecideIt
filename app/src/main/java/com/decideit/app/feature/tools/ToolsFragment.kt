@@ -35,7 +35,6 @@ class ToolsFragment : Fragment() {
             ToolItem(R.string.tool_teams, "🚩", R.id.teamsFragment, R.string.di_team_hint, 0xFFFFF0D6.toInt()),
             ToolItem(R.string.tool_finger, "👆", R.id.fingerFragment, R.string.di_touch_hint, 0xFFDCF9F4.toInt()),
             ToolItem(R.string.tool_number, "🎭", R.id.numberFragment, R.string.di_truth_hint, 0xFFFFE2ED.toInt()),
-            ToolItem(R.string.tool_names, "🐇", R.id.namesFragment, R.string.di_race_hint, 0xFFE8F7DA.toInt()),
         )
         binding.toolList.layoutManager = GridLayoutManager(requireContext(), 2)
         binding.toolList.adapter = ToolAdapter(tools) { item ->

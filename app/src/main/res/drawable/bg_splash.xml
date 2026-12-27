@@ -1,18 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <gradient
-                android:type="linear"
-                android:angle="135"
-                android:startColor="#F06292"
-                android:centerColor="#D81B60"
-                android:endColor="#7B1FA2" />
-        </shape>
-    </item>
-    <item>
-        <bitmap
-            android:src="@drawable/app_logo"
-            android:gravity="center" />
-    </item>
+    <item android:drawable="@color/splash_background"/>
+    <item android:gravity="center" android:width="112dp" android:height="112dp" android:drawable="@drawable/di_splash"/>
 </layer-list>

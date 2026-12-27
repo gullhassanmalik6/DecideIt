@@ -44,7 +44,7 @@ One family: **Fredoka** (SIL OFL 1.1), a rounded bubbly display face.
 - Touch plays a short water-drop sound when Sound is on.
 - Wins and reveals play a cheer and a confetti burst.
 - Reduce motion skips long flips, rolls, and hops.
-- Coin, dice, orb, bunny, and tic-tac-toe use custom Canvas views with a lifted 3D look.
+- Coin, dice, orb, and tic-tac-toe use custom Canvas views with a lifted 3D look.
 
 ## Games
 
@@ -52,6 +52,5 @@ One family: **Fredoka** (SIL OFL 1.1), a rounded bubbly display face.
 - Dice: faces stay on screen, then roll.
 - Truth or Dare: guess the hidden number.
 - Yes or No: glowing orb.
-- Bunny race: up to 10 names, 1–100 board, four snakes, tap dice then tap bunny.
 - Teams: make teams, spin starter, spin a different sharer.
 - Finger chooser: first winner and last finger play tic-tac-toe.

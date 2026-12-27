@@ -35,7 +35,6 @@
     <string name="tool_dice">Dice roller</string>
     <string name="tool_number">Truth or Dare</string>
     <string name="tool_yesno">Yes or No</string>
-    <string name="tool_names">Bunny race</string>
     <string name="tool_teams">Team maker</string>
     <string name="tool_finger">Finger chooser</string>
     <string name="coin_heads">Heads</string>
@@ -71,15 +70,6 @@
     <string name="yesno_need_question">Write a question first.</string>
     <string name="yesno_asked">You asked: %1$s</string>
     <string name="names_hint">Add names, one per line</string>
-    <string name="bunny_howto">Add up to 10 names. The race picks who goes first. Tap the dice to move automatically.</string>
-    <string name="bunny_names_hint">Add 2 to 10 names, one per line</string>
-    <string name="bunny_start">Start bunny race</string>
-    <string name="bunny_order">Race order: %1$s</string>
-    <string name="bunny_tap_bunny">%1$s rolled %2$d. Moving automatically.</string>
-    <string name="bunny_next">%1$s, tap the dice.</string>
-    <string name="bunny_turn_help">%1$s: tap the dice.</string>
-    <string name="bunny_wins">%1$s wins the bunny race!</string>
-    <string name="bunny_dice_value">Dice showing %1$d</string>
     <string name="teams_count">Teams</string>
     <string name="teams_generate">Make teams</string>
     <string name="teams_howto">Make teams, then spin twice. One team starts the task. The other team shares ideas.</string>
@@ -314,7 +304,7 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_page2_emoji">🎲</string>
     <string name="onboarding_page2_title">More than a wheel</string>
-    <string name="onboarding_page2_body">Flip a coin, roll dice, pick teams, or play Truth or Dare and Bunny Race with friends.</string>
+    <string name="onboarding_page2_body">Flip a coin, roll dice, pick teams, or play Truth or Dare with friends.</string>
     <string name="onboarding_page3_emoji">💾</string>
     <string name="onboarding_page3_title">Yours, saved on your phone</string>
     <string name="onboarding_page3_body">No account needed. Core tools work offline. Android backup may restore your data. Manage history and privacy in Settings.</string>
@@ -327,7 +317,6 @@
     <string name="forget_names">Forget remembered names</string>
     <string name="names_cleared">Remembered names cleared.</string>
     <string name="version_info">DecideIt %1$s · BvoniX Solutions</string>
-    <string name="race_limit">Enter 2 to 10 different names. Use initials if two people share a name.</string>
     <string name="team_limit">Enter at least one name per team.</string>
     <string name="invalid_guess">Use a number within the selected range.</string>
     <string name="finger_again">Choose again</string>
@@ -358,7 +347,6 @@
     <string name="clock_time">%1$02d:%2$02d</string>
     <string name="dice_once">Do any task once.</string>
     <string name="dice_once_named">Do %1$s once.</string>
-    <string name="hop_now">Move the current bunny</string>
     <string name="select_marker">Confirm the highlighted marker</string>
     <string name="di_edit">Edit %1$d options</string>
     <string name="di_today">Today</string>
@@ -374,7 +362,6 @@
     <string name="di_team_hint">Split into teams</string>
     <string name="di_touch_hint">Touch to choose</string>
     <string name="di_truth_hint">Get a challenge</string>
-    <string name="di_race_hint">Race your friends</string>
     <string name="di_days">All dates</string>
     <string name="di_filter">Filter history</string>
     <string name="di_spin_saved">Spin now</string>

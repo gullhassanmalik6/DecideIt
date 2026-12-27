@@ -92,14 +92,12 @@ class ReleaseSmokeTest {
                 it.control<View>(R.id.pick).performClick()
                 assertEquals("7", it.control<TextView>(R.id.result).text.toString())
             }
-            scenario.open(R.id.namesFragment, R.id.names_input)
+            scenario.onActivity { it.navigation().navigate(R.id.toolsFragment) }
+            scenario.awaitView(R.id.tool_list)
             scenario.onActivity {
-                it.control<EditText>(R.id.names_input).setText("Ali\nSara")
-                it.control<View>(R.id.pick_button).performClick()
+                val list = it.control<androidx.recyclerview.widget.RecyclerView>(R.id.tool_list)
+                assertEquals(8, list.adapter?.itemCount)
             }
-            scenario.awaitView(R.id.bunny_board)
-            scenario.recreate()
-            scenario.awaitView(R.id.bunny_board)
             scenario.open(R.id.fingerFragment, R.id.finger_area)
             scenario.open(R.id.teamsFragment, R.id.count_up)
             scenario.onActivity {
