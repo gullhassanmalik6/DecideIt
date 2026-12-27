@@ -31,9 +31,6 @@ jobs:
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "cmdline-tools;latest" || true
-          yes | "$SDKMANAGER" --licenses > /dev/null || true
-          "$SDKMANAGER" "platforms;android-37" "build-tools;37.0.0" || true
 
       - name: Build debug APK
         run: |
@@ -79,7 +76,8 @@ jobs:
         run: |
           chmod +x gradlew
           sudo chown "$USER" /dev/kvm
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37" "build-tools;37.0.0"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          ./gradlew assembleDebugAndroidTest assembleDebug --stacktrace
       - name: Run Android smoke and persistence tests
         uses: reactivecircus/android-emulator-runner@v2
         with:
