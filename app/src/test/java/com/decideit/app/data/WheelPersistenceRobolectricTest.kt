@@ -115,8 +115,12 @@ class WheelPersistenceRobolectricTest {
             WheelDraft(null, "Movie night", listOf(DraftOption("Comedy", 0), DraftOption("Action", 1))),
         )
         history.record(null, "Movie night", "Comedy")
-        history.attachWheel(id, "Movie night", "Comedy")
-        assertEquals(id, history.observeHistory().first().first().wheelId)
+        val target = history.record(null, "Movie night", "Comedy")
+        val other = history.record(null, "Movie night", "Comedy")
+        history.attachWheel(id, target)
+        val rows = history.observeHistory().first()
+        assertEquals(id, rows.single { it.id == target }.wheelId)
+        assertEquals(null, rows.single { it.id == other }.wheelId)
     }
 
     @Test

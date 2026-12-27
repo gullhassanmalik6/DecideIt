@@ -21,8 +21,8 @@ interface WheelRepository {
 
 interface HistoryRepository {
     fun observeHistory(): Flow<List<SpinRecord>>
-    suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String)
-    suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String)
+    suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long
+    suspend fun attachWheel(wheelId: Long, recordId: Long)
     suspend fun clear()
 }
 

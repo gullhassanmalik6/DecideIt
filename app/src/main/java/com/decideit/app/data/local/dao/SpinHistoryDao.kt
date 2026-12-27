@@ -12,7 +12,7 @@ interface SpinHistoryDao {
     fun observeHistory(): Flow<List<SpinResultEntity>>
 
     @Insert
-    suspend fun insert(result: SpinResultEntity)
+    suspend fun insert(result: SpinResultEntity): Long
 
     @Query("DELETE FROM spin_results")
     suspend fun clear()
@@ -20,15 +20,8 @@ interface SpinHistoryDao {
     @Query(
         """
         UPDATE spin_results SET wheelId = :wheelId
-        WHERE id = (
-            SELECT id FROM spin_results
-            WHERE wheelId IS NULL
-              AND wheelTitleSnapshot = :wheelTitle
-              AND selectedOptionText = :selectedOption
-            ORDER BY spunAt DESC
-            LIMIT 1
-        )
+        WHERE id = :recordId AND wheelId IS NULL
         """,
     )
-    suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String)
+    suspend fun attachWheel(wheelId: Long, recordId: Long)
 }

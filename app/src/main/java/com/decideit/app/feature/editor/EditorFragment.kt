@@ -67,8 +67,9 @@ class EditorFragment : Fragment() {
                 when (event) {
                     is EditorEvent.OpenSpin -> findNavController().navigate(
                         R.id.spinFragment,
-                        NavArgs.of(wheelId = event.wheelId),
+                        NavArgs.of(wheelId = event.wheelId, autoSpin = true),
                     )
+                    EditorEvent.Saved -> snackbar(R.string.wheel_saved)
                     EditorEvent.StorageFailed -> snackbar(R.string.storage_error_message)
                     EditorEvent.MissingWheel -> snackbar(R.string.missing_wheel)
                 }
@@ -147,10 +148,13 @@ class EditorFragment : Fragment() {
             .setTitle(R.string.bulk_add)
             .setView(input)
             .setNegativeButton(R.string.cancel, null)
-            .setPositiveButton(R.string.add_option) { _, _ ->
-                viewModel.addBulk(input.text?.toString().orEmpty())
+            .setPositiveButton(R.string.add_option, null)
+            .show().also { dialog ->
+                dialog.getButton(android.content.DialogInterface.BUTTON_POSITIVE).setOnClickListener {
+                    if (viewModel.addBulk(input.text.toString())) dialog.dismiss()
+                    else input.error = getString(R.string.import_error)
+                }
             }
-            .show()
     }
 
     private fun snackbar(message: Int) {

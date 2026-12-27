@@ -340,4 +340,7 @@
     <string name="onboarding_page3_emoji">💾</string>
     <string name="onboarding_page3_title">Yours, saved on your phone</string>
     <string name="onboarding_page3_body">Your wheels, templates and history stay on your device. No account, no sign-up — and the core tools work fully offline.</string>
+    <string name="import_error">Enter one option per line. Limit each to 60 characters and the wheel to 50 options. Nothing was imported.</string>
+    <string name="last_remaining">Last remaining: %1$s</string>
+    <string name="final_pair">Finish elimination</string>
 </resources>

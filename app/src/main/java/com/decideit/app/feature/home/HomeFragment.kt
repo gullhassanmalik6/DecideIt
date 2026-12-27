@@ -84,10 +84,10 @@ class HomeFragment : Fragment() {
         val state = viewModel.state.value
         val recent = state.quickSpinWheel
         if (recent != null) {
-            findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = recent.id))
+            findNavController().navigate(R.id.spinFragment, NavArgs.of(wheelId = recent.id, autoSpin = true))
         } else {
             val template = state.templates.firstOrNull() ?: return
-            findNavController().navigate(R.id.spinFragment, NavArgs.of(templateKey = template.key))
+            findNavController().navigate(R.id.spinFragment, NavArgs.of(templateKey = template.key, autoSpin = true))
         }
     }
 

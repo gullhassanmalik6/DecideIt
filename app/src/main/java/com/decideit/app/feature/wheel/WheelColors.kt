@@ -76,5 +76,7 @@ object WheelColors {
     }
 
     fun textOn(background: Int): Int =
-        if (ColorUtils.calculateLuminance(background) > 0.45) 0xFF1C1B19.toInt() else 0xFFFFFFFF.toInt()
+        if (ColorUtils.calculateContrast(-1, background) >=
+            ColorUtils.calculateContrast(android.graphics.Color.BLACK, background)
+        ) android.graphics.Color.WHITE else android.graphics.Color.BLACK
 }

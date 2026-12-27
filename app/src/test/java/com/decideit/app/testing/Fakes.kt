@@ -99,16 +99,16 @@ class FakeHistoryRepository : HistoryRepository {
 
     override fun observeHistory(): Flow<List<SpinRecord>> = records
 
-    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String) {
-        records.update {
-            it + SpinRecord(nextId++, wheelId, wheelTitle, selectedOption, nextId)
-        }
+    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {
+        val id = nextId++
+        records.update { it + SpinRecord(id, wheelId, wheelTitle, selectedOption, nextId) }
+        return id
     }
 
-    override suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String) {
+    override suspend fun attachWheel(wheelId: Long, recordId: Long) {
         records.update { current ->
             val index = current.indexOfLast {
-                it.wheelId == null && it.wheelTitle == wheelTitle && it.selectedOption == selectedOption
+                it.wheelId == null && it.id == recordId
             }
             if (index < 0) current else current.toMutableList().also { list ->
                 list[index] = list[index].copy(wheelId = wheelId)

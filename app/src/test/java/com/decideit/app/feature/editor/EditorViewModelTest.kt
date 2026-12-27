@@ -86,6 +86,30 @@ class EditorViewModelTest {
         assertTrue(viewModel.state.value.isNew)
     }
 
+    @Test
+    fun pasteUsesAllSlotsAndRejectsOverflowAtomically() {
+        val vm = editor()
+        val names = (1..50).map { "Player $it" }
+        assertFalse(vm.addBulk("x".repeat(61)))
+        assertTrue(vm.addBulk(names.joinToString("\n")))
+        assertFalse(vm.addBulk("Extra"))
+        assertEquals(names, vm.state.value.options.map { it.text })
+    }
+
+    @Test
+    fun savedDraftSurvivesProcessRecreationWithoutDuplicate() = runTest {
+        val handle = SavedStateHandle()
+        fun create() = EditorViewModel(handle, wheels, templates, WheelValidator(WheelLimits()), WheelLimits())
+        val vm = create()
+        vm.onTitleChanged("Lunch")
+        vm.addBulk("A\nB")
+        vm.save(false)
+        val restored = create()
+        assertFalse(restored.isDirty())
+        restored.save(false)
+        assertEquals(1, wheels.observeWheels().first().size)
+    }
+
     private fun editor() = EditorViewModel(
         SavedStateHandle(),
         wheels,

@@ -21,8 +21,8 @@ class HistoryRepositoryImpl @Inject constructor(
         rows.map { it.toDomain() }
     }
 
-    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String) {
-        guard {
+    override suspend fun record(wheelId: Long?, wheelTitle: String, selectedOption: String): Long {
+        return guard {
             historyDao.insert(
                 SpinResultEntity(
                     wheelId = wheelId,
@@ -34,8 +34,8 @@ class HistoryRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun attachWheel(wheelId: Long, wheelTitle: String, selectedOption: String) {
-        guard { historyDao.attachWheel(wheelId, wheelTitle, selectedOption) }
+    override suspend fun attachWheel(wheelId: Long, recordId: Long) {
+        guard { historyDao.attachWheel(wheelId, recordId) }
     }
 
     override suspend fun clear() {
