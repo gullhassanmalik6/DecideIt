@@ -1,6 +1,7 @@
 package com.decideit.app
 
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.MotionEvent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -25,7 +26,11 @@ class MainActivity : AppCompatActivity() {
     private var bannerRequested = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
+        val splashStart = SystemClock.uptimeMillis()
+        splashScreen.setKeepOnScreenCondition {
+            SystemClock.uptimeMillis() - splashStart < 900
+        }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val binding = ActivityMainBinding.inflate(layoutInflater)
