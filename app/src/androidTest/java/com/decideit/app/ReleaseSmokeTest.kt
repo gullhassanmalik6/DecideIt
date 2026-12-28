@@ -16,7 +16,7 @@ import org.junit.runner.RunWith
 @RunWith(AndroidJUnit4::class)
 class ReleaseSmokeTest {
     @Test
-    fun startingThemeDrawsVisibleWheel() {
+    fun startingThemeIsPlainAndArtworkDrawsVisibleWheel() {
         val context = android.view.ContextThemeWrapper(
             instrumentation.targetContext, R.style.Theme_DecideIt_Splash,
         )
@@ -25,6 +25,10 @@ class ReleaseSmokeTest {
             android.R.attr.windowBackground,
         ))
         try {
+            // Single-splash design: the starting theme is intentionally
+            // plain (brand background only). The in-app launch artwork is
+            // the app's one splash screen, so nothing else may draw a logo
+            // or wheel before it.
             for (index in 0..1) {
                 val image = requireNotNull(attributes.getDrawable(index))
                 val size = (288 * context.resources.displayMetrics.density).toInt()
@@ -32,12 +36,23 @@ class ReleaseSmokeTest {
                 image.setBounds(0, 0, size, size)
                 image.draw(android.graphics.Canvas(bitmap))
                 val corner = bitmap.getPixel(0, 0)
-                assertTrue((1..9).any { bitmap.getPixel(size / 2, size * it / 10) != corner })
+                assertTrue((1..9).all { bitmap.getPixel(size / 2, size * it / 10) == corner })
                 bitmap.recycle()
             }
         } finally {
             attributes.recycle()
         }
+        // The launch artwork itself must draw a visible wheel.
+        val artwork = requireNotNull(
+            androidx.core.content.ContextCompat.getDrawable(context, R.drawable.launch_food_wheel)
+        )
+        val size = (288 * context.resources.displayMetrics.density).toInt()
+        val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+        artwork.setBounds(0, 0, size, size)
+        artwork.draw(android.graphics.Canvas(bitmap))
+        val corner = bitmap.getPixel(0, 0)
+        assertTrue((1..9).any { bitmap.getPixel(size / 2, size * it / 10) != corner })
+        bitmap.recycle()
     }
 
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
