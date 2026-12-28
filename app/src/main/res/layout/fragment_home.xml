@@ -106,6 +106,8 @@
                 android:background="@drawable/di_action"
                 android:textColor="#FFFFFF"
                 android:minHeight="54dp"
+                android:includeFontPadding="false"
+                android:gravity="center"
                 android:textSize="17sp"
                 android:fontFamily="@font/plusjakartasans_bold"
                 android:textAllCaps="false"
@@ -118,6 +120,11 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/browse_ready" style="@style/Widget.DecideIt.Button.Tonal"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:minHeight="54dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:includeFontPadding="false"
+                android:gravity="center"
                 android:textAllCaps="false" android:text="@string/browse_ready" app:icon="@drawable/ic_templates"
                 app:iconGravity="textStart"/>
             <TextView
