@@ -124,18 +124,21 @@
                 android:textAppearance="@style/TextAppearance.DecideIt.Supporting" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/forget_names"
+                android:layout_marginTop="@dimen/spacing_md"
                 style="@style/Widget.DecideIt.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/forget_names" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/privacy_policy"
+                android:layout_marginTop="12dp"
                 style="@style/Widget.DecideIt.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/privacy_policy" />
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/privacy_choices"
+                android:layout_marginTop="12dp"
                 style="@style/Widget.DecideIt.Button.Outlined"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
