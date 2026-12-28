@@ -55,7 +55,13 @@ jobs:
           name: DecideIt-reports
           path: app/build/reports/
 
-      - name: Upload APK
+      - name: Upload release bundle (unsigned)
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: DecideIt-release-aab
+          path: app/build/outputs/bundle/release/app-release.aab
+          - name: Upload APK
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
