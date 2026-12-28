@@ -56,7 +56,7 @@
 
     <style name="Theme.DecideIt.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/splash_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/launch_mark</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_blank</item>
         <item name="postSplashScreenTheme">@style/Theme.DecideIt</item>
         <item name="android:windowBackground">@drawable/bg_splash</item>
     </style>
@@ -84,6 +84,8 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">@dimen/radius_md</item>
         <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
     </style>
     <style name="Widget.DecideIt.Button.Tonal" parent="Widget.Material3.Button.TonalButton">
         <item name="android:minHeight">@dimen/min_touch_target</item>
@@ -91,6 +93,8 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">@dimen/radius_md</item>
         <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
     </style>
     <style name="Widget.DecideIt.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
         <item name="android:minHeight">@dimen/min_touch_target</item>
@@ -98,12 +102,16 @@
         <item name="android:insetBottom">0dp</item>
         <item name="cornerRadius">@dimen/radius_md</item>
         <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
     </style>
     <style name="Widget.DecideIt.Button.Text" parent="Widget.Material3.Button.TextButton">
         <item name="android:minHeight">@dimen/min_touch_target</item>
         <item name="android:insetTop">0dp</item>
         <item name="android:insetBottom">0dp</item>
         <item name="android:textAppearance">@style/TextAppearance.DecideIt.Button</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">center</item>
     </style>
     <style name="Widget.DecideIt.Toolbar" parent="Widget.Material3.Toolbar">
         <item name="titleTextAppearance">@style/TextAppearance.DecideIt.Section</item>
