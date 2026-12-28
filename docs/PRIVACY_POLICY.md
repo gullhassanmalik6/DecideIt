@@ -1,6 +1,6 @@
 # Privacy Policy — DecideIt
 
-**Effective date:** 24 December 2026
+**Effective date:** 28 December 2026
 **App:** DecideIt (package `com.bvonix.decideit`)
 **Developer:** Bvonix Solutions ("we", "us")
 **Contact:** bvonixsolutions@gmail.com
@@ -13,7 +13,7 @@ picker, team maker and similar tools). No account is needed. We do not run a ser
 ## 2. Storage, backup and deletion
 
 DecideIt stores wheels, options, preferences, decision history (when enabled)
-and the last list of names used for teams or races in private app storage.
+and the last list of names used for teams in private app storage.
 Android may back up this data to your backup account or transfer it to
 another device depending on system settings. Uninstalling clears local
 app storage. Backups may remain and restore data on a later installation.
