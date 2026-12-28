@@ -45,11 +45,10 @@ class MainActivity : AppCompatActivity() {
     private var consentStarted = false
     private var allowed = false
     private var eligible = false
-    private var prefsReady = false
+    private val preferencesLoaded = CompletableDeferred<Unit>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        val splashScreen = installSplashScreen()
-        splashScreen.setKeepOnScreenCondition { !prefsReady }
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -64,6 +63,10 @@ class MainActivity : AppCompatActivity() {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
             WindowInsetsCompat.CONSUMED
+        }
+        // SoundPool and the six samples are not required to draw the first frame.
+        binding.root.rootView.doOnPreDraw {
+            it.post { GameFx.init(applicationContext) }
         }
         openAds.setAllowed(false)
         val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
@@ -101,11 +104,11 @@ class MainActivity : AppCompatActivity() {
                 GameFx.soundEnabled = prefs.soundEnabled
                 GameFx.reduceMotion = prefs.reduceMotion
                 androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(prefs.themeMode.toNightMode())
-                if (!prefsReady) {
-                    prefsReady = true
+                if (!preferencesLoaded.isCompleted) {
                     if (!prefs.onboardingComplete && navController.currentDestination?.id == R.id.homeFragment) {
                         navController.navigate(R.id.onboardingFragment)
                     }
+                    preferencesLoaded.complete(Unit)
                 }
                 if (prefs.onboardingComplete && !consentStarted) {
                     launchComplete.await()
@@ -151,10 +154,12 @@ class MainActivity : AppCompatActivity() {
             bars.isAppearanceLightNavigationBars = lightNavigation
             complete.complete(Unit)
         }
-        artwork.setOnClickListener { finishLaunch() }
+        artwork.setOnClickListener { if (preferencesLoaded.isCompleted) finishLaunch() }
         artwork.doOnPreDraw {
             lifecycleScope.launch {
-                delay(850)
+                // Show artwork while routing loads. Never hold a blank system window.
+                delay(500)
+                preferencesLoaded.await()
                 if (complete.isCompleted) return@launch
                 if (GameFx.reduceMotion) {
                     finishLaunch()

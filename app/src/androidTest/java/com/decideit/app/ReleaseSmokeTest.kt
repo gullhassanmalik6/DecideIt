@@ -15,6 +15,31 @@ import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
 class ReleaseSmokeTest {
+    @Test
+    fun startingThemeDrawsVisibleWheel() {
+        val context = android.view.ContextThemeWrapper(
+            instrumentation.targetContext, R.style.Theme_DecideIt_Splash,
+        )
+        val attributes = context.obtainStyledAttributes(intArrayOf(
+            androidx.core.splashscreen.R.attr.windowSplashScreenAnimatedIcon,
+            android.R.attr.windowBackground,
+        ))
+        try {
+            for (index in 0..1) {
+                val image = requireNotNull(attributes.getDrawable(index))
+                val size = (288 * context.resources.displayMetrics.density).toInt()
+                val bitmap = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+                image.setBounds(0, 0, size, size)
+                image.draw(android.graphics.Canvas(bitmap))
+                val corner = bitmap.getPixel(0, 0)
+                assertTrue((1..9).any { bitmap.getPixel(size / 2, size * it / 10) != corner })
+                bitmap.recycle()
+            }
+        } finally {
+            attributes.recycle()
+        }
+    }
+
     private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
 
     private fun <T : View> MainActivity.control(id: Int): T = requireNotNull(findViewById<T>(id))
@@ -166,7 +191,14 @@ class ReleaseSmokeTest {
                 assertTrue(it.control<TextView>(R.id.count_value).text.toString().endsWith("3"))
             }
             scenario.open(R.id.settingsFragment, R.id.privacy_policy)
-            scenario.onActivity { it.control<View>(R.id.privacy_policy).performClick() }
+            scenario.onActivity { host ->
+                val minimum = (12 * host.resources.displayMetrics.density + 0.5f).toInt()
+                for (id in listOf(R.id.forget_names, R.id.privacy_policy, R.id.privacy_choices)) {
+                    val params = host.control<View>(id).layoutParams as android.view.ViewGroup.MarginLayoutParams
+                    assertTrue(params.topMargin >= minimum)
+                }
+                host.control<View>(R.id.privacy_policy).performClick()
+            }
         }
     }
 }
