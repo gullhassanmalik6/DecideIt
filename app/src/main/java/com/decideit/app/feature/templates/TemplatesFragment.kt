@@ -72,7 +72,7 @@ class TemplatesFragment : Fragment() {
         binding.resetSearch.setOnClickListener {
             binding.categories.getChildAt(0).performClick()
             binding.searchInput.text.clear()
-            binding.categories.parent.let { (it as View).scrollTo(0, 0) }
+            binding.categoryScroll.scrollTo(0, 0)
         }
         binding.searchInput.doAfterTextChanged { filter() }
         filter()

@@ -87,7 +87,7 @@
 
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
         android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
-        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/dice_guide" android:id="@+id/possible_total" android:gravity="center" android:accessibilityLiveRegion="polite"/>
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" tools:text="Possible total: 2 to 12" android:id="@+id/possible_total" android:gravity="center" android:accessibilityLiveRegion="polite"/>
     <com.decideit.app.feature.tools.DiceBoardView
         android:id="@+id/dice_board" android:minHeight="170dp" android:contentDescription="@string/dice_roll"
         android:layout_width="match_parent"

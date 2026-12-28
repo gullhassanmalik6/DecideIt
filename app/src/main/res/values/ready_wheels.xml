@@ -57,7 +57,7 @@
     <string name="ready_adventure_movies">Adventure movies</string>
     <string-array name="choices_adventure_movies"><item>Jumanji</item><item>Jurassic Park</item><item>The Mummy</item><item>National Treasure</item><item>Uncharted</item></string-array>
     <string name="ready_french_films">French films</string>
-    <string-array name="choices_french_films"><item>Amélie</item><item>The Intouchables</item><item>The Artist</item><item>Hugo</item><item>La Haine</item></string-array>
+    <string-array name="choices_french_films"><item>Amélie</item><item>The Intouchables</item><item>The Artist</item><item>The Chorus</item><item>La Haine</item></string-array>
     <string name="ready_sports_movies">Sports movies</string>
     <string-array name="choices_sports_movies"><item>Dangal</item><item>Rocky</item><item>Lagaan</item><item>Moneyball</item><item>Ford v Ferrari</item></string-array>
     <string name="ready_documentary_topics">Documentary topics</string>
