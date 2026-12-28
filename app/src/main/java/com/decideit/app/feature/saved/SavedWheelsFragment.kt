@@ -59,6 +59,17 @@ class SavedWheelsFragment : Fragment() {
             viewModel.state.collect { state ->
                 val current = this@SavedWheelsFragment.binding ?: return@collect
                 current.loading.isVisible = state.loading
+                val searching = current.searchInput.text.isNotBlank()
+                current.emptyTitle.setText(when {
+                    searching -> R.string.saved_no_match
+                    state.favoritesOnly -> R.string.saved_no_fav
+                    else -> R.string.empty_wheels_title
+                })
+                current.emptyBody.setText(when {
+                    searching -> R.string.saved_search_help
+                    state.favoritesOnly -> R.string.saved_fav_help
+                    else -> R.string.empty_wheels_body
+                })
                 current.empty.isVisible = !state.loading && state.visible.isEmpty()
                 current.filterAll.isChecked = !state.favoritesOnly
                 current.filterFavorites.isChecked = state.favoritesOnly

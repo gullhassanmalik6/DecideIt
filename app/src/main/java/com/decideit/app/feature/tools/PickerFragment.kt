@@ -31,6 +31,9 @@ class PickerFragment : Fragment(R.layout.fragment_picker) {
         ui.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         ui.result.setFreezesText(true)
         ui.names.isVisible = !numbers
+        ui.pickerHelp.setText(if (numbers) R.string.range_help else R.string.name_help)
+        ui.lowLabel.isVisible = numbers
+        ui.highLabel.isVisible = numbers
         ui.low.isVisible = numbers
         ui.high.isVisible = numbers
         ui.pick.setOnClickListener {

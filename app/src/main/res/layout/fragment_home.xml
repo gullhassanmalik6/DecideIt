@@ -115,6 +115,11 @@
                 app:icon="@drawable/ic_spin"
                 app:iconGravity="textStart"
                 app:iconTint="#FFFFFF"/>
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/browse_ready" style="@style/Widget.DecideIt.Button.Tonal"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:textAllCaps="false" android:text="@string/browse_ready" app:icon="@drawable/ic_templates"
+                app:iconGravity="textStart"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

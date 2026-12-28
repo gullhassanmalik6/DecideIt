@@ -37,6 +37,7 @@ data class WheelTemplate(
     val key: String,
     val title: String,
     val options: List<String>,
+    val category: String = "",
 )
 
 data class SpinRecord(

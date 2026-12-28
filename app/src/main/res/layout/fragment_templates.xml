@@ -30,6 +30,18 @@
         android:paddingStart="@dimen/spacing_md"
         android:paddingEnd="@dimen/spacing_md" />
 
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="16dp" android:paddingEnd="16dp" android:clipToPadding="false">
+        <com.google.android.material.chip.ChipGroup android:id="@+id/categories"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            app:singleLine="true" app:singleSelection="true" app:selectionRequired="true"/>
+    </HorizontalScrollView>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/template_guide" android:id="@+id/guide"/>
+    <com.google.android.material.button.MaterialButton android:id="@+id/reset_search"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center" android:text="@string/show_all_wheels" android:visibility="gone"/>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/template_list"
         android:layout_width="match_parent"

@@ -33,7 +33,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_lg"
             android:layout_marginEnd="@dimen/spacing_lg"
-            android:hint="@string/yesno_question_hint">
+            app:placeholderText="@string/question_sample"
+        android:hint="@string/yesno_question_hint">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/question_input"

@@ -52,14 +52,10 @@
             android:textAppearance="@style/TextAppearance.DecideIt.Title"
             android:fontFamily="@font/plusjakartasans_extrabold"
             android:textSize="30sp"/>
-        <ImageButton
-            android:id="@+id/open_templates"
-            android:layout_width="@dimen/min_touch_target"
-            android:layout_height="@dimen/min_touch_target"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/templates"
-            android:src="@drawable/ic_templates"
-            app:tint="@color/icon_pink"/>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/open_templates" style="@style/Widget.DecideIt.Button.Tonal"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:textAllCaps="false" android:text="@string/ready_short"/>
     </LinearLayout>
     <EditText
         android:id="@+id/search_input"
@@ -156,14 +152,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="@string/empty_wheels_title"
+                android:id="@+id/empty_title" android:text="@string/empty_wheels_title"
                 android:textAppearance="@style/TextAppearance.DecideIt.Title"/>
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/spacing_sm"
                 android:gravity="center"
-                android:text="@string/empty_wheels_body"
+                android:id="@+id/empty_body" android:text="@string/empty_wheels_body"
                 android:textAppearance="@style/TextAppearance.DecideIt.Supporting"/>
         </LinearLayout>
         <com.google.android.material.progressindicator.CircularProgressIndicator

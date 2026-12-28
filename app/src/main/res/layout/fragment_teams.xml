@@ -40,7 +40,8 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="@dimen/spacing_lg"
             android:layout_marginEnd="@dimen/spacing_lg"
-            android:hint="@string/teams_task_hint">
+            app:placeholderText="@string/teams_sample"
+        android:hint="@string/teams_task_hint">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/task_input"
                 android:layout_width="match_parent"
