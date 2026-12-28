@@ -13,6 +13,9 @@
         android:layout_height="wrap_content"
         app:navigationIcon="@drawable/ic_back"
         app:title="@string/tool_coin"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/coin_help" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <com.decideit.app.feature.tools.CoinView
             android:id="@+id/coin"

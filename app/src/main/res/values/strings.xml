@@ -14,14 +14,14 @@
     <string name="onboarding_start">Start deciding</string>
     <string name="onboarding_skip">Skip</string>
     <string name="search_wheels">Search wheels</string>
-    <string name="search_templates">Search templates</string>
+    <string name="search_templates">Search wheels or options</string>
     <string name="search_history">Search history</string>
     <string name="favorites">Favorites</string>
     <string name="all_wheels">All</string>
     <string name="sort_recent">Recent</string>
     <string name="sort_name">Name</string>
     <string name="favorite">Favorite</string>
-    <string name="elimination_mode">Elimination</string>
+    <string name="elimination_mode">Elimination\nRemove winners to avoid repeats.</string>
     <string name="remove_winner">Remove winner</string>
     <string name="reset_wheel">Reset wheel</string>
     <string name="accept_result">Accept</string>
@@ -42,11 +42,11 @@
     <string name="coin_flip">Flip coin</string>
     <string name="coin_ready">Tap the coin. Heads and Tails are different sides.</string>
     <string name="dice_roll">Roll</string>
-    <string name="dice_count">Dice</string>
+    <string name="dice_count">Number of dice</string>
     <string name="dice_total">Total</string>
-    <string name="dice_task_hint">Any task</string>
+    <string name="dice_task_hint">Task (optional)</string>
     <string name="dice_task_any">Do any task %1$d times.</string>
-    <string name="dice_task_named">Do %1$s %2$d times.</string>
+    <string name="dice_task_named">%1$s %2$d times.</string>
     <string name="number_min">Minimum</string>
     <string name="number_max">Maximum</string>
     <string name="number_invalid">Enter a valid range.</string>
@@ -77,7 +77,7 @@
     <string name="teams_start_timer">Start timer</string>
     <string name="teams_timer_up">Time is up!</string>
     <string name="teams_timer_invalid">Enter timer seconds.</string>
-    <string name="teams_task_hint">Task, like painting</string>
+    <string name="teams_task_hint">Team task (optional)</string>
     <string name="teams_default_task">the chosen task</string>
     <string name="teams_card">Team %1$d\n%2$s</string>
     <string name="teams_next">Teams are ready. Spin for the starter, then spin for the sharer.</string>
@@ -101,7 +101,7 @@
     <string name="ttt_draw">It is a draw!</string>
     <string name="ttt_again">Play again</string>
     <string name="empty_wheels_title">No wheels yet</string>
-    <string name="empty_wheels_body">Create a wheel or start from a template.</string>
+    <string name="empty_wheels_body">Create your own wheel or tap Browse to try a ready-made one.</string>
     <string name="empty_history_title">No decisions yet</string>
     <string name="empty_history_body">Spins and tool results will appear here.</string>
     <string name="settings_appearance">Appearance</string>
@@ -113,7 +113,7 @@
     <string name="recent_wheels">Recent wheels</string>
     <string name="saved_wheels">My wheels</string>
     <string name="see_all">See all</string>
-    <string name="templates">Templates</string>
+    <string name="templates">Ready-made wheels</string>
     <string name="saved_empty">Your saved wheels will show up here.</string>
     <string name="new_wheel">New wheel</string>
     <string name="edit_wheel">Edit wheel</string>
@@ -343,10 +343,10 @@
     <string name="default_plus" translatable="false">+</string>
     <string name="default_dot" translatable="false">●</string>
     <string name="count_with_value">%1$s  %2$d</string>
-    <string name="die_value">d%1$d</string>
+    <string name="die_value">Sides per die: %1$d</string>
     <string name="clock_time">%1$02d:%2$02d</string>
     <string name="dice_once">Do any task once.</string>
-    <string name="dice_once_named">Do %1$s once.</string>
+    <string name="dice_once_named">%1$s once.</string>
     <string name="select_marker">Confirm the highlighted marker</string>
     <string name="di_edit">Edit %1$d options</string>
     <string name="di_today">Today</string>
@@ -366,4 +366,30 @@
     <string name="di_filter">Filter history</string>
     <string name="di_spin_saved">Spin now</string>
     <string name="di_choose">%1$s ⌄</string>
+    <string name="ready_short">Browse</string>
+    <string name="browse_ready">Browse 100 ready-made wheels</string>
+    <string name="ready_all">All</string>
+    <string name="template_guide">Tap a wheel to spin it. Use the sliders icon to edit a copy.</string>
+    <string name="no_ready_match">No matches. Try another word or category.</string>
+    <string name="show_all_wheels">Show all wheels</string>
+    <string name="saved_no_match">No matching wheels</string>
+    <string name="saved_search_help">Try a shorter name or clear the search.</string>
+    <string name="saved_no_fav">No favorites yet</string>
+    <string name="saved_fav_help">Switch to All and mark a wheel as a favorite.</string>
+    <string name="dice_guide">Adjust with − and +, then tap Roll. A die with 6 sides gives a number from 1 to 6.</string>
+    <string name="dice_preview">Possible total: %1$d to %2$d</string>
+    <string name="dice_example">e.g. Clap</string>
+    <string name="dice_help">Leave blank for numbers only. With “Clap”, a total of 4 means clap 4 times.</string>
+    <string name="dice_equation">%1$s = %2$d</string>
+    <string name="count_down_help">Remove one die</string>
+    <string name="count_up_help">Add one die</string>
+    <string name="sides_down_help">Decrease sides per die</string>
+    <string name="sides_up_help">Increase sides per die</string>
+    <string name="name_help">Enter at least two different names, one per line. Tap Pick now to choose one.</string>
+    <string name="range_help">Set your range. Both the minimum and maximum can be picked.</string>
+    <string name="coin_help">Choose what heads and tails mean, then tap the coin to flip it.</string>
+    <string name="wheel_example">e.g. What should we have for dinner?</string>
+    <string name="option_guide">Add at least two choices, one per box. A higher weight gives a choice a better chance.</string>
+    <string name="teams_sample">e.g. Draw a city skyline</string>
+    <string name="question_sample">e.g. Should we watch a movie?</string>
 </resources>

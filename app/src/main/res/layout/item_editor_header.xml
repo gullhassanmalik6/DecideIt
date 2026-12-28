@@ -20,6 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/spacing_md"
+        app:placeholderText="@string/wheel_example"
         android:hint="@string/wheel_title_hint">
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/title_input"
@@ -58,4 +59,7 @@
         android:textAppearance="?attr/textAppearanceBodyMedium"
         android:textColor="?attr/colorError"
         android:visibility="gone"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/option_guide" />
 </LinearLayout>

@@ -60,6 +60,7 @@ class HomeFragment : Fragment() {
         bindShortcut(binding.toolNames, "👥", 0xFFE2EFFF.toInt(), R.string.di_names, R.id.namePicker)
         bindShortcut(binding.toolYes, "✅", 0xFFDCFAEE.toInt(), R.string.di_yes, R.id.yesNoFragment)
         binding.heroWheelFrame.setOnClickListener { spinHero() }
+        binding.browseReady.setOnClickListener { findNavController().navigate(R.id.templatesFragment) }
         binding.quickSpin.setOnClickListener { spinHero() }
         launchOnStarted {
             viewModel.state.collect { state ->

@@ -10,7 +10,8 @@ import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
 import com.decideit.app.R
-import com.decideit.app.core.ui.launchOnStarted
+import androidx.core.view.isVisible
+import com.google.android.material.chip.Chip
 import com.decideit.app.core.ui.templateSpanCount
 import com.decideit.app.databinding.FragmentTemplatesBinding
 import com.decideit.app.navigation.NavArgs
@@ -40,16 +41,48 @@ class TemplatesFragment : Fragment() {
         binding.toolbar.setNavigationOnClickListener { findNavController().navigateUp() }
         binding.templateList.layoutManager = GridLayoutManager(requireContext(), binding.root.templateSpanCount())
         binding.templateList.adapter = adapter
-        binding.searchInput.doAfterTextChanged { editable ->
-            val query = editable?.toString().orEmpty()
-            val all = viewModel.templates.value
-            adapter.submitList(
-                if (query.isBlank()) all else all.filter { it.title.contains(query, ignoreCase = true) },
-            )
+        val all = viewModel.templates.value
+        val categories = listOf("") + all.map { it.category }.distinct().sorted()
+        fun filter() {
+            val query = binding.searchInput.text.toString().trim()
+            val results = all.filter { wheel ->
+                (category.isEmpty() || category == wheel.category) &&
+                    (wheel.title.contains(query, true) || wheel.category.contains(query, true) ||
+                        wheel.options.any { it.contains(query, true) })
+            }
+            binding.guide.setText(if (results.isEmpty()) R.string.no_ready_match else R.string.template_guide)
+            binding.resetSearch.isVisible = results.isEmpty()
+            adapter.submitList(results) { binding.templateList.scrollToPosition(0) }
         }
-        launchOnStarted {
-            viewModel.templates.collect { adapter.submitList(it) }
+        category = savedInstanceState?.getString("category") ?: category
+        if (category !in categories) category = ""
+        categories.forEach { label ->
+            val chip = Chip(requireContext()).apply {
+                id = View.generateViewId()
+                text = label.ifEmpty { getString(R.string.ready_all) }
+                isCheckable = true
+                isChecked = label == category
+                setOnClickListener {
+                    category = label
+                    filter()
+                }
+            }
+            binding.categories.addView(chip)
         }
+        binding.resetSearch.setOnClickListener {
+            binding.categories.getChildAt(0).performClick()
+            binding.searchInput.text.clear()
+            binding.categoryScroll.scrollTo(0, 0)
+        }
+        binding.searchInput.doAfterTextChanged { filter() }
+        filter()
+    }
+
+    private var category = ""
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString("category", category)
     }
 
     override fun onDestroyView() {

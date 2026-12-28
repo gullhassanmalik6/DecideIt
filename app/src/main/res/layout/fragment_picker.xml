@@ -20,6 +20,9 @@
             android:gravity="center"
             android:importantForAccessibility="no"
             android:id="@+id/picker_art"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/name_help" android:id="@+id/picker_help"/>
         <TextView
             android:id="@+id/result"
             android:layout_width="match_parent"
@@ -40,6 +43,9 @@
             android:background="@drawable/bg_search"
             android:padding="16dp"
             android:layout_marginBottom="12dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/picker_low" android:id="@+id/low_label" android:labelFor="@id/low"/>
         <EditText
             android:id="@+id/low"
             android:layout_width="match_parent"
@@ -52,6 +58,9 @@
             android:background="@drawable/bg_search"
             android:padding="16dp"
             android:layout_marginBottom="12dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingStart="20dp" android:paddingEnd="20dp" android:paddingTop="6dp" android:paddingBottom="6dp"
+        android:textAppearance="@style/TextAppearance.DecideIt.Body" android:text="@string/picker_high" android:id="@+id/high_label" android:labelFor="@id/high"/>
         <EditText
             android:id="@+id/high"
             android:layout_width="match_parent"

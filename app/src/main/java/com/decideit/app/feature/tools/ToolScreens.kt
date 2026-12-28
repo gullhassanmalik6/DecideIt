@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateDecelerateInterpolator
 import androidx.core.view.isVisible
+import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -151,7 +152,7 @@ class DiceFragment : Fragment() {
         binding.sidesDown.setOnClickListener { sides = (sides - 1).coerceAtLeast(2); renderMeta() }
         binding.sidesUp.setOnClickListener { sides = (sides + 1).coerceAtMost(20); renderMeta() }
         binding.rollButton.setOnClickListener { roll() }
-        binding.diceTask.setFreezesText(true)
+        binding.taskInput.doAfterTextChanged { showResult() }
         binding.diceBoard.setOnClickListener { roll() }
         count = savedInstanceState?.getInt("count", count) ?: count
         sides = savedInstanceState?.getInt("sides", sides) ?: sides
@@ -159,7 +160,7 @@ class DiceFragment : Fragment() {
         lastRoll = savedInstanceState?.getIntArray("faces")
         lastRoll?.let {
             binding.diceBoard.show(it.toList(), sides)
-            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), it.sum())
+            showResult()
         }
     }
 
@@ -167,11 +168,39 @@ class DiceFragment : Fragment() {
         val binding = binding ?: return
         binding.countValue.text = getString(R.string.count_with_value, getString(R.string.dice_count), count)
         binding.sidesValue.text = getString(R.string.die_value, sides)
+        binding.possibleTotal.text = getString(R.string.dice_preview, count, count * sides)
+        updateControls(binding)
         if (!rolling) {
             lastRoll = null
             binding.diceTotal.text = ""
-            binding.diceTask.text = ""
+            binding.diceTask.isVisible = false
             binding.diceBoard.showIdle(count, sides)
+        }
+    }
+
+    private fun updateControls(ui: FragmentDiceBinding) {
+        ui.countDown.isEnabled = !rolling && count > 1
+        ui.countUp.isEnabled = !rolling && count < 6
+        ui.sidesDown.isEnabled = !rolling && sides > 2
+        ui.sidesUp.isEnabled = !rolling && sides < 20
+        ui.rollButton.isEnabled = !rolling
+    }
+
+    private fun showResult() {
+        val ui = binding ?: return
+        val faces = lastRoll ?: return
+        val total = faces.sum()
+        ui.diceTotal.text = if (faces.size == 1) {
+            getString(R.string.count_with_value, getString(R.string.dice_total), total)
+        } else {
+            getString(R.string.dice_equation, faces.joinToString(" + "), total)
+        }
+        val task = ui.taskInput.text.toString().trim()
+        ui.diceTask.isVisible = task.isNotEmpty()
+        ui.diceTask.text = when {
+            task.isEmpty() -> ""
+            total == 1 -> getString(R.string.dice_once_named, task)
+            else -> getString(R.string.dice_task_named, task, total)
         }
     }
 
@@ -189,8 +218,10 @@ class DiceFragment : Fragment() {
         if (rolling) return
         rolling = true
         val result = random.dice(count, sides)
-        val controls = listOf(binding.countDown, binding.countUp, binding.sidesDown, binding.sidesUp)
-        controls.forEach { it.isEnabled = false }
+        lastRoll = null
+        binding.diceTask.isVisible = false
+        binding.diceTotal.text = ""
+        updateControls(binding)
         viewLifecycleOwner.lifecycleScope.launch {
             val prefs = preferences.preferences.first()
             GameFx.dice()
@@ -218,28 +249,21 @@ class DiceFragment : Fragment() {
             binding.diceBoard.wobble = 0f
             binding.diceBoard.show(result.faces, result.sides)
             lastRoll = result.faces.toIntArray()
-            controls.forEach { it.isEnabled = true }
-            binding.diceTotal.text = getString(R.string.count_with_value, getString(R.string.dice_total), result.total)
-            val task = binding.taskInput.text?.toString()?.trim().orEmpty()
-            binding.diceTask.text = if (result.total == 1) {
-                if (task.isEmpty()) getString(R.string.dice_once) else getString(R.string.dice_once_named, task)
-            } else if (task.isEmpty()) {
-                getString(R.string.dice_task_any, result.total)
-            } else {
-                getString(R.string.dice_task_named, task, result.total)
-            }
+            showResult()
+            rolling = false
+            updateControls(binding)
             binding.diceTotal.announceForAccessibility(binding.diceTotal.text)
             GameFx.celebrate(binding.diceTotal)
             if (preferences.preferences.first().saveHistory) {
                 saveResult(history, getString(R.string.tool_dice), result.faces.joinToString() + " = ${result.total}")
             }
-            rolling = false
         }
     }
 
     override fun onDestroyView() {
         animator?.cancel()
         animator = null
+        rolling = false
         binding = null
         super.onDestroyView()
     }

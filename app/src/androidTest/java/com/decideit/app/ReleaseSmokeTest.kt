@@ -112,6 +112,34 @@ class ReleaseSmokeTest {
             scenario.onActivity {
                 assertEquals(winner, it.control<TextView>(R.id.result_text).text.toString())
             }
+            scenario.open(R.id.templatesFragment, R.id.template_list)
+            scenario.onActivity { host ->
+                val all = com.decideit.app.data.repository.TemplateRepositoryImpl(host.applicationContext).getTemplates()
+                assertEquals(100, all.size)
+                assertEquals(100, all.map { it.key }.distinct().size)
+                assertTrue(all.all { it.category.isNotBlank() && it.options.distinct().size >= 2 })
+                val search = host.control<EditText>(R.id.search_input)
+                search.setText("zzzznomatch")
+                assertTrue(host.control<View>(R.id.reset_search).isShown)
+                search.setText("Interstellar")
+                assertTrue(!host.control<View>(R.id.reset_search).isShown)
+            }
+            scenario.open(R.id.diceFragment, R.id.roll_button)
+            scenario.onActivity { host ->
+                val preview = host.control<TextView>(R.id.possible_total)
+                assertEquals(host.getString(R.string.dice_preview, 2, 12), preview.text.toString())
+                host.control<View>(R.id.count_down).performClick()
+                assertEquals(host.getString(R.string.dice_preview, 1, 6), preview.text.toString())
+                assertTrue(!host.control<View>(R.id.count_down).isEnabled)
+                host.control<EditText>(R.id.task_input).setText("Clap")
+                host.control<View>(R.id.roll_button).performClick()
+            }
+            scenario.awaitView(R.id.dice_task)
+            scenario.onActivity { host ->
+                assertTrue(host.control<TextView>(R.id.dice_task).text.contains("Clap"))
+                host.control<EditText>(R.id.task_input).setText("")
+                assertTrue(!host.control<View>(R.id.dice_task).isShown)
+            }
             scenario.open(R.id.namePicker, R.id.names)
             scenario.onActivity {
                 it.control<EditText>(R.id.names).setText("Ali\nSara")

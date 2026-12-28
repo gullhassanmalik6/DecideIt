@@ -44,7 +44,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/spacing_xxs"
             android:ellipsize="end"
-            android:maxLines="1"
+            android:maxLines="3"
             android:textAppearance="@style/TextAppearance.DecideIt.Caption"
             tools:text="Pizza · Burgers · Sushi" />
     </LinearLayout>
